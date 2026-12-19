@@ -1,0 +1,9 @@
+title = "Mailings"
+commands = [
+  "mailings.start", "mailings.recipients", "mailings.editRecipients", "mailings.filterRecipients",
+  "mailings.sortRecipients", "mailings.insertField", "mailings.addressBlock", "mailings.greetingLine",
+  "mailings.rules", "mailings.matchFields", "mailings.highlightFields", "mailings.preview",
+  "mailings.next", "mailings.previous", "mailings.first", "mailings.last",
+  "mailings.goToRecord", "mailings.findRecipient", "mailings.checkErrors", "mailings.finish",
+  "mailings.printDocuments", "mailings.envelopes", "mailings.labels",
+]
