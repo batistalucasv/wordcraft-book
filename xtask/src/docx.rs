@@ -80,6 +80,8 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         command("file.properties", json!({"title": edition.title, "subject": edition.subtitle})),
         command("styles.modify", json!({"style": "Normal", "para": {"align": "justify"}})),
         command("styles.modify", json!({"style": "Heading1", "para": {"pageBreakBefore": true}})),
+        command("styles.modify", json!({"style": "Heading2", "para": {"spaceBefore": 24}})),
+        command("styles.modify", json!({"style": "Heading3", "para": {"spaceBefore": 16}})),
         command("styles.modify", json!({"style": "Quote", "para": {"align": "left", "indentLeft": 18}})),
     ];
     for (marker, text, style) in [
@@ -100,10 +102,23 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
     markdown.push_str("MARKER-CONTENTS\n\n");
 
     let (mut figures, mut tables) = (0, 0);
-    for chapter in &edition.chapters {
+    for (chapter_idx, chapter) in edition.chapters.iter().enumerate() {
+        let chapter_num = chapter_idx + 1;
+        let mut topic_num = 0;
         let mut in_table = false;
+        let mut in_fence = false;
         for line in chapter.text.lines() {
-            if let Some(Figure { caption, file, alt }) = text::figure(line) {
+            if line.trim_start().starts_with("```") {
+                in_fence = !in_fence;
+                markdown.push_str(line);
+            } else if in_fence {
+                markdown.push_str(line);
+            } else if let Some(rest) = line.strip_prefix("# ") {
+                markdown.push_str(&format!("# {chapter_num}. {rest}"));
+            } else if let Some(rest) = line.strip_prefix("## ") {
+                topic_num += 1;
+                markdown.push_str(&format!("## {chapter_num}.{topic_num} {rest}"));
+            } else if let Some(Figure { caption, file, alt }) = text::figure(line) {
                 figures += 1;
                 let marker = format!("MARKER-FIGURE-{figures}-END");
                 markdown.push_str(&marker);
@@ -140,6 +155,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         select("MARKER-CONTENTS"),
         command("references.toc", json!({"levels": 2, "title": edition.labels.contents})),
         command("insert.pageNumber", json!({"position": "bottom", "align": "center"})),
+        command("layout.differentFirstPage", json!({"value": true})),
         command("review.language", json!({"lang": edition.language, "scope": "document"})),
         command("references.updateFields", json!({"all": true})),
     ]);
@@ -198,7 +214,7 @@ mod tests {
         assert_eq!(alts, ["A blue square", "The same blue square"]);
         assert!(blocks
             .iter()
-            .any(|b| b["style"] == "TOC1" && b["text"].as_str().is_some_and(|t| t.starts_with("Second chapter"))));
+            .any(|b| b["style"] == "TOC1" && b["text"].as_str().is_some_and(|t| t.starts_with("2. Second chapter"))));
 
         // Partly translated: `build` itself checks that the translated and the English text are all there.
         let docx = build(&Edition::translated(&book, "pt-br").unwrap(), &wordcraft, &dist).unwrap();
