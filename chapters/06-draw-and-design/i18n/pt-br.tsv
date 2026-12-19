@@ -137,24 +137,24 @@
 	The gallery has seven sets:	A galeria tem sete conjuntos:
 	Style set	Conjunto de estilos
 	What it does to headings	O que ele faz com os títulos
-	Default	Default
+	Default	Padrão
 	The plain look	O visual simples
-	Basic	Basic
+	Basic	Básico
 	Bold headings and title	Títulos e título do documento em negrito
-	Lines	Lines
+	Lines	Linhas
 	A thin line under Heading 1 and under the title	Uma linha fina sob o Título 1 e sob o título do documento
-	Shaded	Shaded
+	Shaded	Sombreado
 	A colored band behind Heading 1	Uma faixa colorida atrás do Título 1
 	Casual	Casual
 	Italic headings and title	Títulos e título do documento em itálico
-	Centered	Centered
+	Centered	Centralizado
 	Centered headings and title	Títulos e título do documento centralizados
-	Minimalist	Minimalist
+	Minimalist	Minimalista
 	Capital letters with a little space between the letters	Letras maiúsculas com um pequeno espaço entre as letras
 	Choosing a style set first puts every built-in style back to WordCraft's own version, and then applies the set on top. The fonts of the current theme are kept, and the headings get the first color of the theme.	Escolher um conjunto de estilos primeiro devolve todos os estilos internos à versão original do WordCraft e depois aplica o conjunto por cima. As fontes do tema atual são mantidas, e os títulos recebem a primeira cor do tema.
 	This has a cost. If you changed a built-in style, for example the size of Normal or of Heading 2, the style set undoes that change. Styles that you created yourself keep their settings, and so does direct formatting on the text. A theme is gentler: it changes fonts and colors, and keeps the sizes you set. So change your styles after you choose the style set, not before.	Isso tem um custo. Se você mudou um estilo interno, por exemplo o tamanho de Normal ou de Título 2, o conjunto de estilos desfaz essa mudança. Os estilos que você mesmo criou mantêm suas configurações, e a formatação direta no texto também. Um tema é mais gentil: ele muda fontes e cores e mantém os tamanhos que você definiu. Por isso, mude seus estilos depois de escolher o conjunto de estilos, não antes.
 	**Tip:** Choose the theme first, then the style set, then change the styles to your taste. In this order, nothing you did is undone by a later step.	**Dica:** escolha primeiro o tema, depois o conjunto de estilos e só então ajuste os estilos ao seu gosto. Nessa ordem, nada do que você fez é desfeito por uma etapa posterior.
-	**A known problem in 0.21.0.** In the Shaded set, the heading text and the band behind it get the same color, so the text of Heading 1 cannot be seen. To fix it, open the Heading 1 style and change its font color to white. Chapter 4 explains how to modify a style. Do this after you choose the style set, because choosing a theme or a style set gives the headings their color again.	**Um problema conhecido na 0.21.0.** No conjunto Shaded, o texto do título e a faixa atrás dele ficam com a mesma cor, então o texto do Título 1 não pode ser visto. Para corrigir, abra o estilo Título 1 e mude a cor da fonte para branco. O capítulo 4 explica como modificar um estilo. Faça isso depois de escolher o conjunto de estilos, porque escolher um tema ou um conjunto de estilos devolve a cor aos títulos.
+	**A known problem in 0.21.0.** In the Shaded set, the heading text and the band behind it get the same color, so the text of Heading 1 cannot be seen. To fix it, open the Heading 1 style and change its font color to white. Chapter 4 explains how to modify a style. Do this after you choose the style set, because choosing a theme or a style set gives the headings their color again.	**Um problema conhecido na 0.21.0.** No conjunto Sombreado, o texto do título e a faixa atrás dele ficam com a mesma cor, então o texto do Título 1 não pode ser visto. Para corrigir, abra o estilo Título 1 e mude a cor da fonte para branco. O capítulo 4 explica como modificar um estilo. Faça isso depois de escolher o conjunto de estilos, porque escolher um tema ou um conjunto de estilos devolve a cor aos títulos.
 	Space between paragraphs	Espaço entre parágrafos
 	*Paragraph Spacing* sets the space between paragraphs and between lines for the built-in styles in one click. Click **Paragraph Spacing** in the **Document Formatting** group and choose one:	*Espaçamento entre parágrafos* define, com um clique, o espaço entre parágrafos e entre linhas nos estilos internos. Clique em **Espaçamento entre parágrafos** no grupo **Formatação do documento** e escolha uma opção:
 	Choice	Opção
