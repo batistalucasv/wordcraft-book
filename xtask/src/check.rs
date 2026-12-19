@@ -213,6 +213,39 @@ mod tests {
     }
 
     #[test]
+    fn localized_figure_resolution_and_validation() {
+        let dir = std::env::temp_dir().join(format!("wordcraft-book-locfig-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let ch_dir = dir.join("01-x");
+        std::fs::create_dir_all(ch_dir.join("figures/pt-br")).unwrap();
+        std::fs::write(ch_dir.join("figures/a.png"), b"en").unwrap();
+        std::fs::write(ch_dir.join("figures/pt-br/a.png"), b"pt").unwrap();
+
+        let mut c = chapter("![C](figures/a.png \"alt\")", &[]);
+        c.folder = ch_dir.clone();
+
+        // Missing attribution for localized file fails check; adding both passes.
+        let errs = figures(&c, &["pt-br".to_owned()], "| `chapters/01-x/figures/a.png` |").unwrap();
+        assert_eq!(errs, ["figures/pt-br/a.png: no row in ATTRIBUTION.md"]);
+        assert!(figures(
+            &c,
+            &["pt-br".to_owned()],
+            "| `chapters/01-x/figures/a.png` | `chapters/01-x/figures/pt-br/a.png` |"
+        )
+        .unwrap()
+        .is_empty());
+
+        // book::figure_path picks pt-br when present and falls back otherwise.
+        assert_eq!(
+            book::figure_path(&ch_dir, Some("pt-br"), "figures/a.png"),
+            ch_dir.join("figures/pt-br/a.png")
+        );
+        assert_eq!(book::figure_path(&ch_dir, Some("es"), "figures/a.png"), ch_dir.join("figures/a.png"));
+        assert_eq!(book::figure_path(&ch_dir, None, "figures/a.png"), ch_dir.join("figures/a.png"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
     fn cover_artwork_requires_attribution() {
         let fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixture");
         let mut b = Book::load(&fixture).unwrap();
