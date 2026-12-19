@@ -33,14 +33,14 @@ Three licenses appear in this book. The table is a simple summary to guide your 
 | License | What it allows | What it requires |
 | --- | --- | --- |
 | MIT | Use, copy, modify, publish, distribute, sublicense and sell copies | Keep the copyright notice and the permission notice in the copies |
-| Apache-2.0 | Reproduce, modify, display, sublicense and distribute; includes a patent license | Give a copy of the license, mark changed files and keep the notices |
-| CC BY-SA 4.0 | Copy, redistribute and adapt, even for commercial use | Give credit, say what you changed and share the result under the same or a compatible license |
+| Apache-2.0 | Reproduce, modify, display, sublicense and distribute; includes a patent license | Give a copy of the license, mark changed files, retain copyright, patent, trademark and attribution notices, and include a readable copy of any NOTICE file |
+| CC BY-SA 4.0 | Copy, redistribute and adapt, even for commercial use | Give credit, link to the license, say what you changed and share the result under the same or a compatible license when you distribute it |
 
 Now let us look at each one. The **MIT** license is short. It lets you deal with the software "without restriction", including selling copies. It asks that the copyright notice and the permission notice come with the copies. The software comes "as is", without warranties [@osi-mit].
 
-The **Apache-2.0** license is longer. People who contribute grant a copyright license and also a patent license. Both are perpetual, worldwide, free of royalties and irrevocable. The patent license ends for anyone who sues someone and claims that the work infringes a patent. To redistribute, you must give recipients a copy of the license and mark the files you changed with a clear notice [@apache-2]. The license does not give trademark rights, and the work comes without warranties.
+The **Apache-2.0** license is longer. People who contribute grant a copyright license and also a patent license. Both are perpetual, worldwide, free of royalties and irrevocable. The patent license ends for anyone who sues someone and claims that the work infringes a patent. To redistribute, you must give recipients a copy of the license, mark the files you changed with a clear notice, retain copyright, patent, trademark and attribution notices, and include a readable copy of the attribution notices from any NOTICE file shipped with the work [@apache-2]. The license does not give trademark rights, and the work comes without warranties.
 
-The **CC BY-SA 4.0** license is from Creative Commons. It is made for creative works, such as texts. It lets you copy, redistribute and adapt the material, even for commercial use. In return, you must give credit, link to the license and say whether you made changes. "SA" means *ShareAlike*. If you remix the material, you must share your contribution under the same license or a compatible one [@cc-by-sa-4]. You also may not add restrictions that stop others from doing what the license allows.
+The **CC BY-SA 4.0** license is from Creative Commons. It is made for creative works, such as texts. It lets you copy, redistribute and adapt the material, even for commercial use. In return, you must give credit, link to the license, say whether you made changes. "SA" means *ShareAlike*. If you remix the material, you must share your contribution under the same license or a compatible one when you distribute it [@cc-by-sa-4]. You also may not add restrictions that stop others from doing what the license allows.
 
 > **Note:** This section explains general ideas. It is not legal advice. To decide how to use or license a work, read the full text of the license. If it matters, ask a legal professional.
 
@@ -50,7 +50,7 @@ The **CC BY-SA 4.0** license is from Creative Commons. It is made for creative w
 
 The shared rule documents use the name **Craft apps**. They say that the apps are independent creative applications for desktop and web, written in Rust. Each works on its own, but they share libraries, tools and rules [@cc-readme]. This is why WordCraft and its sibling apps follow the same way of working.
 
-The documentation site, Craft Wiki, is run by ArtCraft. It has guides for each app [@wiki-about]. Its home page groups the apps by area, such as images, video, audio and office tools [@wiki-index]. One of them, ArtCraft Studio, is a desktop app for making images, video, audio and 3D with AI models. It is also open source [@wiki-studio]. It needs an internet connection and an account. WordCraft is a different kind of app: it is an office app.
+The documentation site, Craft Wiki, is run by ArtCraft. It has guides for each app [@wiki-about]. Its site lists guides for each app across areas such as images, video, audio and office tools [@wiki-index]. One of them, ArtCraft Studio, is a desktop app for making images, video, audio and 3D with AI models. It is also open source [@wiki-studio]. It needs an internet connection and an account. WordCraft is a different kind of app: it is an office app.
 
 ## What WordCraft is
 
@@ -70,9 +70,9 @@ There is one important limit. The ArtCraft name and logos are trademarks. The op
 
 WordCraft is in **alpha**. In general, this means an early stage. The program already does a lot, but it still asks for care.
 
-The documentation says that most features are in place, but some documents may not look exactly as they do in other apps. Charts that come from other programs stay read-only. They are kept when you save, but you cannot edit them yet [@wiki-wordcraft]. The repository also lists what is needed before a beta stage. The list includes tests with real-world .docx files, keeping charts and diagrams through a round trip, closer page layout, a stability check and native printing [@wc-readme].
+The project's README estimates that WordCraft is about 60% ready for real work: it covers most menu and ribbon commands, though some documents may not look exactly as they do in other apps [@wc-readme]. Charts that come from Word stay read-only. They are kept when you save, but you cannot edit them yet [@wc-gaps]. The repository also lists what is needed before a beta stage. The list includes tests with real-world .docx files, keeping charts and diagrams through a round trip, closer page layout, a stability check and native printing [@wc-readme].
 
-This leads to practical advice, which the documentation also gives: keep a copy of important files [@wiki-wordcraft]. Here is a simple way to do it.
+This leads to practical advice: keep a copy of important files. Here is a simple way to do it.
 
 - Work on a **copy** of an important document, not on the original.
 - Save often, and keep backups in another place.
@@ -80,7 +80,7 @@ This leads to practical advice, which the documentation also gives: keep a copy 
 - Before you send something important, check the PDF version too.
 - If something breaks, tell the team. Problem reports go to GitHub or Discord.
 
-There is also a recovery feature for unsaved work after a crash. It has its own guide [@wiki-wordcraft]. But recovery is not a backup. Use it only when nothing else is left.
+There is also a recovery feature for unsaved work after a crash. It has its own guide [@wiki-recovery]. But recovery is not a backup. Use it only when nothing else is left.
 
 ## What clean-room development is
 
@@ -88,7 +88,7 @@ Sometimes a team wants to build a program that is similar to another one. Then a
 
 The idea is to keep what is *observed* apart from what is *written*. The project rules say to learn only from public sources. These are public specifications, public documentation, papers and books, and behavior descriptions written for this purpose [@cc-cleanroom]. You may learn behavior and ideas. You may not copy another product's code, images, interface text, icons or names, not even in tests. You may follow another program's layout and conventions. But the project must draw or choose every icon, color and font itself.
 
-Roles are also split. A person or agent who operates a closed app only writes a description of what they see. Whoever writes code never operates that app and never reads its installed files. One session cannot hold both roles [@cc-cleanroom]. Code under licenses such as GPL, LGPL and AGPL may not be read or copied either.
+Roles are also split. An agent session that operates a closed app only writes a description of what it sees. Whoever writes code never operates that app and never reads its installed files. One session cannot hold both roles [@cc-cleanroom]. Code under licenses such as GPL, LGPL and AGPL may not be read or copied either.
 
 Every image, font and test file must be original work or have an accepted license, with its origin recorded in the same change. The WordCraft repository sums it up: it is built from public specifications and observation, and every asset is original or openly licensed [@wc-readme]. The rules also warn that saying code is clean-room is not proof. A reviewer may ask about code that looks like another implementation [@cc-cleanroom].
 
@@ -101,11 +101,11 @@ Imagine you notice a mistake in WordCraft. How does it get fixed? The path has a
 1. **Issue.** This is a public note on GitHub, like a card that describes a problem or an idea. Someone who wants to fix it usually says so in a comment. This way, two people do not do the same work [@wc-agents].
 2. **Pull request.** This is a request to accept a change. The person proposes the new text and explains what changed. The rules ask that each request deal with one subject and change nothing that the fix does not need [@cc-pr].
 3. **Description.** The request starts by saying what the user gains. It then says what the user saw, the cause, what changed, which test covers it and what was checked. If a check did not run, the request must say so. It must never be shown as passed [@cc-pr].
-4. **Automatic tests.** These are programs that check whether the app still behaves as it should. The repository has one command that runs formatting, code analysis, tests and checks of assets [@wc-readme]. A bug fix usually comes with a test that fails without the fix, unless the fix is too small to need one [@wc-agents].
+4. **Automatic tests.** These are programs that check whether the app still behaves as it should. The repository has one command that runs formatting, code analysis, tests, asset checks, layering checks and the web build [@wc-readme]. A bug fix usually comes with a test that fails without the fix, unless the fix is too small to need one [@wc-agents].
 5. **Review.** Another person reads the change and comments. The author is expected to answer requests for changes within three days [@cc-pr].
 6. **Merge.** This word means "to join". The change becomes part of the main version. In the shared rules, an ordinary change needs the approval of a maintainer. A decision proposal (an RFC) needs approval from a maintainer who is not its author [@cc-rfc0].
 
-There is also a path for bigger decisions that affect several apps. It is called an **RFC**, short for *Request for Comments*. Someone proposes the text. A comment period opens. It is usually three days, or seven days for bigger decisions. After that, the proposal can be merged if no objection is left unresolved [@cc-rfc0]. Anyone can comment.
+There is also a path for bigger decisions that affect several apps. It is called an **RFC**, short for *Request for Comments*. Someone proposes the text. A comment period opens. It is usually three days, or seven days when adding or removing an app or changing the decision process itself. After that, the proposal can be merged with a non-author maintainer's approval if no maintainer objection is left unresolved [@cc-rfc0]. Anyone can comment.
 
 One more detail. The rules also cover contributions made with the help of AI agents. These are welcome, but they follow the same rules [@cc-readme]. Before any step that a new commit cannot undo, such as publishing a release, the agent must ask the person who gave it the task [@wc-agents].
 
@@ -116,7 +116,7 @@ Code is only one part of the work. The shared rules say that anyone can take par
 Here are other ways to help.
 
 - Test WordCraft with your own documents (copies, remember) and report what breaks, on the project's GitHub issues page or on Discord [@wiki-wordcraft].
-- Attach the app's log file to a report. The project documentation names it as the file to attach to a bug report [@wc-readme].
+- Attach the app's log file, `logs/wordcraft.log`, to a report. It lives next to your preferences—on Linux in `$XDG_CONFIG_HOME/wordcraft/logs/` (usually `~/.config/wordcraft/logs/`), on macOS in `~/Library/Application Support/WordCraft/logs/`, and on Windows in `%APPDATA%\WordCraft\logs\`—and after a crash and relaunch, attach the rotated `wordcraft.1.log` instead [@wc-readme].
 - Fix typos, broken links and unclear wording. These can enter as ordinary requests [@cc-readme].
 - Suggest improvements to the Craft Wiki guides through GitHub. ArtCraft reviews each one before it goes live [@wiki-about].
 - Talk with the community on the ArtCraft Discord [@wc-readme].
@@ -125,12 +125,12 @@ A note about the Craft Wiki. Its text is, in general, under CC BY-SA 4.0. Anyone
 
 ## How this book is made
 
-The text is open. It is written in Markdown, a simple text format. WordCraft itself builds the .docx version from these files. Each chapter enters the project as a pull request, with tests. This is the same path you saw in the previous section. The text of the book is under the CC BY-SA 4.0 license. You can copy and adapt it. You must give credit, say what you changed and share the result under the same license.
+The text is open. It is written in Markdown, a simple text format. WordCraft itself builds the .docx version from these files. Each chapter enters the project as a pull request, with tests. This is the same path you saw in the previous section. The text of the book is under the CC BY-SA 4.0 license. You can copy and adapt it. You must give credit, link to the license, say what you changed and share the result under the same or a compatible license when you distribute it.
 
 This has a practical result. If you find a mistake, a confusing sentence or a fact that is out of date, you can propose a fix in the same way that you propose a change to the program. The book is one example of how open source also works for texts.
 
 ## Summary
 
-Open source is software with published code and a license that lets you read, change and share it. WordCraft, from the ArtCraft team, uses MIT or Apache-2.0, at your option. It is in alpha, so keep copies of important files. Every change goes through an issue, a pull request, review, tests and a merge. You can take part without programming.
+Open source is software with published code and a license that lets you read, change and share it. WordCraft, from the ArtCraft team, uses MIT or Apache-2.0, at your option. It is in alpha, so keep copies of important files. Changes enter through pull requests with review and automated tests, and usually start from an issue. You can take part without programming.
 
 In the next chapter, we open WordCraft and write a first document.
