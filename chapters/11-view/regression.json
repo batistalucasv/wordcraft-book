@@ -1,0 +1,344 @@
+{
+  "headings": [
+    "1 10. View and Outlining",
+    "2 10.1 Views",
+    "3 Choose a document view",
+    "3 Focus, movement and dark mode",
+    "2 10.2 Zoom",
+    "3 Change magnification and page fit",
+    "2 10.3 Show",
+    "3 Toggle guides, panes and field codes",
+    "2 10.4 Windows",
+    "3 Split, arrange and compare windows"
+  ],
+  "tables": [],
+  "figures": [],
+  "list_items": 26,
+  "commands": {
+    "outline.close": {
+      "label": "Close Outline View",
+      "location": "Outlining › Close",
+      "shortcut": ""
+    },
+    "outline.collapse": {
+      "label": "Collapse",
+      "location": "Outlining › Outline Tools",
+      "shortcut": "Alt+Shift+-"
+    },
+    "outline.demote": {
+      "label": "Demote",
+      "location": "Outlining › Outline Tools",
+      "shortcut": ""
+    },
+    "outline.demoteToBody": {
+      "label": "Demote to Body Text",
+      "location": "Outlining › Outline Tools",
+      "shortcut": ""
+    },
+    "outline.expand": {
+      "label": "Expand",
+      "location": "Outlining › Outline Tools",
+      "shortcut": "Alt+Shift+="
+    },
+    "outline.firstLineOnly": {
+      "label": "Show First Line Only",
+      "location": "Outlining › Outline Tools",
+      "shortcut": "Alt+Shift+L"
+    },
+    "outline.level": {
+      "label": "Outline Level",
+      "location": "Outlining › Outline Tools",
+      "shortcut": ""
+    },
+    "outline.moveDown": {
+      "label": "Move Down",
+      "location": "Outlining › Outline Tools",
+      "shortcut": ""
+    },
+    "outline.moveUp": {
+      "label": "Move Up",
+      "location": "Outlining › Outline Tools",
+      "shortcut": ""
+    },
+    "outline.promote": {
+      "label": "Promote",
+      "location": "Outlining › Outline Tools",
+      "shortcut": ""
+    },
+    "outline.promoteToHeading1": {
+      "label": "Promote to Heading 1",
+      "location": "Outlining › Outline Tools",
+      "shortcut": ""
+    },
+    "outline.selectSubtree": {
+      "label": "Select Heading and Content",
+      "location": "Outlining › Outline Tools",
+      "shortcut": ""
+    },
+    "outline.showAll": {
+      "label": "Show All Levels",
+      "location": "Outlining › Outline Tools",
+      "shortcut": "Alt+Shift+A"
+    },
+    "outline.showFormatting": {
+      "label": "Show Text Formatting",
+      "location": "Outlining › Outline Tools",
+      "shortcut": ""
+    },
+    "outline.showLevel": {
+      "label": "Show Level",
+      "location": "Outlining › Outline Tools",
+      "shortcut": ""
+    },
+    "outline.toggle": {
+      "label": "Expand or Collapse Heading",
+      "location": "Outlining › Outline Tools",
+      "shortcut": ""
+    },
+    "styles.copyFrom": {
+      "label": "Copy Styles",
+      "location": "View › Templates › Organizer",
+      "shortcut": ""
+    },
+    "styles.organizer": {
+      "label": "Organizer",
+      "location": "View › Templates › Organizer",
+      "shortcut": ""
+    },
+    "styles.rename": {
+      "label": "Rename Style",
+      "location": "View › Templates › Organizer",
+      "shortcut": ""
+    },
+    "tools.attachTemplate": {
+      "label": "Attach Template",
+      "location": "View › Templates › Templates and Add-ins",
+      "shortcut": ""
+    },
+    "tools.detachTemplate": {
+      "label": "Detach Template",
+      "location": "View › Templates › Templates and Add-ins",
+      "shortcut": ""
+    },
+    "tools.linkStyles": {
+      "label": "Automatically Update Document Styles",
+      "location": "View › Templates › Templates and Add-ins",
+      "shortcut": ""
+    },
+    "tools.macros": {
+      "label": "Macros",
+      "location": "View › Macros",
+      "shortcut": "Alt+F8"
+    },
+    "tools.recordMacro": {
+      "label": "Record Macro",
+      "location": "View › Macros",
+      "shortcut": ""
+    },
+    "tools.templates": {
+      "label": "Templates and Add-ins",
+      "location": "View › Templates",
+      "shortcut": ""
+    },
+    "tools.updateStyles": {
+      "label": "Update Styles from Template",
+      "location": "View › Templates › Templates and Add-ins",
+      "shortcut": ""
+    },
+    "view.arrangeAll": {
+      "label": "Arrange All",
+      "location": "View › Window",
+      "shortcut": ""
+    },
+    "view.darkMode": {
+      "label": "Switch Modes",
+      "location": "View › Dark Mode",
+      "shortcut": ""
+    },
+    "view.draft": {
+      "label": "Draft",
+      "location": "View › Views",
+      "shortcut": "Mod+Alt+N"
+    },
+    "view.fieldCodes": {
+      "label": "Field Codes",
+      "location": "View › Show",
+      "shortcut": "Alt+F9"
+    },
+    "view.focus": {
+      "label": "Focus",
+      "location": "View › Immersive",
+      "shortcut": ""
+    },
+    "view.fullScreen": {
+      "label": "Full Screen",
+      "location": "View › Window",
+      "shortcut": "F11"
+    },
+    "view.fullScreenView": {
+      "label": "Full Screen View",
+      "location": "View › Immersive",
+      "shortcut": ""
+    },
+    "view.gridlines": {
+      "label": "Gridlines",
+      "location": "View › Show",
+      "shortcut": ""
+    },
+    "view.hideWhiteSpace": {
+      "label": "Hide White Space",
+      "location": "View › Show",
+      "shortcut": ""
+    },
+    "view.immersive": {
+      "label": "Immersive Reader",
+      "location": "View › Immersive",
+      "shortcut": ""
+    },
+    "view.interfaceTheme": {
+      "label": "Interface Theme",
+      "location": "View › Dark Mode",
+      "shortcut": ""
+    },
+    "view.markdownSource": {
+      "label": "Markdown Source",
+      "location": "View › Views",
+      "shortcut": ""
+    },
+    "view.markdownSourceText": {
+      "label": "Markdown Source Text",
+      "location": "View › Views",
+      "shortcut": ""
+    },
+    "view.multiplePages": {
+      "label": "Multiple Pages",
+      "location": "View › Zoom",
+      "shortcut": ""
+    },
+    "view.navigationPane": {
+      "label": "Navigation Pane",
+      "location": "View › Show",
+      "shortcut": ""
+    },
+    "view.newWindow": {
+      "label": "New Window",
+      "location": "View › Window",
+      "shortcut": ""
+    },
+    "view.onePage": {
+      "label": "One Page",
+      "location": "View › Zoom",
+      "shortcut": ""
+    },
+    "view.outline": {
+      "label": "Outline",
+      "location": "View › Views",
+      "shortcut": "Mod+Alt+O"
+    },
+    "view.pageWidth": {
+      "label": "Page Width",
+      "location": "View › Zoom",
+      "shortcut": ""
+    },
+    "view.paperColor": {
+      "label": "Screen Paper Color",
+      "location": "View › Display",
+      "shortcut": ""
+    },
+    "view.printLayout": {
+      "label": "Print Layout",
+      "location": "View › Views",
+      "shortcut": "Mod+Alt+P"
+    },
+    "view.readColumnWidth": {
+      "label": "Reading Column Width",
+      "location": "Reading › Layout",
+      "shortcut": ""
+    },
+    "view.readLineSpacing": {
+      "label": "Reading Line Spacing",
+      "location": "Reading › Layout",
+      "shortcut": ""
+    },
+    "view.readMode": {
+      "label": "Read Mode",
+      "location": "View › Views",
+      "shortcut": ""
+    },
+    "view.readPageColor": {
+      "label": "Reading Page Color",
+      "location": "Reading › Layout",
+      "shortcut": ""
+    },
+    "view.readTextSize": {
+      "label": "Reading Text Size",
+      "location": "Reading › Layout",
+      "shortcut": ""
+    },
+    "view.ruler": {
+      "label": "Ruler",
+      "location": "View › Show",
+      "shortcut": ""
+    },
+    "view.sideBySide": {
+      "label": "View Side by Side",
+      "location": "View › Window",
+      "shortcut": ""
+    },
+    "view.sideToSide": {
+      "label": "Side to Side",
+      "location": "View › Page Movement",
+      "shortcut": ""
+    },
+    "view.split": {
+      "label": "Split",
+      "location": "View › Window",
+      "shortcut": "Mod+Alt+S"
+    },
+    "view.switchWindows": {
+      "label": "Switch Windows",
+      "location": "View › Window",
+      "shortcut": ""
+    },
+    "view.syncScroll": {
+      "label": "Synchronous Scrolling",
+      "location": "View › Window",
+      "shortcut": ""
+    },
+    "view.textSmoothing": {
+      "label": "Screen Text Smoothing",
+      "location": "View › Display",
+      "shortcut": ""
+    },
+    "view.vertical": {
+      "label": "Vertical",
+      "location": "View › Page Movement",
+      "shortcut": ""
+    },
+    "view.webLayout": {
+      "label": "Web Layout",
+      "location": "View › Views",
+      "shortcut": ""
+    },
+    "view.zoom": {
+      "label": "Zoom",
+      "location": "View › Zoom",
+      "shortcut": ""
+    },
+    "view.zoom100": {
+      "label": "100%",
+      "location": "View › Zoom",
+      "shortcut": ""
+    },
+    "view.zoomIn": {
+      "label": "Zoom In",
+      "location": "View › Zoom",
+      "shortcut": ""
+    },
+    "view.zoomOut": {
+      "label": "Zoom Out",
+      "location": "View › Zoom",
+      "shortcut": ""
+    }
+  }
+}
