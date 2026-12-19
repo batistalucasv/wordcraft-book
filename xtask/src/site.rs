@@ -8,8 +8,8 @@ use pulldown_cmark::{html, Event, Options, Parser, Tag, TagEnd};
 use std::{fs, path::Path};
 
 const STYLE: &str = "\
-:root{color-scheme:light dark;--ink:#1e242b;--soft:#596573;--paper:#fff;--surface:#f5f8fa;--line:#d5e1e7;--brand:#0f4761;--link:#156082;--accent:#e97132;--tip:#196b24;--note:#f2f6f8;--warn-bg:#fdf4ee;--tip-bg:#f1f8f2}
-@media(prefers-color-scheme:dark){:root{--ink:#e6ecf2;--soft:#9aa7b4;--paper:#131920;--surface:#1a222b;--line:#2c3844;--brand:#7cc4e2;--link:#5eb8de;--accent:#f08d57;--tip:#5bc269;--note:#19242e;--warn-bg:#291d16;--tip-bg:#152418}}
+:root{color-scheme:light dark;--ink:#1e242b;--soft:#596573;--paper:#fff;--surface:#f5f8fa;--line:#d5e1e7;--brand:#0f4761;--link:#156082;--accent:#e97132;--tip:#196b24;--note:#f2f6f8;--warn-bg:#fdf4ee;--tip-bg:#f1f8f2;--th-bg:#0f4761;--th-ink:#fff;--btn-bg:#156082;--btn-bg-hover:#0f4761;--btn-ink:#fff}
+@media(prefers-color-scheme:dark){:root{--ink:#e6ecf2;--soft:#9aa7b4;--paper:#131920;--surface:#1a222b;--line:#2c3844;--brand:#7cc4e2;--link:#5eb8de;--accent:#f08d57;--tip:#5bc269;--note:#19242e;--warn-bg:#291d16;--tip-bg:#152418;--th-bg:#154b66;--th-ink:#f2f7fa;--btn-bg:#1b6b90;--btn-bg-hover:#227da6;--btn-ink:#f4f9fc}}
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:46rem;padding:1.75rem 1.5rem 3rem;font:1.0625rem/1.75 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);overflow-wrap:break-word}
 a{color:var(--link);text-underline-offset:2px}a:hover{color:var(--brand)}
@@ -23,8 +23,8 @@ p{text-align:justify;hyphens:auto;text-wrap:pretty}
 .book-hero h1{margin:0 0 .45rem;padding:0;border:none;font-size:2.15rem}
 .book-sub{margin:0 0 1.25rem;color:var(--soft);font-size:1.1rem;text-align:left}
 .book-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
-.btn-primary{display:inline-block;padding:.5rem 1.05rem;background:var(--link);color:#fff;text-decoration:none;border-radius:999px;font-weight:600;font-size:.95rem}
-.btn-primary:hover{background:var(--brand);color:#fff}
+.btn-primary{display:inline-block;padding:.5rem 1.05rem;background:var(--btn-bg);color:var(--btn-ink);text-decoration:none;border-radius:999px;font-weight:600;font-size:.95rem}
+.btn-primary:hover{background:var(--btn-bg-hover);color:var(--btn-ink)}
 .dl-group{display:inline-flex;flex-wrap:wrap;gap:.45rem;align-items:center;color:var(--soft);font-size:.92rem;margin-left:.25rem}
 .dl-pill{display:inline-block;padding:.35rem .75rem;border:1px solid var(--line);background:var(--paper);border-radius:999px;text-decoration:none;font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
 .dl-pill:hover{border-color:var(--link)}
@@ -38,7 +38,7 @@ blockquote p{text-align:left;margin:.35rem 0}
 .wide{overflow-x:auto;margin:1.25rem 0}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
 th,td{border:1px solid var(--line);padding:.5rem .75rem;text-align:left;vertical-align:top}
-thead th{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:600}
+thead th{background:var(--th-bg);color:var(--th-ink);border-color:var(--th-bg);font-weight:600}
 tbody tr:nth-child(even){background:var(--surface)}
 figure{margin:1.6rem 0;padding:.75rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;text-align:center}
 img{max-width:100%;height:auto;border-radius:3px}
@@ -52,8 +52,8 @@ figcaption{color:var(--soft);font-size:.9rem;font-style:italic;margin-top:.55rem
 .toc ul a:hover{color:var(--link);text-decoration:underline}";
 
 const READ_STYLE: &str = "\
-:root{color-scheme:light dark;--ink:#1e242b;--soft:#596573;--paper:#fff;--desk:#e7edf1;--surface:#f5f8fa;--line:#d5e1e7;--brand:#0f4761;--link:#156082;--accent:#e97132;--tip:#196b24;--note:#f2f6f8;--warn-bg:#fdf4ee;--tip-bg:#f1f8f2}
-@media(prefers-color-scheme:dark){:root{--ink:#e6ecf2;--soft:#9aa7b4;--paper:#131920;--desk:#0a0e13;--surface:#1a222b;--line:#2c3844;--brand:#7cc4e2;--link:#5eb8de;--accent:#f08d57;--tip:#5bc269;--note:#19242e;--warn-bg:#291d16;--tip-bg:#152418}}
+:root{color-scheme:light dark;--ink:#1e242b;--soft:#596573;--paper:#fff;--desk:#e7edf1;--surface:#f5f8fa;--line:#d5e1e7;--brand:#0f4761;--link:#156082;--accent:#e97132;--tip:#196b24;--note:#f2f6f8;--warn-bg:#fdf4ee;--tip-bg:#f1f8f2;--th-bg:#0f4761;--th-ink:#fff}
+@media(prefers-color-scheme:dark){:root{--ink:#e6ecf2;--soft:#9aa7b4;--paper:#131920;--desk:#0a0e13;--surface:#1a222b;--line:#2c3844;--brand:#7cc4e2;--link:#5eb8de;--accent:#f08d57;--tip:#5bc269;--note:#19242e;--warn-bg:#291d16;--tip-bg:#152418;--th-bg:#154b66;--th-ink:#f2f7fa}}
 *{box-sizing:border-box}
 body{margin:0;height:100dvh;overflow:hidden;font:1.04rem/1.75 Georgia,'Times New Roman',serif;color:var(--ink);background:var(--desk)}
 a{color:var(--link)}
@@ -81,7 +81,7 @@ a.turn:hover{color:var(--brand);background:var(--paper)}
 .wide{overflow-x:auto;margin:1rem 0}
 table{width:100%;border-collapse:collapse;font:0.9rem/1.45 system-ui,sans-serif}
 th,td{border:1px solid var(--line);padding:.42rem .65rem;text-align:left;vertical-align:top}
-thead th{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:600}
+thead th{background:var(--th-bg);color:var(--th-ink);border-color:var(--th-bg);font-weight:600}
 tbody tr:nth-child(even){background:var(--surface)}
 figure{margin:1.2rem 0;padding:.6rem;background:var(--surface);border:1px solid var(--line);border-radius:5px;text-align:center}
 img{max-width:100%;height:auto;border-radius:2px}
@@ -550,5 +550,15 @@ mod tests {
         assert!(!html.contains("<script"), "{html}");
         assert!(!html.contains("javascript:"), "{html}");
         assert!(html.contains("bad") && html.contains("href=\"https://example.org\""), "{html}");
+    }
+
+    #[test]
+    fn callouts_get_tip_and_warning_classes_and_dark_surfaces_have_contrast() {
+        let html = render("> **Tip:** Save often.\n\n> **Aviso:** Guarde uma cópia.\n\n> **Note:** Plain note.\n", 1);
+        assert!(html.contains("<blockquote class=\"callout-tip\">"), "{html}");
+        assert!(html.contains("<blockquote class=\"callout-warn\">"), "{html}");
+        assert!(html.contains("<blockquote>\n<p><strong>Note:</strong>"), "{html}");
+        assert!(STYLE.contains("--th-bg:#154b66;--th-ink:#f2f7fa;--btn-bg:#1b6b90"));
+        assert!(READ_STYLE.contains("--th-bg:#154b66;--th-ink:#f2f7fa"));
     }
 }

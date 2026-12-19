@@ -117,7 +117,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 "chr": {"size": 10.0, "bold": true, "caps": true, "spacing": 2.5, "color": "#E97132"},
                 "para": {
                     "align": "left",
-                    "spaceBefore": 84.0,
+                    "spaceBefore": 56.0,
                     "spaceAfter": 10.0,
                     "borders": {"top": {"style": "single", "width": 4.5, "color": "#156082", "space": 16.0}}
                 }
@@ -131,7 +131,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 "chr": {"size": 9.5, "color": "#595959"},
                 "para": {
                     "align": "left",
-                    "spaceBefore": 430.0,
+                    "spaceBefore": 300.0,
                     "spaceAfter": 0.0,
                     "borders": {"top": {"style": "single", "width": 0.75, "color": "#D5E1E7", "space": 10.0}}
                 }
@@ -192,6 +192,38 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 }
             }),
         ),
+        command("styles.create", json!({"name": "QuoteTip", "basedOn": "Quote"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "QuoteTip",
+                "para": {
+                    "shading": "#F1F8F2",
+                    "borders": {
+                        "left": {"style": "single", "width": 3.0, "color": "#196B24", "space": 8.0},
+                        "top": {"style": "single", "width": 0.5, "color": "#D4EBD7", "space": 6.0},
+                        "bottom": {"style": "single", "width": 0.5, "color": "#D4EBD7", "space": 6.0},
+                        "right": {"style": "single", "width": 0.5, "color": "#D4EBD7", "space": 8.0}
+                    }
+                }
+            }),
+        ),
+        command("styles.create", json!({"name": "QuoteWarning", "basedOn": "Quote"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "QuoteWarning",
+                "para": {
+                    "shading": "#FDF4EE",
+                    "borders": {
+                        "left": {"style": "single", "width": 3.0, "color": "#E97132", "space": 8.0},
+                        "top": {"style": "single", "width": 0.5, "color": "#F5D9C6", "space": 6.0},
+                        "bottom": {"style": "single", "width": 0.5, "color": "#F5D9C6", "space": 6.0},
+                        "right": {"style": "single", "width": 0.5, "color": "#F5D9C6", "space": 8.0}
+                    }
+                }
+            }),
+        ),
         command(
             "styles.modify",
             json!({
@@ -246,7 +278,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
     }
     markdown.push_str("MARKER-CONTENTS\n\n");
 
-    let (mut figures, mut tables) = (0, 0);
+    let (mut figures, mut tables, mut callouts) = (0, 0, 0);
     for (chapter_idx, chapter) in edition.chapters.iter().enumerate() {
         let chapter_num = chapter_idx + 1;
         let mut topic_num = 0;
@@ -259,10 +291,26 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             } else if in_fence {
                 markdown.push_str(line);
             } else if let Some(rest) = line.strip_prefix("# ") {
-                markdown.push_str(&format!("# {chapter_num}. {rest}"));
+                let marker = format!("MARKER-CH-{chapter_num}-END");
+                markdown.push_str(&format!("# {marker}{chapter_num}. {rest}"));
+                commands.extend([
+                    select(&format!("{marker}{chapter_num}.")),
+                    command("format.color", json!({"color": "E97132"})),
+                    select(&marker),
+                    command("text.delete", json!({})),
+                ]);
             } else if let Some(rest) = line.strip_prefix("## ") {
                 topic_num += 1;
                 markdown.push_str(&format!("## {chapter_num}.{topic_num} {rest}"));
+            } else if let Some(callout_style) = callout_style_for(line) {
+                callouts += 1;
+                let marker = format!("MARKER-CALLOUT-{callouts}-END ");
+                markdown.push_str(&format!("> {marker}{}", &line[2..]));
+                commands.extend([
+                    select(&marker),
+                    command("styles.apply", json!({"style": callout_style})),
+                    command("text.delete", json!({})),
+                ]);
             } else if let Some(Figure { caption, file, alt }) = text::figure(line) {
                 figures += 1;
                 let marker = format!("MARKER-FIGURE-{figures}-END");
@@ -306,6 +354,17 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         command("references.updateFields", json!({"all": true})),
     ]);
     (markdown, commands)
+}
+
+fn callout_style_for(line: &str) -> Option<&'static str> {
+    let rest = line.strip_prefix("> ")?;
+    if rest.starts_with("**Warning:") || rest.starts_with("**Aviso:") {
+        Some("QuoteWarning")
+    } else if rest.starts_with("**Tip:") || rest.starts_with("**Dica:") {
+        Some("QuoteTip")
+    } else {
+        None
+    }
 }
 
 /// Fails unless every piece of the sources is in the built book, in order, and no marker is left.
@@ -361,6 +420,8 @@ mod tests {
         assert!(blocks
             .iter()
             .any(|b| b["style"] == "TOC1" && b["text"].as_str().is_some_and(|t| t.starts_with("2. Second chapter"))));
+        assert!(blocks.iter().any(|b| b["style"] == "CoverEyebrow"));
+        assert!(blocks.iter().any(|b| b["style"] == "CoverCredit"));
 
         // Partly translated: `build` itself checks that the translated and the English text are all there.
         let docx = build(&Edition::translated(&book, "pt-br").unwrap(), &wordcraft, &dist).unwrap();
@@ -385,5 +446,24 @@ mod tests {
         assert!(nothing_lost(&edition, &pieces[..pieces.len() - 1].join("\n")).is_err());
         assert!(nothing_lost(&edition, &pieces.iter().rev().cloned().collect::<Vec<_>>().join("\n")).is_err());
         assert!(nothing_lost(&edition, &format!("{}\nMARKER-FIGURE-1-END", pieces.join("\n"))).is_err());
+    }
+
+    #[test]
+    fn script_accents_chapter_numbers_and_warning_callouts() {
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixture");
+        let mut edition = Edition::english(&Book::load(&fixture).unwrap()).unwrap();
+        edition.chapters[0]
+            .text
+            .push_str("\n> **Warning:** Keep a copy.\n\n> **Tip:** Press Ctrl+S.\n");
+        let (markdown, commands) = script(&edition);
+        assert!(markdown.contains("# MARKER-CH-1-END1. First chapter"));
+        assert!(markdown.contains("> MARKER-CALLOUT-1-END **Warning:** Keep a copy."));
+        assert!(markdown.contains("> MARKER-CALLOUT-2-END **Tip:** Press Ctrl+S."));
+        let has_cmd = |id: &str, needle: &str| commands.iter().any(|c| c["command"] == id && c.to_string().contains(needle));
+        assert!(has_cmd("format.color", "E97132"));
+        assert!(has_cmd("styles.apply", "QuoteWarning"));
+        assert!(has_cmd("styles.apply", "QuoteTip"));
+        assert!(has_cmd("table.style", "GridTable4AccentBlue"));
+        assert!(has_cmd("insert.header", &edition.title));
     }
 }
