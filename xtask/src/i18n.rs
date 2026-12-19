@@ -140,11 +140,21 @@ pub fn chapter_catalog(chapter: &Chapter, locale: &str) -> PathBuf {
 
 fn book_words(book: &Book) -> Vec<String> {
     let config = &book.config;
-    [config.title.as_str(), &config.subtitle, &config.credit]
-        .into_iter()
-        .chain(edition::WORDS)
-        .map(str::to_owned)
-        .collect()
+    let pub_meta = &config.publication;
+    [
+        config.title.as_str(),
+        &config.subtitle,
+        &config.credit,
+        &pub_meta.authors,
+        &pub_meta.disclaimer,
+        &pub_meta.subjects,
+        &pub_meta.identifier,
+    ]
+    .into_iter()
+    .filter(|s| !s.is_empty())
+    .map(str::to_owned)
+    .chain(edition::WORDS.into_iter().map(str::to_owned))
+    .collect()
 }
 
 /// What is wrong with the catalogs of every language in `book.toml`.
