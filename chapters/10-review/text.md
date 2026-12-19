@@ -174,4 +174,4 @@ If a document contains handwritten ink annotations drawn from the **Draw** tab, 
 
 The **Review** tab brings proofing, collaboration and protection together. **Proofing** checks spelling and grammar (`F7`), looks up synonyms (`Shift+F7`) and counts words (`Ctrl+Shift+G`). **Read Aloud** (`Ctrl+Alt+Space`) speaks the draft aloud, **Language** assigns proofing languages and manages language packs (while **Translate** stays unavailable offline), and **Accessibility** checks structure and alt text. For teamwork, **Comments** (`Ctrl+Alt+M`) holds threaded feedback, **Track Changes** (`Ctrl+Shift+E`) records edits with **Accept** and **Reject** controls, **Compare** and **Combine** highlight differences between files, **Restrict Editing** locks down changes (while **Block Authors** stays unavailable offline) and **Hide Ink** toggles ink strokes.
 
-The next chapter covers the **View** tab and **Outlining** mode, for changing how your document appears on screen.
+A later chapter covers the **View** tab and **Outlining** mode, for changing how your document appears on screen.
