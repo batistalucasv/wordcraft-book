@@ -9,8 +9,18 @@ use std::{
 /// `book.toml`.
 #[derive(Deserialize)]
 pub struct Config {
+    pub title: String,
+    pub subtitle: String,
+    pub credit: String,
     pub banned_terms: Vec<String>,
     pub chapters: Vec<String>,
+    pub wordcraft: WordCraft,
+}
+
+/// The WordCraft that builds the book. CI also reads `url` and `sha256`.
+#[derive(Deserialize)]
+pub struct WordCraft {
+    pub version: String,
 }
 
 /// A chapter's `chapter.toml`.

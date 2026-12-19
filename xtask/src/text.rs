@@ -45,6 +45,56 @@ pub fn citations(text: &str) -> Result<Vec<&str>, String> {
     Ok(tags)
 }
 
+/// The row of dashes under a table's header.
+pub fn is_table_rule(line: &str) -> bool {
+    line.starts_with('|') && line.contains('-') && line.chars().all(|c| matches!(c, '|' | '-' | ':' | ' '))
+}
+
+/// A table row's cells.
+pub fn cells(line: &str) -> Vec<&str> {
+    line.trim().trim_matches('|').split('|').map(str::trim).collect()
+}
+
+/// What the reader sees of a line or cell: no emphasis marks and no link addresses.
+pub fn visible(text: &str) -> String {
+    let mut seen = String::new();
+    let mut rest = text;
+    while let Some(open) = rest.find('[') {
+        let (before, link) = rest.split_at(open);
+        seen.push_str(before);
+        let parts = link[1..].split_once("](").filter(|(label, _)| !label.contains(']'));
+        if let Some((label, (_, after))) = parts.and_then(|(label, tail)| Some((label, tail.split_once(')')?))) {
+            seen.push_str(label);
+            rest = after;
+        } else {
+            seen.push('[');
+            rest = &link[1..];
+        }
+    }
+    seen.push_str(rest);
+    one_spaced(&seen.replace(['*', '`'], ""))
+}
+
+pub fn one_spaced(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// Every piece of text a reader must find in the built book, in order.
+pub fn visible_pieces(markdown: &str) -> Vec<String> {
+    let mut pieces = Vec::new();
+    for line in markdown.lines().filter(|l| !l.is_empty() && !is_table_rule(l)) {
+        if line.starts_with('|') {
+            pieces.extend(cells(line).into_iter().map(visible));
+        } else if let Some(figure) = figure(line) {
+            pieces.push(visible(figure.caption));
+        } else {
+            pieces.push(visible(split_mark(line).1));
+        }
+    }
+    pieces.retain(|p| !p.is_empty());
+    pieces
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -69,5 +119,14 @@ mod tests {
         for bad in ["open [@a", "two [@a; @b]", "empty [@]"] {
             assert!(citations(bad).is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn visible_text_drops_marks_and_addresses_only() {
+        assert_eq!(visible("See **the** [site](https://x.y/z) [1], `a` [b] c."), "See the site [1], a [b] c.");
+        assert_eq!(
+            visible_pieces("# T\n\n| A | [B](https://b) |\n|---|---|\n| 1 |  |\n\n![C](figures/c.png \"alt\")"),
+            ["T", "A", "B", "1", "C"]
+        );
     }
 }
