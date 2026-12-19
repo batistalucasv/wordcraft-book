@@ -1,3 +1,4 @@
+# context<TAB>English<TAB>translation. Delete a row's # once it is translated.
 # Strings of the book itself. One per line: context<TAB>English<TAB>translation.
 @id	language.name	Português (Brasil)
 @id	language.tag	pt-BR

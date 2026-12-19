@@ -40,7 +40,14 @@ accessed = "2026-12-19"
 tag = "wc-readme"
 author = "ArtCraft Team"
 title = "WordCraft: README"
-url = "https://github.com/storytold/wordcraft/blob/main/README.md"
+url = "https://github.com/storytold/wordcraft/blob/94d50a1e90f8531b7c061f97e9f4d2d6c1dc96dc/README.md"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "wc-gaps"
+author = "ArtCraft Team"
+title = "WordCraft: Where we fall short"
+url = "https://github.com/storytold/wordcraft/blob/94d50a1e90f8531b7c061f97e9f4d2d6c1dc96dc/docs/gaps.md"
 accessed = "2026-12-19"
 
 [[reference]]
@@ -48,21 +55,21 @@ tag = "wc-license-mit"
 author = "ArtCraft Team and the WordCraft contributors"
 title = "WordCraft: LICENSE-MIT"
 year = "2026"
-url = "https://github.com/storytold/wordcraft/blob/main/LICENSE-MIT"
+url = "https://github.com/storytold/wordcraft/blob/94d50a1e90f8531b7c061f97e9f4d2d6c1dc96dc/LICENSE-MIT"
 accessed = "2026-12-19"
 
 [[reference]]
 tag = "wc-license-apache"
 author = "ArtCraft Team and the WordCraft contributors"
 title = "WordCraft: LICENSE-APACHE"
-url = "https://github.com/storytold/wordcraft/blob/main/LICENSE-APACHE"
+url = "https://github.com/storytold/wordcraft/blob/94d50a1e90f8531b7c061f97e9f4d2d6c1dc96dc/LICENSE-APACHE"
 accessed = "2026-12-19"
 
 [[reference]]
 tag = "wc-agents"
 author = "ArtCraft Team"
 title = "WordCraft: AGENTS.md (rules for agents in Craft repositories)"
-url = "https://github.com/storytold/wordcraft/blob/main/AGENTS.md"
+url = "https://github.com/storytold/wordcraft/blob/94d50a1e90f8531b7c061f97e9f4d2d6c1dc96dc/AGENTS.md"
 accessed = "2026-12-19"
 
 [[reference]]
@@ -95,6 +102,13 @@ url = "https://craft.wiki/apps/wordcraft/overview/"
 accessed = "2026-12-19"
 
 [[reference]]
+tag = "wiki-recovery"
+author = "Craft Wiki"
+title = "WordCraft: Recovery"
+url = "https://craft.wiki/apps/wordcraft/recovery/"
+accessed = "2026-12-19"
+
+[[reference]]
 tag = "wiki-studio"
 author = "Craft Wiki"
 title = "ArtCraft Studio"
@@ -105,26 +119,26 @@ accessed = "2026-12-19"
 tag = "cc-readme"
 author = "ArtCraft Team"
 title = "craft-contrib: README"
-url = "https://github.com/storytold/craft-contrib/blob/main/README.md"
+url = "https://github.com/storytold/craft-contrib/blob/beb89ae5d3e3d0570cfee7f52fd7e2ee4f5c77df/README.md"
 accessed = "2026-12-19"
 
 [[reference]]
 tag = "cc-cleanroom"
 author = "ArtCraft Team"
 title = "craft-contrib: Clean room, assets and fixtures"
-url = "https://github.com/storytold/craft-contrib/blob/main/standards/clean-room.md"
+url = "https://github.com/storytold/craft-contrib/blob/beb89ae5d3e3d0570cfee7f52fd7e2ee4f5c77df/standards/clean-room.md"
 accessed = "2026-12-19"
 
 [[reference]]
 tag = "cc-pr"
 author = "ArtCraft Team"
 title = "craft-contrib: Pull requests"
-url = "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md"
+url = "https://github.com/storytold/craft-contrib/blob/beb89ae5d3e3d0570cfee7f52fd7e2ee4f5c77df/standards/pull-requests.md"
 accessed = "2026-12-19"
 
 [[reference]]
 tag = "cc-rfc0"
 author = "ArtCraft Team"
 title = "RFC-0000: How we make decisions"
-url = "https://github.com/storytold/craft-contrib/blob/main/rfcs/0000-decision-process.md"
+url = "https://github.com/storytold/craft-contrib/blob/beb89ae5d3e3d0570cfee7f52fd7e2ee4f5c77df/rfcs/0000-decision-process.md"
 accessed = "2026-12-19"
