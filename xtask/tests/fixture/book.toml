@@ -1,0 +1,8 @@
+title = "Fixture"
+subtitle = "A small book for the tool's tests"
+credit = "Not part of the real book."
+banned_terms = []
+chapters = ["01-first", "02-second"]
+
+[wordcraft]
+version = "0.21.0"

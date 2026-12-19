@@ -1,0 +1,14 @@
+[[reference]]
+tag = "source-a"
+author = "Author A"
+title = "Title A"
+year = "2007"
+url = "https://example.org/a"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "source-b"
+author = "Author B"
+title = "Title B"
+url = "https://example.org/b"
+accessed = "2026-12-19"
