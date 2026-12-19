@@ -24,13 +24,13 @@ You need Rust and `wordcraft-cli` at the version in `book.toml`, on `PATH` or na
 
 ```sh
 cargo xtask check    # look for defects in the sources
-cargo xtask build    # make the docx and the PDF in dist/
+cargo xtask build    # make the docx, the PDF and the website in dist/
 cargo xtask regression            # compare with each chapter's regression.json
 cargo xtask regression --update   # accept the change
 cargo xtask ci       # everything CI runs
 ```
 
-CI attaches the docx and the PDF to each run.
+CI attaches the docx and the PDF to each run. After each merge to `main`, the website is published at <https://batistalucasv.github.io/wordcraft-book/>. It is public, even while this repository is private.
 
 ## Translate
 

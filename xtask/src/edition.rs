@@ -14,10 +14,22 @@ pub struct Labels {
     pub accessed: String,
     pub figure: String,
     pub missing: String,
+    pub previous: String,
+    pub next: String,
+    pub download: String,
 }
 
 /// The English of `Labels`.
-pub const WORDS: [&str; 5] = ["Contents", "References", "Accessed", "Figure", "Illustration to come"];
+pub const WORDS: [&str; 8] = [
+    "Contents",
+    "References",
+    "Accessed",
+    "Figure",
+    "Illustration to come",
+    "Previous",
+    "Next",
+    "Download",
+];
 
 pub struct Edition {
     pub title: String,
@@ -25,6 +37,10 @@ pub struct Edition {
     pub credit: String,
     /// The language tag, such as `en-US`.
     pub language: String,
+    /// The language's own name for itself.
+    pub language_name: String,
+    /// The folder of a translation's catalogs and pages; none for English.
+    pub locale: Option<String>,
     /// The name of the built files, without an extension.
     pub file_name: String,
     pub labels: Labels,
@@ -32,6 +48,7 @@ pub struct Edition {
 }
 
 pub struct EditionChapter {
+    pub name: String,
     pub folder: PathBuf,
     /// Markdown, with `[1]` for each citation and the reference list at the end.
     pub text: String,
@@ -46,6 +63,15 @@ impl Edition {
         Edition::new(book, Some(locale))
     }
 
+    /// English first, then every translation in `book.toml`.
+    pub fn all(book: &Book) -> Result<Vec<Edition>, String> {
+        let mut editions = vec![Edition::english(book)?];
+        for locale in &book.config.translations {
+            editions.push(Edition::translated(book, locale)?);
+        }
+        Ok(editions)
+    }
+
     fn new(book: &Book, locale: Option<&str>) -> Result<Edition, String> {
         let catalog = locale.map_or_else(|| Ok(Catalog::default()), |l| Catalog::load(&i18n::book_catalog(book, l)))?;
         let word = |english: &str| catalog.get(english).to_owned();
@@ -55,6 +81,9 @@ impl Edition {
             accessed: word("Accessed"),
             figure: word("Figure"),
             missing: word("Illustration to come"),
+            previous: word("Previous"),
+            next: word("Next"),
+            download: word("Download"),
         };
         let mut chapters = Vec::new();
         for c in &book.chapters {
@@ -69,6 +98,8 @@ impl Edition {
             subtitle: word(&book.config.subtitle),
             credit: word(&book.config.credit),
             language: catalog.id("language.tag").unwrap_or("en-US").to_owned(),
+            language_name: catalog.id("language.name").unwrap_or("English").to_owned(),
+            locale: locale.map(str::to_owned),
             file_name: locale.map_or_else(|| "wordcraft-book".to_owned(), |l| format!("wordcraft-book.{l}")),
             labels,
             chapters,
@@ -80,6 +111,7 @@ fn chapter(chapter: &Chapter, source: &str, labels: &Labels) -> Result<EditionCh
     let text = number_citations(&missing::with_notices(source, &labels.missing), &chapter.references, labels)
         .map_err(|e| format!("chapters/{}: {e}", chapter.name))?;
     Ok(EditionChapter {
+        name: chapter.name.clone(),
         folder: chapter.folder.clone(),
         text,
     })
@@ -138,6 +170,9 @@ mod tests {
             accessed: "Seen".into(),
             figure: "F".into(),
             missing: "M".into(),
+            previous: "P".into(),
+            next: "N".into(),
+            download: "D".into(),
         };
         let text = number_citations("B [@b]. A [@a]. B [@b].", &[reference("a"), reference("b")], &labels).unwrap();
         assert!(text.starts_with("B [1]. A [2]. B [1].\n\n## R\n\n[1] Author b."), "{text}");

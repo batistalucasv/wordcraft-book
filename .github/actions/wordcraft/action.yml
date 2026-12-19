@@ -1,0 +1,15 @@
+name: Install WordCraft
+description: Put the wordcraft-cli pinned in book.toml on PATH
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        set -euo pipefail
+        field() { sed -n "s/^$1 = \"\(.*\)\"/\1/p" book.toml; }
+        curl -fsSL --retry 3 "$(field url)" -o "$RUNNER_TEMP/wordcraft.tar.gz"
+        echo "$(field sha256)  $RUNNER_TEMP/wordcraft.tar.gz" | sha256sum --check
+        mkdir "$RUNNER_TEMP/wordcraft"
+        tar xzf "$RUNNER_TEMP/wordcraft.tar.gz" -C "$RUNNER_TEMP/wordcraft" --strip-components 1
+        echo "$RUNNER_TEMP/wordcraft/bin" >> "$GITHUB_PATH"
