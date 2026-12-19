@@ -68,15 +68,15 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 A book about WordCraft. Its content is text, not app code: the rules above apply where they fit, and these complete them.
 
 - **Language.** English is the source, for the book and the repository. Other languages are translations of it, never edited first.
-- **Layout.** Each chapter is a folder in `chapters/`, like a crate, with `chapter.toml` (its title), `text.md`, `references.toml` and `figures/`. `xtask/` is the tool. `book.toml` sets the order and the WordCraft version.
+- **Layout.** Each chapter is a folder in `chapters/`, like a crate, with `chapter.toml` (its title and the ids of the WordCraft commands it explains), `regression.json` (written by the tool), `text.md`, `references.toml` and `figures/`. `xtask/` is the tool. `book.toml` sets the order and the WordCraft version.
 - **Flow.** One step at a time. Nothing goes straight to `main`. A PR covers one chapter, or one group of topics of a chapter, and links its issue; its commits are small, one topic each. A chapter's folder is created by its own PR, never in advance. Changes to `.github/workflows/`, to the tool or to the WordCraft version are PRs of their own. Merging is the repository owner's decision.
 - **Docx.** WordCraft builds the `.docx` from the Markdown text. Don't edit or commit a docx or PDF: edit the text.
 - **No filler.** Don't commit placeholder text or empty chapters.
 - **Each feature** gets: what it does, where it is, steps, shortcut, a tip, and the alpha's limits if there are any. The heading may use an easier name, but the name the app shows stands next to it in *italics*.
 - **Plain English.** Short sentences, one paragraph per line, no idioms: that is what makes translation easy.
-- **Facts.** Run the steps in the pinned WordCraft before writing them.
+- **Facts.** Run the steps in the pinned WordCraft before writing them. List the ids of the commands you explain (`wordcraft-cli commands`) in `commands`: the regression check then says when a label, place or shortcut changes.
 - **References.** Cite outside facts with `[@tag]`, and only pages you opened. Each tag has an entry in the chapter's `references.toml` (`tag`, `author`, `title`, `year` if shown, `url`, `accessed`).
 - **Wiki.** The wiki chapter adapts Craft Wiki (text under CC BY-SA 4.0). Record the wiki commit and say what was adapted. The wiki's terms license its text and don't mention its screenshots: take our own.
 - **Figures.** PNG or JPEG, ours or under an allowed licence, with alt text and a row in `ATTRIBUTION.md`. No personal data on screen.
 - **GitHub.** Don't write an at sign followed by text in issues, PRs or commits unless you mean to notify that person. Write "clean-room" in full.
-- **Checks.** `cargo xtask ci` runs all of them: format, lints, the tool's tests and `cargo xtask check`, which looks for defects in the sources, and `cargo xtask build`, which makes the docx and PDF in `dist/` and fails if any text is missing from them. They need `wordcraft-cli` at the version in `book.toml`, on `PATH` or named by `WORDCRAFT_CLI`. Run it before every push.
+- **Checks.** `cargo xtask ci` runs all of them: format, lints, the tool's tests and `cargo xtask check`, which looks for defects in the sources, and `cargo xtask build`, which makes the docx and PDF in `dist/` and fails if any text is missing from them, and `cargo xtask regression`, which compares the built book with each chapter's `regression.json`. If a change there is intended, run it with `--update` and explain it in the PR. They need `wordcraft-cli` at the version in `book.toml`, on `PATH` or named by `WORDCRAFT_CLI`. Run it before every push.
