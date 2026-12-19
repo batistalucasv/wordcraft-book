@@ -144,7 +144,10 @@ pub fn build(editions: &[Edition], dist: &Path) -> Result<(), String> {
             let page = root.join(&chapter.name);
             write(&page.join("index.html"), &chapter_page(edition, editions, i))?;
             for figure in chapter.text.lines().filter_map(text::figure) {
-                copy(&chapter.folder.join(figure.file), &page.join(figure.file))?;
+                copy(
+                    &crate::book::figure_path(&chapter.folder, edition.locale.as_deref(), figure.file),
+                    &page.join(figure.file),
+                )?;
             }
         }
     }

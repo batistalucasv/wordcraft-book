@@ -25,7 +25,7 @@ pub fn book(book: &Book) -> Result<Vec<String>, String> {
     for chapter in &book.chapters {
         let mut found = lines(&chapter.text, &chapter.config.title, &book.config.banned_terms);
         found.extend(references(chapter));
-        found.extend(figures(chapter, &attribution)?);
+        found.extend(figures(chapter, &book.config.translations, &attribution)?);
         found.extend(missing::problems(chapter));
         problems.extend(found.into_iter().map(|p| format!("chapters/{}: {p}", chapter.name)));
     }
@@ -97,7 +97,7 @@ fn references(chapter: &Chapter) -> Vec<String> {
     problems
 }
 
-fn figures(chapter: &Chapter, attribution: &str) -> Result<Vec<String>, String> {
+fn figures(chapter: &Chapter, translations: &[String], attribution: &str) -> Result<Vec<String>, String> {
     let mut problems = Vec::new();
     let used: BTreeSet<String> = chapter
         .text
@@ -106,10 +106,33 @@ fn figures(chapter: &Chapter, attribution: &str) -> Result<Vec<String>, String> 
         .filter(|f| !f.is_missing())
         .map(|f| f.file.to_owned())
         .collect();
-    let on_disk: BTreeSet<String> = book::names_in(&chapter.folder.join("figures"))?
-        .into_iter()
-        .map(|n| format!("figures/{n}"))
-        .collect();
+    let figures_dir = chapter.folder.join("figures");
+    let mut on_disk = BTreeSet::new();
+    for name in book::names_in(&figures_dir)? {
+        let path = figures_dir.join(&name);
+        if path.is_dir() {
+            if !translations.contains(&name) {
+                problems.push(format!("figures/{name}: unexpected folder in figures/"));
+            }
+            let locale_dir = path;
+            for loc_name in book::names_in(&locale_dir)? {
+                let loc_rel = format!("figures/{name}/{loc_name}");
+                let base_rel = format!("figures/{loc_name}");
+                if !used.contains(&base_rel) {
+                    problems.push(format!("{loc_rel}: not used in the text"));
+                } else {
+                    if ![".png", ".jpg", ".jpeg"].iter().any(|e| loc_rel.ends_with(e)) {
+                        problems.push(format!("{loc_rel}: figures are PNG or JPEG"));
+                    }
+                    if !attribution.contains(&format!("`chapters/{}/{loc_rel}`", chapter.name)) {
+                        problems.push(format!("{loc_rel}: no row in ATTRIBUTION.md"));
+                    }
+                }
+            }
+        } else {
+            on_disk.insert(format!("figures/{name}"));
+        }
+    }
     problems.extend(used.difference(&on_disk).map(|f| format!("{f}: used in the text but missing")));
     problems.extend(on_disk.difference(&used).map(|f| format!("{f}: not used in the text")));
     for file in &used {
@@ -185,8 +208,8 @@ mod tests {
     #[test]
     fn a_figure_needs_its_file_and_its_attribution() {
         let c = chapter("![C](figures/a.png \"alt\")", &[]);
-        assert_eq!(figures(&c, "| `chapters/01-x/figures/a.png` |").unwrap().len(), 1);
-        assert_eq!(figures(&c, "").unwrap().len(), 2);
+        assert_eq!(figures(&c, &[], "| `chapters/01-x/figures/a.png` |").unwrap().len(), 1);
+        assert_eq!(figures(&c, &[], "").unwrap().len(), 2);
     }
 
     #[test]

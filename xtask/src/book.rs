@@ -94,6 +94,17 @@ pub fn names_in(folder: &Path) -> Result<Vec<String>, String> {
     Ok(names)
 }
 
+/// Resolves a chapter figure path, preferring `figures/<locale>/<name>` when present.
+pub fn figure_path(chapter_folder: &Path, locale: Option<&str>, file: &str) -> PathBuf {
+    if let (Some(locale), Some(name)) = (locale, file.strip_prefix("figures/")) {
+        let localized = chapter_folder.join("figures").join(locale).join(name);
+        if localized.is_file() {
+            return localized;
+        }
+    }
+    chapter_folder.join(file)
+}
+
 impl Book {
     pub fn load(root: &Path) -> Result<Book, String> {
         let config: Config = read_toml(&root.join("book.toml"))?;
@@ -120,5 +131,23 @@ impl Book {
             cover: cover.exists().then_some(cover),
             chapters,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn figure_path_prefers_localized_screenshot_when_present() {
+        let dir = std::env::temp_dir().join(format!("wordcraft-book-figpath-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(dir.join("figures/pt-br")).unwrap();
+        fs::write(dir.join("figures/a.png"), "").unwrap();
+        fs::write(dir.join("figures/pt-br/a.png"), "").unwrap();
+        assert_eq!(figure_path(&dir, None, "figures/a.png"), dir.join("figures/a.png"));
+        assert_eq!(figure_path(&dir, Some("pt-br"), "figures/a.png"), dir.join("figures/pt-br/a.png"));
+        assert_eq!(figure_path(&dir, Some("pt-br"), "figures/b.png"), dir.join("figures/b.png"));
+        let _ = fs::remove_dir_all(&dir);
     }
 }
