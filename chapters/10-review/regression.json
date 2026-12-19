@@ -1,0 +1,288 @@
+{
+  "headings": [
+    "1 10. Review",
+    "2 10.1 Spelling and grammar",
+    "3 Check spelling and grammar",
+    "3 Look up synonyms and count words",
+    "2 10.2 Read Aloud",
+    "3 Listen to the document",
+    "2 10.3 Language",
+    "3 Set the proofing language and language packs",
+    "3 What is not available: Translate",
+    "2 10.4 Comments",
+    "3 Add, reply to and resolve comments",
+    "3 Move between comments and hide them",
+    "2 10.5 Track changes",
+    "3 Turn tracking on and choose how markup appears",
+    "3 Accept or reject changes",
+    "2 10.6 Compare",
+    "3 Compare or combine two documents",
+    "2 10.7 Protect",
+    "3 Restrict editing",
+    "3 What is not available: Block Authors",
+    "2 10.8 Accessibility",
+    "3 Check accessibility and alt text",
+    "3 Hide ink while reviewing",
+    "2 10.9 Summary"
+  ],
+  "tables": [],
+  "figures": [],
+  "list_items": 37,
+  "commands": {
+    "file.accessibility": {
+      "label": "Check Accessibility",
+      "location": "Review › Accessibility",
+      "shortcut": ""
+    },
+    "proof.installPack": {
+      "label": "Install Language Pack",
+      "location": "File › Options › Language",
+      "shortcut": ""
+    },
+    "proof.packs": {
+      "label": "Language Packs",
+      "location": "File › Options › Language",
+      "shortcut": ""
+    },
+    "proof.removePack": {
+      "label": "Remove Language Pack",
+      "location": "File › Options › Language",
+      "shortcut": ""
+    },
+    "readAloud.next": {
+      "label": "Next Sentence",
+      "location": "Review › Speech",
+      "shortcut": ""
+    },
+    "readAloud.playPause": {
+      "label": "Play/Pause",
+      "location": "Review › Speech",
+      "shortcut": ""
+    },
+    "readAloud.previous": {
+      "label": "Previous Sentence",
+      "location": "Review › Speech",
+      "shortcut": ""
+    },
+    "readAloud.skipCitations": {
+      "label": "Skip Citations and Bibliography",
+      "location": "Review › Speech",
+      "shortcut": ""
+    },
+    "readAloud.speed": {
+      "label": "Reading Speed",
+      "location": "Review › Speech",
+      "shortcut": ""
+    },
+    "readAloud.status": {
+      "label": "Read Aloud Status",
+      "location": "Review › Speech",
+      "shortcut": ""
+    },
+    "readAloud.stop": {
+      "label": "Stop Reading",
+      "location": "Review › Speech",
+      "shortcut": ""
+    },
+    "review.accept": {
+      "label": "Accept",
+      "location": "Review › Changes",
+      "shortcut": ""
+    },
+    "review.acceptAll": {
+      "label": "Accept All Changes",
+      "location": "Review › Changes",
+      "shortcut": ""
+    },
+    "review.acceptAndNext": {
+      "label": "Accept and Move to Next",
+      "location": "Review › Changes",
+      "shortcut": ""
+    },
+    "review.addToDictionary": {
+      "label": "Add to Dictionary",
+      "location": "Review › Proofing",
+      "shortcut": ""
+    },
+    "review.applySuggestion": {
+      "label": "Change",
+      "location": "Review › Proofing",
+      "shortcut": ""
+    },
+    "review.changes": {
+      "label": "Reviewing Pane",
+      "location": "Review › Tracking",
+      "shortcut": ""
+    },
+    "review.combine": {
+      "label": "Combine",
+      "location": "Review › Compare",
+      "shortcut": ""
+    },
+    "review.comments": {
+      "label": "Show Comments",
+      "location": "Review › Comments",
+      "shortcut": ""
+    },
+    "review.compare": {
+      "label": "Compare",
+      "location": "Review › Compare",
+      "shortcut": ""
+    },
+    "review.deleteComment": {
+      "label": "Delete",
+      "location": "Review › Comments",
+      "shortcut": ""
+    },
+    "review.editComment": {
+      "label": "Edit Comment",
+      "location": "Review › Comments",
+      "shortcut": ""
+    },
+    "review.hideInk": {
+      "label": "Hide Ink",
+      "location": "Review › Ink",
+      "shortcut": ""
+    },
+    "review.ignoreAll": {
+      "label": "Ignore All",
+      "location": "Review › Proofing",
+      "shortcut": ""
+    },
+    "review.issues": {
+      "label": "Proofing Issues",
+      "location": "Review › Proofing",
+      "shortcut": ""
+    },
+    "review.language": {
+      "label": "Language",
+      "location": "Review › Language",
+      "shortcut": ""
+    },
+    "review.language.preferred": {
+      "label": "Set as Default Language",
+      "location": "File › Options › Language",
+      "shortcut": ""
+    },
+    "review.markup": {
+      "label": "Display for Review",
+      "location": "Review › Tracking",
+      "shortcut": ""
+    },
+    "review.newComment": {
+      "label": "New Comment",
+      "location": "Review › Comments",
+      "shortcut": "Mod+Alt+M"
+    },
+    "review.nextChange": {
+      "label": "Next Change",
+      "location": "Review › Changes",
+      "shortcut": ""
+    },
+    "review.nextComment": {
+      "label": "Next",
+      "location": "Review › Comments",
+      "shortcut": ""
+    },
+    "review.previousChange": {
+      "label": "Previous Change",
+      "location": "Review › Changes",
+      "shortcut": ""
+    },
+    "review.previousComment": {
+      "label": "Previous",
+      "location": "Review › Comments",
+      "shortcut": ""
+    },
+    "review.proofing": {
+      "label": "Check Spelling as You Type",
+      "location": "File › Options › Proofing",
+      "shortcut": ""
+    },
+    "review.readAloud": {
+      "label": "Read Aloud",
+      "location": "Review › Speech",
+      "shortcut": "Mod+Alt+Space"
+    },
+    "review.reject": {
+      "label": "Reject",
+      "location": "Review › Changes",
+      "shortcut": ""
+    },
+    "review.rejectAll": {
+      "label": "Reject All Changes",
+      "location": "Review › Changes",
+      "shortcut": ""
+    },
+    "review.rejectAndNext": {
+      "label": "Reject and Move to Next",
+      "location": "Review › Changes",
+      "shortcut": ""
+    },
+    "review.reply": {
+      "label": "Reply",
+      "location": "Review › Comments",
+      "shortcut": ""
+    },
+    "review.resolveComment": {
+      "label": "Resolve",
+      "location": "Review › Comments",
+      "shortcut": ""
+    },
+    "review.restrict": {
+      "label": "Restrict Editing",
+      "location": "Review › Protect",
+      "shortcut": ""
+    },
+    "review.showMarkup": {
+      "label": "Show Markup",
+      "location": "Review › Tracking",
+      "shortcut": ""
+    },
+    "review.spelling": {
+      "label": "Spelling & Grammar",
+      "location": "Review › Proofing",
+      "shortcut": "F7 / Alt+F7"
+    },
+    "review.suggestions": {
+      "label": "Spelling Suggestions",
+      "location": "Review › Proofing",
+      "shortcut": ""
+    },
+    "review.thesaurus": {
+      "label": "Thesaurus",
+      "location": "Review › Proofing",
+      "shortcut": "Shift+F7"
+    },
+    "review.trackChanges": {
+      "label": "Track Changes",
+      "location": "Review › Tracking",
+      "shortcut": "Mod+Shift+E"
+    },
+    "review.trackingOptions": {
+      "label": "Track Changes Options",
+      "location": "Review › Tracking",
+      "shortcut": ""
+    },
+    "review.wordCount": {
+      "label": "Word Count",
+      "location": "Review › Proofing",
+      "shortcut": "Mod+Shift+G"
+    },
+    "view.accessibilityPane": {
+      "label": "Accessibility Pane",
+      "location": "Review › Accessibility",
+      "shortcut": ""
+    },
+    "view.altTextPane": {
+      "label": "Alt Text Pane",
+      "location": "Review › Accessibility",
+      "shortcut": ""
+    },
+    "view.commentsPane": {
+      "label": "Comments Pane",
+      "location": "Review › Comments",
+      "shortcut": ""
+    }
+  }
+}

@@ -36,7 +36,12 @@ struct Command {
 /// The record of every chapter, read from the built docx and from WordCraft.
 pub fn measure(chapters: &[Chapter], wordcraft: &WordCraft, docx: &Path) -> Result<Vec<Record>, String> {
     let json = |text: String| serde_json::from_str::<Value>(&text).map_err(|e| format!("wordcraft-cli: {e}"));
-    let mut records = shapes(&json(wordcraft.run(&["inspect", &docx.to_string_lossy()])?)?);
+    // `wordcraft-cli inspect` truncates at 2,000 blocks; `convert` to JSON emits the full body.
+    let dump = docx.with_extension("regression-inspect.json");
+    wordcraft.run(&["convert", &docx.to_string_lossy(), &dump.to_string_lossy()])?;
+    let raw = fs::read_to_string(&dump).map_err(|e| format!("{}: {e}", dump.display()));
+    let _ = fs::remove_file(&dump);
+    let mut records = shapes(&json(raw?)?);
     if records.len() != chapters.len() {
         return Err(format!("the docx has {} chapter headings for {} chapters", records.len(), chapters.len()));
     }
@@ -49,29 +54,37 @@ pub fn measure(chapters: &[Chapter], wordcraft: &WordCraft, docx: &Path) -> Resu
 
 fn shapes(document: &Value) -> Vec<Record> {
     let mut records: Vec<Record> = Vec::new();
-    for block in document["blocks"].as_array().into_iter().flatten() {
-        let style = block["style"].as_str().unwrap_or_default();
-        let text = block["text"].as_str().unwrap_or_default();
-        if style == "Heading1" {
+    for block in document["body"].as_array().into_iter().flatten() {
+        let kind = block["kind"].as_str().unwrap_or_default();
+        let style = block["props"]["style"].as_str().unwrap_or_default();
+        let text = block["text"].as_str().unwrap_or_default().replace('\u{fffc}', "");
+        if kind == "para" && style == "Heading1" {
             records.push(Record::default());
         }
         // What comes before the first chapter is the title page and the contents.
         let Some(record) = records.last_mut() else { continue };
-        if let Some(level) = style.strip_prefix("Heading") {
-            record.headings.push(format!("{level} {text}"));
+        if kind == "para" {
+            if let Some(level) = style.strip_prefix("Heading") {
+                record.headings.push(format!("{level} {text}"));
+            }
+            if block["props"]["numbering"].is_object() {
+                record.list_items += 1;
+            }
+            let objects = block["objects"].as_array().into_iter().flatten();
+            record.figures.extend(
+                objects
+                    .filter(|o| o["type"] == "image")
+                    .map(|o| o["alt"].as_str().unwrap_or_default().to_owned()),
+            );
+        } else if kind == "table" {
+            let rows = block["rows"].as_array().map_or(0, Vec::len);
+            let cols = block["rows"]
+                .as_array()
+                .and_then(|r| r.first())
+                .and_then(|r| r["cells"].as_array())
+                .map_or(0, Vec::len);
+            record.tables.push(format!("{rows}x{cols}"));
         }
-        if block["type"] == "table" {
-            record.tables.push(format!("{}x{}", block["rows"], block["cols"]));
-        }
-        if block["list"].is_object() {
-            record.list_items += 1;
-        }
-        let objects = block["objects"].as_array().into_iter().flatten();
-        record.figures.extend(
-            objects
-                .filter(|o| o["type"] == "image")
-                .map(|o| o["alt"].as_str().unwrap_or_default().to_owned()),
-        );
     }
     records
 }
@@ -161,14 +174,14 @@ mod tests {
     use serde_json::json;
 
     fn document() -> Value {
-        json!({"blocks": [
-            {"type": "paragraph", "style": "Title", "text": "Book"},
-            {"type": "paragraph", "style": "Heading1", "text": "One"},
-            {"type": "paragraph", "style": "ListParagraph", "list": {"num": 1}, "text": "a"},
-            {"type": "table", "style": "GridTable1Light", "rows": 2, "cols": 3},
-            {"type": "paragraph", "style": "Heading1", "text": "Two"},
-            {"type": "paragraph", "style": "Heading2", "text": "Topic"},
-            {"type": "paragraph", "style": "Normal", "text": "", "objects": [{"type": "image", "alt": "A square"}]},
+        json!({"body": [
+            {"kind": "para", "props": {"style": "Title"}, "text": "Book"},
+            {"kind": "para", "props": {"style": "Heading1"}, "text": "\u{fffc}One\u{fffc}"},
+            {"kind": "para", "props": {"style": "ListParagraph", "numbering": {"num": 1}}, "text": "a"},
+            {"kind": "table", "rows": [{"cells": [{}, {}, {}]}, {"cells": [{}, {}, {}]}]},
+            {"kind": "para", "props": {"style": "Heading1"}, "text": "Two"},
+            {"kind": "para", "props": {"style": "Heading2"}, "text": "Topic"},
+            {"kind": "para", "props": {"style": "Normal"}, "text": "", "objects": [{"type": "image", "alt": "A square"}]},
         ]})
     }
 
@@ -201,15 +214,15 @@ mod tests {
         let before = shapes(&document());
         for gone in [2, 3, 5, 6] {
             let mut document = document();
-            document["blocks"].as_array_mut().unwrap().remove(gone);
+            document["body"].as_array_mut().unwrap().remove(gone);
             let changes: usize = before.iter().zip(shapes(&document)).map(|(old, new)| differences(old, &new).len()).sum();
             assert_eq!(changes, 1, "without block {gone}");
         }
         let mut swapped = document();
-        swapped["blocks"]
+        swapped["body"]
             .as_array_mut()
             .unwrap()
-            .push(json!({"type": "paragraph", "style": "Heading2", "text": "Topic"}));
+            .push(json!({"kind": "para", "props": {"style": "Heading2"}, "text": "Topic"}));
         assert_eq!(differences(&before[1], &shapes(&swapped)[1]).len(), 1, "a repeated heading");
     }
 
