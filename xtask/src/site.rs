@@ -260,6 +260,13 @@ fn contents(edition: &Edition, editions: &[Edition]) -> String {
             ));
         }
         body.push_str("</ul>\n");
+        let figure_groups = list_of_figures_html(edition);
+        if !figure_groups.is_empty() {
+            body.push_str(&format!(
+                "<h2>{}</h2>\n<ul class=\"toc\">\n{figure_groups}</ul>\n",
+                escape(&edition.labels.list_of_figures)
+            ));
+        }
         let highlights = back_highlights_html(edition);
         let links = links_html(edition);
         body.push_str(&format!(
@@ -320,9 +327,35 @@ fn contents(edition: &Edition, editions: &[Edition]) -> String {
     page(edition, &edition.title, &languages(edition, editions, up, ""), &body)
 }
 
+fn list_of_figures_html(edition: &Edition) -> String {
+    let mut out = String::new();
+    let mut fig_num = 0usize;
+    for (chapter_idx, chapter) in edition.chapters.iter().enumerate() {
+        let chapter_num = chapter_idx + 1;
+        let address = format!("{}/index.html", chapter.name);
+        let mut items = String::new();
+        for fig in chapter.text.lines().filter_map(text::figure) {
+            fig_num += 1;
+            let label = format!("{} {fig_num}: {}", edition.labels.figure, text::visible(fig.caption));
+            items.push_str(&format!("<li><a href=\"{address}#fig-{fig_num}\">{}</a></li>", escape(&label)));
+        }
+        if !items.is_empty() {
+            out.push_str(&format!(
+                "<li><a href=\"{address}\">{chapter_num}. {}</a>\n<ul>{items}</ul></li>\n",
+                escape(&title(chapter))
+            ));
+        }
+    }
+    out
+}
+
 fn chapter_page(edition: &Edition, editions: &[Edition], index: usize) -> String {
     let chapter = &edition.chapters[index];
     let chapter_num = index + 1;
+    let fig_offset: usize = edition.chapters[..index]
+        .iter()
+        .map(|c| c.text.lines().filter_map(text::figure).count())
+        .sum();
     let link = |i: usize, label: &str| {
         edition.chapters.get(i).map_or(String::new(), |c| {
             format!(
@@ -346,7 +379,7 @@ fn chapter_page(edition: &Edition, editions: &[Edition], index: usize) -> String
         index.checked_sub(1).map_or(String::new(), |i| link(i, &edition.labels.previous)),
         link(index + 1, &edition.labels.next)
     );
-    let body = format!("{}<nav>{around}</nav>\n", render(&chapter.text, chapter_num));
+    let body = format!("{}<nav>{around}</nav>\n", render_with_offset(&chapter.text, chapter_num, fig_offset));
     page(edition, &format!("{chapter_num}. {} - {}", title(chapter), edition.title), &nav, &body)
 }
 
@@ -389,13 +422,25 @@ fn push_markdown(out: &mut String, source: &str) {
     );
 }
 
-/// The chapter as HTML. Topics get the ids `t1`, `t2`…, the same in every language.
+#[cfg(test)]
 fn render(markdown: &str, chapter_num: usize) -> String {
-    let (mut topic_id, mut chapter_topic) = (0, 0);
-    render_with_figure_prefix(markdown, "", chapter_num, &mut topic_id, &mut chapter_topic)
+    render_with_offset(markdown, chapter_num, 0)
 }
 
-fn render_with_figure_prefix(markdown: &str, figure_prefix: &str, chapter_num: usize, topic_id: &mut usize, chapter_topic: &mut usize) -> String {
+/// The chapter as HTML. Topics get the ids `t1`, `t2`…, and figures `fig-1`, `fig-2`…, the same in every language.
+fn render_with_offset(markdown: &str, chapter_num: usize, fig_offset: usize) -> String {
+    let (mut topic_id, mut chapter_topic, mut figure_id) = (0, 0, fig_offset);
+    render_with_figure_prefix(markdown, "", chapter_num, &mut topic_id, &mut chapter_topic, &mut figure_id)
+}
+
+fn render_with_figure_prefix(
+    markdown: &str,
+    figure_prefix: &str,
+    chapter_num: usize,
+    topic_id: &mut usize,
+    chapter_topic: &mut usize,
+    figure_id: &mut usize,
+) -> String {
     let mut source = String::new();
     let mut out = String::new();
     let mut in_fence = false;
@@ -410,10 +455,11 @@ fn render_with_figure_prefix(markdown: &str, figure_prefix: &str, chapter_num: u
         } else if let Some(figure) = text::figure(line) {
             push_markdown(&mut out, &source);
             source.clear();
+            *figure_id += 1;
             let file = escape(&format!("{figure_prefix}{}", figure.file));
             let (alt, caption) = (escape(figure.alt), escape(&text::visible(figure.caption)));
             out.push_str(&format!(
-                "<figure><img src=\"{file}\" alt=\"{alt}\"><figcaption>{caption}</figcaption></figure>\n"
+                "<figure id=\"fig-{figure_id}\"><img src=\"{file}\" alt=\"{alt}\"><figcaption>{caption}</figcaption></figure>\n"
             ));
         } else if let Some(rest) = line.strip_prefix("# ") {
             source.push_str(&format!("# {chapter_num}. {rest}\n"));
@@ -590,7 +636,7 @@ fn reading_mode(edition: &Edition, editions: &[Edition]) -> String {
         (edition.labels.about_edition.clone(), about_page, SheetKind::Matter),
         (edition.labels.how_to_read.clone(), guide_page, SheetKind::Matter),
     ];
-    let mut topic_id = 0;
+    let (mut topic_id, mut figure_id) = (0, 0);
     for (chapter_idx, chapter) in edition.chapters.iter().enumerate() {
         let chapter_num = chapter_idx + 1;
         let mut chapter_topic = 0;
@@ -599,7 +645,7 @@ fn reading_mode(edition: &Edition, editions: &[Edition]) -> String {
         for chunk in paginate(&markdown_blocks(&chapter.text), 1400) {
             pages.push((
                 chapter_title.clone(),
-                render_with_figure_prefix(&chunk, &prefix, chapter_num, &mut topic_id, &mut chapter_topic),
+                render_with_figure_prefix(&chunk, &prefix, chapter_num, &mut topic_id, &mut chapter_topic, &mut figure_id),
                 SheetKind::Body,
             ));
         }
@@ -750,6 +796,8 @@ mod tests {
         assert!(
             toc.contains("1. First chapter")
                 && toc.contains("2. Second chapter")
+                && toc.contains("List of Figures")
+                && toc.contains("01-first/index.html#fig-1")
                 && toc.contains("Authorship and Publishing")
                 && toc.contains("Cataloging-in-Publication (Template)")
                 && toc.contains("https://github.com/storytold/wordcraft")
