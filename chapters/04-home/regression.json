@@ -34,17 +34,39 @@
     "3 The Paragraph window",
     "3 Clean up empty lines and spaces",
     "3 Reset the paragraph",
-    "3 Move paragraphs and change their level"
+    "3 Move paragraphs and change their level",
+    "2 Lists",
+    "3 Bulleted lists",
+    "3 Numbered lists",
+    "3 Multilevel lists",
+    "2 Styles",
+    "3 Apply a style from the gallery",
+    "3 The Styles pane",
+    "3 Create and modify styles",
+    "3 Manage styles",
+    "3 Inspect formatting with Style Inspector",
+    "2 Find and replace",
+    "3 Find text in the Navigation pane",
+    "3 Advanced Find and search options",
+    "3 Replace text",
+    "3 Go to a page or bookmark",
+    "3 Select text"
   ],
   "tables": [
     "6x2",
     "6x2",
     "5x3",
-    "10x2"
+    "10x2",
+    "5x2"
   ],
   "figures": [],
-  "list_items": 88,
+  "list_items": 120,
   "commands": {
+    "edit.advancedFind": {
+      "label": "Advanced Find",
+      "location": "Home › Editing › Find",
+      "shortcut": ""
+    },
     "edit.clearClipboard": {
       "label": "Clear All",
       "location": "Home › Clipboard › Clipboard Pane",
@@ -80,10 +102,30 @@
       "location": "Home › Clipboard › Clipboard Pane",
       "shortcut": ""
     },
+    "edit.find": {
+      "label": "Find",
+      "location": "Home › Editing",
+      "shortcut": "Mod+F"
+    },
+    "edit.findNext": {
+      "label": "Find Next",
+      "location": "Home › Editing › Find",
+      "shortcut": "Mod+G / F3 / Shift+F4 / Mod+PageDown"
+    },
+    "edit.findReplace": {
+      "label": "Find and Replace",
+      "location": "Home › Editing",
+      "shortcut": "Mod+H"
+    },
     "edit.formatPainter": {
       "label": "Format Painter",
       "location": "Home › Clipboard",
       "shortcut": ""
+    },
+    "edit.goto": {
+      "label": "Go To",
+      "location": "Home › Editing › Find",
+      "shortcut": "Mod+Alt+G / F5"
     },
     "edit.paste": {
       "label": "Paste",
@@ -124,6 +166,16 @@
       "label": "Paste: Keep Text Only",
       "location": "Home › Clipboard › Paste",
       "shortcut": "Mod+Shift+Alt+V"
+    },
+    "edit.replace": {
+      "label": "Replace",
+      "location": "Home › Editing",
+      "shortcut": ""
+    },
+    "edit.replaceAll": {
+      "label": "Replace All",
+      "location": "Home › Editing › Replace",
+      "shortcut": ""
     },
     "font.add": {
       "label": "Add Font…",
@@ -295,6 +347,16 @@
       "location": "Home › Paragraph › Borders",
       "shortcut": ""
     },
+    "list.define": {
+      "label": "Define New Multilevel List",
+      "location": "Home › Paragraph › Multilevel List",
+      "shortcut": ""
+    },
+    "list.multilevelPreset": {
+      "label": "Multilevel List Library",
+      "location": "Home › Paragraph › Multilevel List",
+      "shortcut": ""
+    },
     "para.addSpaceBefore": {
       "label": "Add Space Before Paragraph",
       "location": "Home › Paragraph › Line Spacing",
@@ -325,9 +387,19 @@
       "location": "Home › Paragraph",
       "shortcut": ""
     },
+    "para.bullets": {
+      "label": "Bullets",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+Shift+L"
+    },
     "para.convertBreaks": {
       "label": "Convert Line Breaks to Paragraphs",
       "location": "Home › Paragraph › Paragraph Tools",
+      "shortcut": ""
+    },
+    "para.defineBullet": {
+      "label": "Define New Bullet",
+      "location": "Home › Paragraph › Bullets",
       "shortcut": ""
     },
     "para.demote": {
@@ -354,6 +426,21 @@
       "label": "Hanging Indent",
       "location": "Home › Paragraph › Paragraph",
       "shortcut": "Mod+T"
+    },
+    "para.heading1": {
+      "label": "Heading 1",
+      "location": "Home › Styles",
+      "shortcut": "Mod+Alt+1"
+    },
+    "para.heading2": {
+      "label": "Heading 2",
+      "location": "Home › Styles",
+      "shortcut": "Mod+Alt+2"
+    },
+    "para.heading3": {
+      "label": "Heading 3",
+      "location": "Home › Styles",
+      "shortcut": "Mod+Alt+3"
     },
     "para.indent": {
       "label": "Increase Indent",
@@ -385,6 +472,11 @@
       "location": "Home › Paragraph",
       "shortcut": ""
     },
+    "para.listLevel": {
+      "label": "Change List Level",
+      "location": "Home › Paragraph › Bullets",
+      "shortcut": ""
+    },
     "para.ltr": {
       "label": "Left-to-Right Text Direction",
       "location": "Home › Paragraph",
@@ -399,6 +491,21 @@
       "label": "Move Paragraph Up",
       "location": "Home › Paragraph",
       "shortcut": "Alt+Shift+Up"
+    },
+    "para.multilevel": {
+      "label": "Multilevel List",
+      "location": "Home › Paragraph",
+      "shortcut": ""
+    },
+    "para.normal": {
+      "label": "Normal Style",
+      "location": "Home › Styles",
+      "shortcut": "Mod+Shift+N"
+    },
+    "para.numbering": {
+      "label": "Numbering",
+      "location": "Home › Paragraph",
+      "shortcut": ""
     },
     "para.oneAndHalf": {
       "label": "1.5 Line Spacing",
@@ -450,6 +557,11 @@
       "location": "Home › Paragraph",
       "shortcut": "Mod+Q"
     },
+    "para.restartNumbering": {
+      "label": "Restart at 1",
+      "location": "Home › Paragraph › Numbering",
+      "shortcut": ""
+    },
     "para.rtl": {
       "label": "Right-to-Left Text Direction",
       "location": "Home › Paragraph",
@@ -485,6 +597,11 @@
       "location": "Home › Paragraph › Paragraph Tools",
       "shortcut": ""
     },
+    "para.style": {
+      "label": "Apply Style",
+      "location": "Home › Styles",
+      "shortcut": ""
+    },
     "para.tabs": {
       "label": "Tabs",
       "location": "Home › Paragraph › Paragraph",
@@ -498,6 +615,61 @@
     "para.widowControl": {
       "label": "Widow/Orphan Control",
       "location": "Home › Paragraph › Line and Page Breaks",
+      "shortcut": ""
+    },
+    "select.all": {
+      "label": "Select All",
+      "location": "Home › Editing › Select",
+      "shortcut": "Mod+A"
+    },
+    "select.paragraph": {
+      "label": "Select Paragraph",
+      "location": "Navigation",
+      "shortcut": ""
+    },
+    "select.sentence": {
+      "label": "Select Sentence",
+      "location": "Navigation",
+      "shortcut": ""
+    },
+    "styles.create": {
+      "label": "Create a Style",
+      "location": "Home › Styles",
+      "shortcut": ""
+    },
+    "styles.delete": {
+      "label": "Delete Style",
+      "location": "Home › Styles",
+      "shortcut": ""
+    },
+    "styles.inspector": {
+      "label": "Style Inspector",
+      "location": "Home › Styles",
+      "shortcut": "Shift+F1"
+    },
+    "styles.inspectorClear": {
+      "label": "Clear Formatting Level",
+      "location": "Home › Styles › Style Inspector",
+      "shortcut": ""
+    },
+    "styles.manage": {
+      "label": "Manage Styles",
+      "location": "Home › Styles",
+      "shortcut": ""
+    },
+    "styles.modify": {
+      "label": "Modify Style",
+      "location": "Home › Styles",
+      "shortcut": ""
+    },
+    "styles.pane": {
+      "label": "Styles Pane",
+      "location": "Home › Styles",
+      "shortcut": "Mod+Alt+Shift+S"
+    },
+    "styles.updateToMatch": {
+      "label": "Update Style to Match Selection",
+      "location": "Home › Styles",
       "shortcut": ""
     },
     "view.marks": {

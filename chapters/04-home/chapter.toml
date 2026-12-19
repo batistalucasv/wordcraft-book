@@ -17,4 +17,10 @@ commands = [
   "para.moveUp", "para.moveDown", "para.promote", "para.demote",
   "para.convertBreaks", "para.blankBetween", "para.separateParagraphs", "para.removeBlank", "para.trimLeadingSpaces",
   "para.removeExtraSpaces", "para.spacesToIndent", "para.indentToSpaces", "para.removeLineBreaks",
+  "para.bullets", "para.numbering", "para.multilevel", "para.listLevel", "para.restartNumbering", "para.defineBullet",
+  "list.define", "list.multilevelPreset",
+  "para.style", "para.normal", "para.heading1", "para.heading2", "para.heading3",
+  "styles.create", "styles.modify", "styles.updateToMatch", "styles.delete", "styles.manage", "styles.pane", "styles.inspector", "styles.inspectorClear",
+  "edit.find", "edit.advancedFind", "edit.findNext", "edit.replace", "edit.findReplace", "edit.replaceAll", "edit.goto",
+  "select.all", "select.paragraph", "select.sentence",
 ]

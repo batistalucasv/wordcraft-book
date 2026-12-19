@@ -483,3 +483,169 @@ These keyboard shortcuts move paragraphs, or change their level, without cutting
 - Alt+Shift+Left (**Promote**) and Alt+Shift+Right (**Demote**) change the heading level of the paragraph. Promote turns a Heading 2 into a Heading 1, and Demote does the opposite.
 
 They have no buttons on the ribbon. Moving a paragraph up or down is a quick way to reorder the items of a list without any copying.
+
+## Lists
+
+A list turns a run of paragraphs into clear points or steps. The three list buttons sit on the top row of **Home** > **Paragraph**: **Bullets**, **Numbering** and **Multilevel List**.
+
+Each button has two parts. Pressing the button itself turns that kind of list on or off for the selected paragraphs. Pressing the small arrow beside it opens a menu of styles and list tools.
+
+![A multilevel list on the page with the Multilevel List menu open](missing/home-lists.png "The document page showing a three-level list in the light theme, with the Multilevel List menu open under Home > Paragraph")
+
+### Bulleted lists
+
+*Bullets* puts a symbol in front of each selected paragraph, with a hanging indent so wrapped lines line up under the text.
+
+1. Select the paragraphs, or click on one paragraph.
+2. Go to **Home** > **Paragraph** and press **Bullets**.
+
+The shortcut is Ctrl+Shift+L. Pressing it again turns the bullets off.
+
+To choose a different mark, open the arrow beside **Bullets**. The **Bullet Library** shows seven marks: a solid dot, an open circle, a square, a diamond, an arrowhead, a check mark and a dash. Choose **None** to remove bullets.
+
+The menu also has **Change List Level**, with **Level 1** through **Level 9** to indent or outdent an item in a list. **Define New Bullet…** opens the **Define New Bullet** window, where you can pick any character with **Symbol…**, change its font, size and color with **Font…**, choose **Left**, **Center** or **Right** under **Alignment:**, and check the **Preview** before pressing **OK**.
+
+### Numbered lists
+
+*Numbering* puts numbers or letters in order in front of each paragraph. When you add or remove an item, WordCraft updates the numbers that follow.
+
+1. Select the paragraphs, or click where the list starts.
+2. Go to **Home** > **Paragraph** and press **Numbering**.
+
+Open the arrow beside **Numbering** to pick a style: `1. 2. 3.`, `1) 2) 3)`, `I. II. III.`, `A. B. C.`, `a) b) c)`, `a. b. c.` or `i. ii. iii.`. Choose **None** to turn numbering off.
+
+To start a new numbered sequence at 1 instead of continuing from an earlier list, open the **Numbering** menu and choose **Restart at 1**.
+
+Tip: You can also start a list by typing an asterisk or `1.` followed by a space at the start of a blank line, or press Tab at the start of a list item to move it to the next level.
+
+### Multilevel lists
+
+*Multilevel List* builds a list with levels inside levels, such as `1.`, `1.1.` and `1.1.1.`.
+
+1. Select the paragraphs, or click on the first item.
+2. Go to **Home** > **Paragraph** and open the arrow beside **Multilevel List**.
+3. Pick one of the two plain list patterns (`1. 1.1. 1.1.1.` or `I. A. 1. a.`), or one of the four heading-linked presets (`1 Heading 1 / 1.1 Heading 2 / 1.1.1 Heading 3`, `Article I. Heading 1 / Section 1.01 Heading 2 / (a) Heading 3`, `I. Heading 1 / A. Heading 2 / 1. Heading 3`, or `Chapter 1 Heading 1`).
+
+The heading-linked presets attach each level to a heading style, so every **Heading 1**, **Heading 2** and **Heading 3** in the document gets its number automatically.
+
+To move an item to another level, open the **Multilevel List** menu and choose **Change to Level 1** through **Change to Level 9**. To build your own numbering scheme, choose **Define New Multilevel List…**: pick a level under **Click level to modify:**, set its **Number format** (text, style, starting number, linked style, font and **Legal style numbering**) and its **Position** (**Number alignment:**, **Aligned at:**, **Text indent at:** and **Follow number with:**), and check all nine levels in the **Preview**.
+
+## Styles
+
+A style is a named bundle of formatting. Instead of setting font, size, bold and spacing by hand on every heading, you apply one style, and every paragraph with that style stays consistent.
+
+![The Styles gallery on the Home tab and the Styles pane open beside the page](missing/home-styles.png "The WordCraft window in the light theme with Home > Styles visible and the Styles pane docked on the right")
+
+### Apply a style from the gallery
+
+The **Styles** gallery in **Home** > **Styles** shows tiles for the main styles, with a preview of how each one looks.
+
+1. Click in a paragraph, or select several paragraphs.
+2. Go to **Home** > **Styles** and click a style tile, such as **Normal**, **Heading 1**, **Heading 2** or **Heading 3**.
+
+Four common styles have keyboard shortcuts:
+
+| Style | Shortcut |
+| --- | --- |
+| Normal | Ctrl+Shift+N |
+| Heading 1 | Ctrl+Alt+1 |
+| Heading 2 | Ctrl+Alt+2 |
+| Heading 3 | Ctrl+Alt+3 |
+
+Right-click any tile in the gallery to see two quick actions: **Update to Match Selection** changes that style to look like the selected text, and **Modify…** opens the **Modify Style** window for it.
+
+### The Styles pane
+
+*Styles Pane* lists all visible paragraph and character styles in one place.
+
+1. Go to **Home** > **Styles** and press the dialog launcher in the corner of the group, or press the More button at the end of the gallery.
+
+The shortcut is Ctrl+Alt+Shift+S.
+
+At the top, the pane shows **Current style:** and three buttons: **New Style…**, **Update to Match** and **Clear**. Below them sit **Manage Styles…** and the **Style Inspector** toggle. Each row in the list shows `¶` for a paragraph style or `a` for a character style. Click a row to apply that style, or right-click a row for **Modify…**, **Update to Match Selection** and **Delete** (built-in styles cannot be deleted).
+
+### Create and modify styles
+
+*New Style* and *Modify Style* let you build your own styles or change an existing one.
+
+1. Open the **Styles** pane.
+2. Press **New Style…** to create a style from a name and a base style, or right-click a style and choose **Modify…**.
+3. In **Modify Style**, edit **Name:**, **Font:**, **Size:**, **Color:**, **Space before/after:**, **Bold** or **Italic**.
+4. Check **New documents based on this template** if you want the change saved for future documents too, then press **OK**.
+
+When you modify a style, every paragraph in the document that uses it updates at once.
+
+### Manage styles
+
+*Manage Styles* shows every style in the document, including hidden ones and table styles.
+
+1. Open the **Styles** pane and press **Manage Styles…**.
+2. Choose **As Recommended** or **Alphabetical** under **Sort order:**.
+3. Click a style to see its preview and description.
+
+From here you can check **Show in the Styles gallery** or **Hide from style lists**, or press **Modify…**, **New Style…** or **Delete** (for custom styles). Table styles cannot be modified here; edit them from **Table Design**.
+
+### Inspect formatting with Style Inspector
+
+*Style Inspector* shows where the formatting at the caret comes from: the style or direct formatting on top of it.
+
+1. Open the **Styles** pane and press **Style Inspector**, or press Shift+F1.
+
+The pane splits into **Paragraph** and **Characters**. Each section shows the applied **Style** and any **Direct formatting**, with a clear button beside each row (**Reset to Normal**, **Clear Paragraph Formatting**, **Clear Character Style** and **Clear Character Formatting**). **Clear All** strips all direct formatting and resets the selection, and **Styles Pane** switches back to the style list.
+
+## Find and replace
+
+The **Editing** group at the right end of **Home** holds tools to search for text, replace it, jump to a place in the document and select text.
+
+![The Find and Replace window on the Replace tab with Search Options open](missing/home-find-replace.png "The Find and Replace window in the light theme on the Replace tab, with Search Options expanded")
+
+### Find text in the Navigation pane
+
+*Find* opens the **Navigation** pane so you can search the document as you type.
+
+1. Go to **Home** > **Editing** and press **Find**, or press Ctrl+F.
+2. Type the word or phrase in **Search document**.
+
+If you already selected text on one line before pressing Ctrl+F, WordCraft puts that text in the box and searches right away.
+
+The pane switches to the **Results** tab, shows the number of matches and highlights each hit in context. Click any result to jump to it in the document. You can also switch to **Headings** to browse the document outline or **Pages** to jump by page thumbnail.
+
+### Advanced Find and search options
+
+*Advanced Find* opens the **Find and Replace** window on the **Find** tab for step-by-step searching and pattern matching.
+
+1. Go to **Home** > **Editing**, open the **Find** menu and choose **Advanced Find…**.
+2. Type what you want in **Find what:** and press **Find Next** (or press Enter).
+3. Press **Highlight All** to mark every match in the document, or **Clear Highlighting** to remove the marks.
+
+Press **Search Options** to show more controls: **Match case**, **Whole words**, **Use wildcards**, **Match prefix**, **Match suffix**, **Ignore punctuation characters**, **Ignore white-space characters** and **Regular expressions**. **Special** inserts codes such as `^p` for a paragraph mark or `^t` for a tab character into the active box.
+
+Note: Turning on **Use wildcards** disables **Match case**, **Whole words** and the prefix, suffix and ignore options.
+
+### Replace text
+
+*Replace* swaps one piece of text for another, one match at a time or all at once.
+
+1. Go to **Home** > **Editing** and press **Replace**, or press Ctrl+H.
+2. Type the search text in **Find what:** and the new text in **Replace with:**.
+3. Press **Find Next** to jump to the first match, then **Replace** to change that match and move to the next, or **Replace All** to change every match in the document.
+
+When **Replace All** finishes, the status line at the bottom of the window tells you how many replacements it made. You can also use **Search Options** and **Special** here.
+
+Tip: Test with **Find Next** and **Replace** once before pressing **Replace All**, especially when using wildcards or regular expressions.
+
+### Go to a page or bookmark
+
+*Go To* jumps straight to a page number or a named bookmark.
+
+1. Go to **Home** > **Editing**, open the **Find** menu and choose **Go To…**, or press Ctrl+Alt+G or F5.
+2. Under **Go to what:**, choose **Page** or **Bookmark**.
+3. For a page, type a page number, or type `+2` or `-1` to move forward or back from the current page, then press **Go To**. If the box is empty, **Next** and **Previous** step one page at a time. For a bookmark, pick its name from the list and press **Go To**.
+
+### Select text
+
+The **Select** menu in **Home** > **Editing** selects whole parts of the document in one click:
+
+- **Select All** selects the entire document. The shortcut is Ctrl+A.
+- **Select Paragraph** selects the paragraph where the caret is.
+- **Select Sentence** selects the sentence where the caret is.
