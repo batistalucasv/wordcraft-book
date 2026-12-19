@@ -11,6 +11,7 @@ translations = ["pt-br"]
 # Chapter order. Each name is a folder in chapters/, added by that chapter's pull request.
 chapters = [
   "01-open-source",
+  "02-first-steps",
 ]
 
 # The WordCraft that builds the book. Moving it is a pull request of its own.
