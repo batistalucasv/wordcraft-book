@@ -1,0 +1,539 @@
+{
+  "headings": [
+    "1 12. Tables, pictures, shapes, equations and charts",
+    "2 12.1 Table design and layout",
+    "3 Style a table, shade cells and draw borders",
+    "3 Add, delete, merge and size cells",
+    "3 Alignment, sorting, formulas and properties",
+    "2 12.2 Pictures",
+    "3 Adjust brightness, color, effects and background",
+    "3 Frame, crop, resize and describe pictures",
+    "2 12.3 Shapes and text boxes",
+    "3 Change shapes, style fills and connect objects",
+    "3 Format text inside boxes and link text boxes",
+    "3 Work inside a drawing canvas",
+    "2 12.4 Diagrams and decorative text",
+    "3 Edit diagrams and change layouts",
+    "3 Style and warp decorative text",
+    "2 12.5 Equations",
+    "3 Build formulas with structures, symbols and LaTeX",
+    "2 12.6 Charts",
+    "3 Change chart type, data and labels",
+    "2 12.7 Summary"
+  ],
+  "tables": [],
+  "figures": [],
+  "list_items": 46,
+  "commands": {
+    "canvas.expand": {
+      "label": "Expand",
+      "location": "Shape Format › Drawing Canvas",
+      "shortcut": ""
+    },
+    "canvas.fit": {
+      "label": "Fit",
+      "location": "Shape Format › Drawing Canvas",
+      "shortcut": ""
+    },
+    "canvas.member": {
+      "label": "Canvas Member",
+      "location": "Shape Format › Drawing Canvas",
+      "shortcut": ""
+    },
+    "canvas.scale": {
+      "label": "Scale Drawing",
+      "location": "Shape Format › Drawing Canvas",
+      "shortcut": ""
+    },
+    "chart.dataLabels": {
+      "label": "Data Labels",
+      "location": "Chart Design › Chart Layouts › Add Chart Element",
+      "shortcut": ""
+    },
+    "chart.editData": {
+      "label": "Edit Data",
+      "location": "Chart Design › Data",
+      "shortcut": ""
+    },
+    "chart.legend": {
+      "label": "Legend",
+      "location": "Chart Design › Chart Layouts › Add Chart Element",
+      "shortcut": ""
+    },
+    "chart.title": {
+      "label": "Chart Title",
+      "location": "Chart Design › Chart Layouts › Add Chart Element",
+      "shortcut": ""
+    },
+    "chart.type": {
+      "label": "Change Chart Type",
+      "location": "Chart Design › Type",
+      "shortcut": ""
+    },
+    "equation.convert": {
+      "label": "Convert",
+      "location": "Equation › Conversions",
+      "shortcut": ""
+    },
+    "equation.display": {
+      "label": "Change to Display",
+      "location": "Equation",
+      "shortcut": ""
+    },
+    "equation.edit": {
+      "label": "Edit Equation",
+      "location": "Equation",
+      "shortcut": ""
+    },
+    "equation.exit": {
+      "label": "Leave Equation",
+      "location": "Equation",
+      "shortcut": ""
+    },
+    "equation.gallery": {
+      "label": "Equation Gallery",
+      "location": "Equation › Structures",
+      "shortcut": ""
+    },
+    "equation.inputFormat": {
+      "label": "Input Format",
+      "location": "Equation › Conversions",
+      "shortcut": ""
+    },
+    "equation.insertStructure": {
+      "label": "Insert Structure",
+      "location": "Equation › Structures",
+      "shortcut": ""
+    },
+    "equation.insertSymbol": {
+      "label": "Insert Symbol",
+      "location": "Equation › Symbols",
+      "shortcut": ""
+    },
+    "equation.justify": {
+      "label": "Justification",
+      "location": "Equation",
+      "shortcut": ""
+    },
+    "equation.normalText": {
+      "label": "Normal Text",
+      "location": "Equation › Tools",
+      "shortcut": ""
+    },
+    "equation.number": {
+      "label": "Equation Number",
+      "location": "Equation",
+      "shortcut": ""
+    },
+    "insert.equation": {
+      "label": "Equation",
+      "location": "Insert › Symbols",
+      "shortcut": "Alt+="
+    },
+    "object.altText": {
+      "label": "Alt Text",
+      "location": "Shape Format › Accessibility",
+      "shortcut": ""
+    },
+    "picture.altText": {
+      "label": "Alt Text",
+      "location": "Picture Format › Accessibility",
+      "shortcut": ""
+    },
+    "picture.border": {
+      "label": "Picture Border",
+      "location": "Picture Format › Picture Styles",
+      "shortcut": ""
+    },
+    "picture.change": {
+      "label": "Change Picture",
+      "location": "Picture Format › Adjust",
+      "shortcut": ""
+    },
+    "picture.color": {
+      "label": "Color",
+      "location": "Picture Format › Adjust",
+      "shortcut": ""
+    },
+    "picture.compress": {
+      "label": "Compress Pictures",
+      "location": "Picture Format › Adjust",
+      "shortcut": ""
+    },
+    "picture.corrections": {
+      "label": "Corrections",
+      "location": "Picture Format › Adjust",
+      "shortcut": ""
+    },
+    "picture.crop": {
+      "label": "Crop",
+      "location": "Picture Format › Size",
+      "shortcut": ""
+    },
+    "picture.effects": {
+      "label": "Artistic Effects",
+      "location": "Picture Format › Adjust",
+      "shortcut": ""
+    },
+    "picture.iconColor": {
+      "label": "Icon Color",
+      "location": "Picture Format › Adjust",
+      "shortcut": ""
+    },
+    "picture.removeBackground": {
+      "label": "Remove Background",
+      "location": "Picture Format › Adjust",
+      "shortcut": ""
+    },
+    "picture.reset": {
+      "label": "Reset Picture",
+      "location": "Picture Format › Adjust",
+      "shortcut": ""
+    },
+    "picture.size": {
+      "label": "Size",
+      "location": "Picture Format › Size",
+      "shortcut": ""
+    },
+    "picture.style": {
+      "label": "Picture Styles",
+      "location": "Picture Format › Picture Styles",
+      "shortcut": ""
+    },
+    "picture.transparency": {
+      "label": "Transparency",
+      "location": "Picture Format › Adjust",
+      "shortcut": ""
+    },
+    "select.member": {
+      "label": "Select Canvas Member",
+      "location": "Shape Format › Drawing Canvas",
+      "shortcut": ""
+    },
+    "shape.alignText": {
+      "label": "Align Text",
+      "location": "Shape Format › Text",
+      "shortcut": ""
+    },
+    "shape.breakLink": {
+      "label": "Break Link",
+      "location": "Shape Format › Text",
+      "shortcut": ""
+    },
+    "shape.change": {
+      "label": "Change Shape",
+      "location": "Shape Format › Insert Shapes",
+      "shortcut": ""
+    },
+    "shape.connect": {
+      "label": "Connect Shapes",
+      "location": "Shape Format › Insert Shapes",
+      "shortcut": ""
+    },
+    "shape.effects": {
+      "label": "Shape Effects",
+      "location": "Shape Format › Shape Styles",
+      "shortcut": ""
+    },
+    "shape.fill": {
+      "label": "Shape Fill",
+      "location": "Shape Format › Shape Styles",
+      "shortcut": ""
+    },
+    "shape.link": {
+      "label": "Create Link",
+      "location": "Shape Format › Text",
+      "shortcut": ""
+    },
+    "shape.outline": {
+      "label": "Shape Outline",
+      "location": "Shape Format › Shape Styles",
+      "shortcut": ""
+    },
+    "shape.rotation": {
+      "label": "Rotation",
+      "location": "Shape Format › Arrange",
+      "shortcut": ""
+    },
+    "shape.size": {
+      "label": "Size",
+      "location": "Shape Format › Size",
+      "shortcut": ""
+    },
+    "shape.textDirection": {
+      "label": "Text Direction",
+      "location": "Shape Format › Text",
+      "shortcut": ""
+    },
+    "smartArt.addShape": {
+      "label": "Add Shape",
+      "location": "SmartArt Design › Create Graphic",
+      "shortcut": ""
+    },
+    "smartArt.colors": {
+      "label": "Change Colors",
+      "location": "SmartArt Design › Diagram Styles",
+      "shortcut": ""
+    },
+    "smartArt.demote": {
+      "label": "Demote",
+      "location": "SmartArt Design › Create Graphic",
+      "shortcut": ""
+    },
+    "smartArt.itemColor": {
+      "label": "Item Color",
+      "location": "SmartArt Design › Diagram Styles",
+      "shortcut": ""
+    },
+    "smartArt.items": {
+      "label": "Edit Items",
+      "location": "SmartArt Design › Create Graphic",
+      "shortcut": ""
+    },
+    "smartArt.layout": {
+      "label": "Change Layout",
+      "location": "SmartArt Design › Layouts",
+      "shortcut": ""
+    },
+    "smartArt.promote": {
+      "label": "Promote",
+      "location": "SmartArt Design › Create Graphic",
+      "shortcut": ""
+    },
+    "smartArt.reset": {
+      "label": "Reset Graphic",
+      "location": "SmartArt Design › Reset",
+      "shortcut": ""
+    },
+    "smartArt.textPane": {
+      "label": "Text Pane",
+      "location": "SmartArt Design › Create Graphic",
+      "shortcut": ""
+    },
+    "table.altText": {
+      "label": "Alt Text",
+      "location": "Table Layout › Table › Properties",
+      "shortcut": ""
+    },
+    "table.autofit": {
+      "label": "AutoFit",
+      "location": "Table Layout › Cell Size",
+      "shortcut": ""
+    },
+    "table.borderPainter": {
+      "label": "Border Painter",
+      "location": "Table Design › Borders",
+      "shortcut": ""
+    },
+    "table.borders": {
+      "label": "Borders",
+      "location": "Table Design › Borders",
+      "shortcut": ""
+    },
+    "table.cellAlign": {
+      "label": "Alignment",
+      "location": "Table Layout › Alignment",
+      "shortcut": ""
+    },
+    "table.cellMargins": {
+      "label": "Cell Margins",
+      "location": "Table Layout › Alignment",
+      "shortcut": ""
+    },
+    "table.columnWidth": {
+      "label": "Table Column Width",
+      "location": "Table Layout › Cell Size",
+      "shortcut": ""
+    },
+    "table.deleteCells": {
+      "label": "Delete Cells",
+      "location": "Table Layout › Rows & Columns › Delete",
+      "shortcut": ""
+    },
+    "table.deleteColumn": {
+      "label": "Delete Columns",
+      "location": "Table Layout › Rows & Columns › Delete",
+      "shortcut": ""
+    },
+    "table.deleteRow": {
+      "label": "Delete Rows",
+      "location": "Table Layout › Rows & Columns › Delete",
+      "shortcut": ""
+    },
+    "table.deleteStyle": {
+      "label": "Delete Table Style",
+      "location": "Table Design › Table Styles",
+      "shortcut": ""
+    },
+    "table.deleteTable": {
+      "label": "Delete Table",
+      "location": "Table Layout › Rows & Columns › Delete",
+      "shortcut": ""
+    },
+    "table.distributeColumns": {
+      "label": "Distribute Columns",
+      "location": "Table Layout › Cell Size",
+      "shortcut": ""
+    },
+    "table.distributeRows": {
+      "label": "Distribute Rows",
+      "location": "Table Layout › Cell Size",
+      "shortcut": ""
+    },
+    "table.eraser": {
+      "label": "Eraser",
+      "location": "Table Layout › Draw",
+      "shortcut": ""
+    },
+    "table.formula": {
+      "label": "Formula",
+      "location": "Table Layout › Data",
+      "shortcut": ""
+    },
+    "table.insertColumnLeft": {
+      "label": "Insert Left",
+      "location": "Table Layout › Rows & Columns",
+      "shortcut": ""
+    },
+    "table.insertColumnRight": {
+      "label": "Insert Right",
+      "location": "Table Layout › Rows & Columns",
+      "shortcut": ""
+    },
+    "table.insertRowAbove": {
+      "label": "Insert Above",
+      "location": "Table Layout › Rows & Columns",
+      "shortcut": ""
+    },
+    "table.insertRowBelow": {
+      "label": "Insert Below",
+      "location": "Table Layout › Rows & Columns",
+      "shortcut": ""
+    },
+    "table.look": {
+      "label": "Table Style Options",
+      "location": "Table Design › Table Style Options",
+      "shortcut": ""
+    },
+    "table.merge": {
+      "label": "Merge Cells",
+      "location": "Table Layout › Merge",
+      "shortcut": ""
+    },
+    "table.modifyStyle": {
+      "label": "Modify Table Style",
+      "location": "Table Design › Table Styles",
+      "shortcut": ""
+    },
+    "table.newStyle": {
+      "label": "New Table Style",
+      "location": "Table Design › Table Styles",
+      "shortcut": ""
+    },
+    "table.properties": {
+      "label": "Properties",
+      "location": "Table Layout › Table",
+      "shortcut": ""
+    },
+    "table.repeatHeader": {
+      "label": "Repeat Header Rows",
+      "location": "Table Layout › Data",
+      "shortcut": ""
+    },
+    "table.rowHeight": {
+      "label": "Table Row Height",
+      "location": "Table Layout › Cell Size",
+      "shortcut": ""
+    },
+    "table.rtl": {
+      "label": "Right-to-Left Table",
+      "location": "Table Layout › Table",
+      "shortcut": ""
+    },
+    "table.selectCell": {
+      "label": "Select Cell",
+      "location": "Table Layout › Table › Select",
+      "shortcut": ""
+    },
+    "table.selectColumn": {
+      "label": "Select Column",
+      "location": "Table Layout › Table › Select",
+      "shortcut": ""
+    },
+    "table.selectRow": {
+      "label": "Select Row",
+      "location": "Table Layout › Table › Select",
+      "shortcut": ""
+    },
+    "table.selectTable": {
+      "label": "Select Table",
+      "location": "Table Layout › Table › Select",
+      "shortcut": ""
+    },
+    "table.shading": {
+      "label": "Shading",
+      "location": "Table Design › Table Styles",
+      "shortcut": ""
+    },
+    "table.sort": {
+      "label": "Sort",
+      "location": "Table Layout › Data",
+      "shortcut": ""
+    },
+    "table.split": {
+      "label": "Split Cells",
+      "location": "Table Layout › Merge",
+      "shortcut": ""
+    },
+    "table.splitTable": {
+      "label": "Split Table",
+      "location": "Table Layout › Merge",
+      "shortcut": ""
+    },
+    "table.style": {
+      "label": "Table Styles",
+      "location": "Table Design › Table Styles",
+      "shortcut": ""
+    },
+    "table.textDirection": {
+      "label": "Text Direction",
+      "location": "Table Layout › Alignment",
+      "shortcut": ""
+    },
+    "table.toText": {
+      "label": "Convert to Text",
+      "location": "Table Layout › Data",
+      "shortcut": ""
+    },
+    "table.viewGridlines": {
+      "label": "View Gridlines",
+      "location": "Table Layout › Table",
+      "shortcut": ""
+    },
+    "view.formatShapePane": {
+      "label": "Format Shape Pane",
+      "location": "Shape Format › Shape Styles",
+      "shortcut": ""
+    },
+    "wordArt.style": {
+      "label": "Decorative Text Styles",
+      "location": "Shape Format › Decorative Text Styles",
+      "shortcut": ""
+    },
+    "wordArt.textFill": {
+      "label": "Text Fill",
+      "location": "Shape Format › Decorative Text Styles",
+      "shortcut": ""
+    },
+    "wordArt.textOutline": {
+      "label": "Text Outline",
+      "location": "Shape Format › Decorative Text Styles",
+      "shortcut": ""
+    },
+    "wordArt.transform": {
+      "label": "Transform",
+      "location": "Shape Format › Decorative Text Styles",
+      "shortcut": ""
+    }
+  }
+}
