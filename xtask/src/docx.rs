@@ -280,19 +280,130 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             }),
         ),
         command("styles.modify", json!({"style": "Footer", "chr": {"size": 9.0, "color": "#595959"}})),
+        command("styles.create", json!({"name": "FrontHeading", "basedOn": "Normal"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "FrontHeading",
+                "chr": {"size": 18.0, "bold": true, "color": "#0F4761"},
+                "para": {
+                    "align": "left",
+                    "pageBreakBefore": true,
+                    "spaceBefore": 12.0,
+                    "spaceAfter": 12.0,
+                    "borders": {"bottom": {"style": "single", "width": 1.5, "color": "#156082", "space": 5.0}}
+                }
+            }),
+        ),
+        command("styles.create", json!({"name": "FrontSubheading", "basedOn": "Normal"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "FrontSubheading",
+                "chr": {"size": 12.5, "bold": true, "color": "#156082"},
+                "para": {"align": "left", "spaceBefore": 16.0, "spaceAfter": 5.0}
+            }),
+        ),
+        command("styles.create", json!({"name": "FrontBody", "basedOn": "Normal"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "FrontBody",
+                "chr": {"size": 10.5, "color": "#1E242B"},
+                "para": {"align": "left", "spaceBefore": 0.0, "spaceAfter": 7.0, "lineSpacing": {"rule": "multiple", "value": 1.3}}
+            }),
+        ),
+        command("styles.create", json!({"name": "FrontBox", "basedOn": "Quote"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "FrontBox",
+                "chr": {"size": 9.5, "color": "#3B4652"},
+                "para": {"align": "left", "spaceBefore": 10.0, "spaceAfter": 10.0}
+            }),
+        ),
+        command("styles.create", json!({"name": "BackEyebrow", "basedOn": "CoverEyebrow"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "BackEyebrow",
+                "para": {
+                    "align": "left",
+                    "spaceBefore": 28.0,
+                    "spaceAfter": 8.0,
+                    "borders": {"top": {"style": "single", "width": 4.5, "color": "#156082", "space": 14.0}}
+                }
+            }),
+        ),
+        command("styles.create", json!({"name": "BackTitle", "basedOn": "Normal"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "BackTitle",
+                "chr": {"size": 26.0, "bold": true, "color": "#0F4761", "spacing": -0.3},
+                "para": {"align": "left", "spaceBefore": 4.0, "spaceAfter": 6.0, "lineSpacing": {"rule": "multiple", "value": 1.1}}
+            }),
+        ),
+        command("styles.create", json!({"name": "BackSubtitle", "basedOn": "Normal"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "BackSubtitle",
+                "chr": {"size": 12.5, "color": "#595959"},
+                "para": {
+                    "align": "left",
+                    "spaceBefore": 0.0,
+                    "spaceAfter": 16.0,
+                    "borders": {"bottom": {"style": "single", "width": 2.0, "color": "#E97132", "space": 10.0}}
+                }
+            }),
+        ),
+        command("styles.create", json!({"name": "BackBlurb", "basedOn": "FrontBody"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "BackBlurb",
+                "chr": {"size": 10.5, "color": "#1E242B"},
+                "para": {"align": "left", "spaceBefore": 8.0, "spaceAfter": 14.0, "lineSpacing": {"rule": "multiple", "value": 1.35}}
+            }),
+        ),
+        command("styles.create", json!({"name": "BackSection", "basedOn": "FrontSubheading"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "BackSection",
+                "chr": {"size": 11.5, "bold": true, "color": "#156082"},
+                "para": {"align": "left", "spaceBefore": 10.0, "spaceAfter": 6.0}
+            }),
+        ),
+        command("styles.create", json!({"name": "BackHighlight", "basedOn": "FrontBody"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "BackHighlight",
+                "chr": {"size": 10.0, "color": "#1E242B"},
+                "para": {"align": "left", "indentLeft": 10.0, "spaceBefore": 0.0, "spaceAfter": 5.0, "lineSpacing": {"rule": "multiple", "value": 1.25}}
+            }),
+        ),
+        command("styles.create", json!({"name": "BackMeta", "basedOn": "FrontBox"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "BackMeta",
+                "chr": {"size": 9.0, "color": "#3B4652"},
+                "para": {"align": "left", "spaceBefore": 24.0, "spaceAfter": 0.0}
+            }),
+        ),
     ];
-    for (marker, text, style) in [
-        ("MARKER-EYEBROW", "WORDCRAFT", "CoverEyebrow"),
-        ("MARKER-TITLE", &edition.title, "Title"),
-        ("MARKER-SUBTITLE", &edition.subtitle, "Subtitle"),
-    ] {
-        markdown.push_str(&format!("{marker}\n\n"));
-        commands.extend([
-            select(marker),
-            command("text.insert", json!({"text": text, "raw": true})),
-            command("styles.apply", json!({"style": style})),
-        ]);
-    }
+    push_styled_blocks(
+        &mut markdown,
+        &mut commands,
+        &[
+            ("MARKER-EYEBROW", "WORDCRAFT", "CoverEyebrow"),
+            ("MARKER-TITLE", &edition.title, "Title"),
+            ("MARKER-SUBTITLE", &edition.subtitle, "Subtitle"),
+        ],
+    );
     if let Some(cover) = &edition.cover {
         markdown.push_str("MARKER-COVER\n\n");
         commands.extend([
@@ -308,13 +419,34 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             command("styles.apply", json!({"style": "CoverArt"})),
         ]);
     }
-    markdown.push_str("MARKER-CREDIT\n\n");
-    commands.extend([
-        select("MARKER-CREDIT"),
-        command("text.insert", json!({"text": &edition.credit, "raw": true})),
-        command("styles.apply", json!({"style": "CoverCredit"})),
-    ]);
+    let has_figures = edition.chapters.iter().any(|c| c.text.lines().any(|l| text::figure(l).is_some()));
+    let book_title_line = format!("{} — {}", edition.title, edition.subtitle);
+    let edition_line = edition.edition_line();
+    let source_line = edition.source_line();
+
+    push_styled_blocks(
+        &mut markdown,
+        &mut commands,
+        &[
+            ("MARKER-CREDIT", &edition.credit, "CoverCredit"),
+            ("MARKER-FM-ABOUT", &edition.labels.about_edition, "FrontHeading"),
+            ("MARKER-FM-BOOK", &book_title_line, "FrontSubheading"),
+            ("MARKER-FM-EDITION", &edition_line, "FrontBody"),
+            ("MARKER-FM-LICENSE", &edition.labels.license_notice, "FrontBox"),
+            ("MARKER-FM-SOURCE", &source_line, "FrontBody"),
+            ("MARKER-FM-COLOPHON-HEAD", &edition.labels.colophon, "FrontSubheading"),
+            ("MARKER-FM-COLOPHON-BODY", &edition.labels.colophon_body, "FrontBody"),
+            ("MARKER-FM-READ-HEAD", &edition.labels.how_to_read, "FrontHeading"),
+            ("MARKER-FM-READ-BODY", &edition.labels.how_to_read_overview, "FrontBody"),
+            ("MARKER-FM-CONV-HEAD", &edition.labels.conventions, "FrontSubheading"),
+            ("MARKER-FM-CONV-KEYS", &edition.labels.conventions_shortcuts, "FrontBody"),
+            ("MARKER-FM-CONV-BOXES", &edition.labels.conventions_callouts, "FrontBody"),
+        ],
+    );
     markdown.push_str("MARKER-CONTENTS\n\n");
+    if has_figures {
+        markdown.push_str("MARKER-FIGURES\n\n");
+    }
 
     let (mut figures, mut tables, mut callouts) = (0, 0, 0);
     for (chapter_idx, chapter) in edition.chapters.iter().enumerate() {
@@ -382,16 +514,73 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         }
         markdown.push('\n');
     }
+    let highlights = edition.labels.back_highlights();
+    let back_meta = format!("{edition_line}\n{source_line}\n{}MARKER-BC-TAIL", edition.credit);
+    markdown.push_str("MARKER-BACK-BREAK\n\n");
+    commands.extend([
+        select("MARKER-BACK-BREAK"),
+        command("text.delete", json!({})),
+        command("layout.break", json!({"kind": "nextPage"})),
+    ]);
+    push_styled_blocks(
+        &mut markdown,
+        &mut commands,
+        &[
+            ("MARKER-BC-EYEBROW", "WORDCRAFT", "BackEyebrow"),
+            ("MARKER-BC-TITLE", &edition.title, "BackTitle"),
+            ("MARKER-BC-SUBTITLE", &edition.subtitle, "BackSubtitle"),
+            ("MARKER-BC-BLURB", &edition.labels.back_blurb, "BackBlurb"),
+            ("MARKER-BC-INSIDE", &edition.labels.inside_this_guide, "BackSection"),
+            ("MARKER-BC-H1", highlights[0], "BackHighlight"),
+            ("MARKER-BC-H2", highlights[1], "BackHighlight"),
+            ("MARKER-BC-H3", highlights[2], "BackHighlight"),
+            ("MARKER-BC-H4", highlights[3], "BackHighlight"),
+            ("MARKER-BC-META", &back_meta, "BackMeta"),
+        ],
+    );
+
+    if has_figures {
+        commands.extend([
+            select("MARKER-FIGURES"),
+            command("text.insert", json!({"text": edition.labels.list_of_figures, "raw": true})),
+            command("styles.apply", json!({"style": "FrontHeading"})),
+            command(
+                "references.tableOfFigures",
+                json!({
+                    "label": edition.labels.figure,
+                    "includeLabel": true,
+                    "pageNumbers": true,
+                    "rightAlign": true,
+                    "tabLeader": "dot"
+                }),
+            ),
+        ]);
+    }
     commands.extend([
         select("MARKER-CONTENTS"),
         command("references.toc", json!({"levels": 2, "title": edition.labels.contents})),
         command("insert.header", json!({"text": edition.title})),
         command("insert.pageNumber", json!({"position": "bottom", "align": "center"})),
         command("layout.differentFirstPage", json!({"value": true})),
+        command("insert.closeHeader", json!({})),
+        select("MARKER-BC-TAIL"),
+        command("layout.differentFirstPage", json!({"value": true})),
+        command("text.delete", json!({})),
         command("review.language", json!({"lang": edition.language, "scope": "document"})),
         command("references.updateFields", json!({"all": true})),
     ]);
     (markdown, commands)
+}
+
+fn push_styled_blocks(markdown: &mut String, commands: &mut Vec<Value>, blocks: &[(&str, &str, &str)]) {
+    for (marker, text, style) in blocks {
+        markdown.push_str(&format!("{marker}\n\n"));
+        commands.extend([
+            json!({"command": "select.text", "params": {"text": marker}}),
+            json!({"command": "text.insert", "params": {"text": text, "raw": true}}),
+            json!({"command": "styles.apply", "params": {"style": style}}),
+        ]);
+    }
 }
 
 fn callout_style_for(line: &str) -> Option<&'static str> {
@@ -460,16 +649,30 @@ mod tests {
             .any(|b| b["style"] == "TOC1" && b["text"].as_str().is_some_and(|t| t.starts_with("2. Second chapter"))));
         assert!(blocks.iter().any(|b| b["style"] == "CoverEyebrow"));
         assert!(blocks.iter().any(|b| b["style"] == "CoverCredit"));
+        assert!(blocks.iter().any(|b| b["style"] == "FrontHeading"));
+        assert!(blocks.iter().any(|b| b["style"] == "BackEyebrow"));
+        assert!(blocks.iter().any(|b| b["style"] == "BackTitle"));
+        assert!(blocks.iter().any(|b| b["style"] == "BackMeta"));
+        let sections = inspected["sections"].as_array().unwrap();
+        assert_eq!(sections.len(), 2, "expected main section + back cover section");
+        assert_eq!(sections[0]["props"]["titlePage"], true);
+        assert_eq!(sections[1]["props"]["titlePage"], true);
+        assert!(sections[1]["props"]["headers"]["first"].is_null());
+        assert!(sections[1]["props"]["footers"]["first"].is_null());
 
         // Partly translated: `build` itself checks that the translated and the English text are all there.
         let docx = build(&Edition::translated(&book, "pt-br").unwrap(), &wordcraft, &dist).unwrap();
         let text = wordcraft.run(&["text", &docx.to_string_lossy()]).unwrap();
         for piece in [
+            "Sobre Esta Edição",
+            "Como Ler Este Livro",
             "Sumário",
+            "Lista de Figuras",
             "Primeiro capítulo",
             "Figura 1",
             "Ilustração a incluir: Um quadrado que falta",
             "Second chapter",
+            "O Que Você Vai Aprender",
         ] {
             assert!(text.contains(piece), "{piece}");
         }
