@@ -23,3 +23,5 @@ Another list starts again.
 ![A square](figures/square.png "A blue square")
 
 The text goes on after the figure.
+
+![A missing square](missing/red-square.png "A red square")

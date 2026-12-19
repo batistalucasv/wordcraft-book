@@ -2,7 +2,7 @@
 
 use crate::{
     book::{self, Book, Chapter},
-    i18n, text,
+    i18n, missing, text,
 };
 use std::collections::BTreeSet;
 
@@ -23,6 +23,7 @@ pub fn book(book: &Book) -> Result<Vec<String>, String> {
         let mut found = lines(&chapter.text, &chapter.config.title, &book.config.banned_terms);
         found.extend(references(chapter));
         found.extend(figures(chapter, &attribution)?);
+        found.extend(missing::problems(chapter));
         problems.extend(found.into_iter().map(|p| format!("chapters/{}: {p}", chapter.name)));
     }
     problems.extend(i18n::problems(book)?);
@@ -46,7 +47,7 @@ fn lines(source: &str, title: &str, banned: &[String]) -> Vec<String> {
             problem("this topic heading is already used in the chapter");
         }
         if line.contains("![") && text::figure(line).is_none_or(|f| f.alt.trim().is_empty() || f.caption.trim().is_empty()) {
-            problem("a figure is a line of its own: `![caption](figures/file.png \"alt text\")`");
+            problem("a figure is a line of its own: `![caption](figures/file.png \"alt text\")`, or `missing/` and what it must show");
         }
         if line.starts_with([' ', '\t']) || line.starts_with("* ") || line.starts_with("```") || line.contains("[^") || line.contains("](/") {
             problem("WordCraft's import does not carry nested or `*` lists, code blocks, footnotes or relative links");
@@ -95,7 +96,13 @@ fn references(chapter: &Chapter) -> Vec<String> {
 
 fn figures(chapter: &Chapter, attribution: &str) -> Result<Vec<String>, String> {
     let mut problems = Vec::new();
-    let used: BTreeSet<String> = chapter.text.lines().filter_map(text::figure).map(|f| f.file.to_owned()).collect();
+    let used: BTreeSet<String> = chapter
+        .text
+        .lines()
+        .filter_map(text::figure)
+        .filter(|f| !f.is_missing())
+        .map(|f| f.file.to_owned())
+        .collect();
     let on_disk: BTreeSet<String> = book::names_in(&chapter.folder.join("figures"))?
         .into_iter()
         .map(|n| format!("figures/{n}"))

@@ -5,6 +5,7 @@ mod check;
 mod docx;
 mod edition;
 mod i18n;
+mod missing;
 mod regression;
 mod text;
 
@@ -21,6 +22,8 @@ const USAGE: &str = "cargo xtask <command>
   build   make the docx and the PDF in dist/ with WordCraft, in every language
   i18n [--update]
           show translation progress, or bring the catalogs up to date with the English text
+  figures [--update]
+          count each chapter's illustrations, or rewrite its list of missing ones
   regression [--update]
           build, then compare with each chapter's regression.json, or write it
   ci      format, lints, tests, check, build and regression: what CI runs";
@@ -45,6 +48,11 @@ fn run() -> Result<(), String> {
         ["i18n", "--update"] => {
             i18n::update(&Book::load(root)?)?;
             i18n_progress(root)
+        }
+        ["figures"] => figures(root),
+        ["figures", "--update"] => {
+            missing::update(&Book::load(root)?)?;
+            figures(root)
         }
         ["regression"] => regression(root, false),
         ["regression", "--update"] => regression(root, true),
@@ -130,6 +138,13 @@ fn regression(root: &Path, update: bool) -> Result<(), String> {
 
 fn i18n_progress(root: &Path) -> Result<(), String> {
     for line in i18n::progress(&Book::load(root)?)? {
+        println!("{line}");
+    }
+    Ok(())
+}
+
+fn figures(root: &Path) -> Result<(), String> {
+    for line in missing::progress(&Book::load(root)?) {
         println!("{line}");
     }
     Ok(())

@@ -3,7 +3,7 @@
 use crate::{
     book::{Book, Chapter, Reference},
     i18n::{self, Catalog},
-    text,
+    missing, text,
 };
 use std::path::PathBuf;
 
@@ -13,10 +13,11 @@ pub struct Labels {
     pub references: String,
     pub accessed: String,
     pub figure: String,
+    pub missing: String,
 }
 
 /// The English of `Labels`.
-pub const WORDS: [&str; 4] = ["Contents", "References", "Accessed", "Figure"];
+pub const WORDS: [&str; 5] = ["Contents", "References", "Accessed", "Figure", "Illustration to come"];
 
 pub struct Edition {
     pub title: String,
@@ -53,6 +54,7 @@ impl Edition {
             references: word("References"),
             accessed: word("Accessed"),
             figure: word("Figure"),
+            missing: word("Illustration to come"),
         };
         let mut chapters = Vec::new();
         for c in &book.chapters {
@@ -75,7 +77,8 @@ impl Edition {
 }
 
 fn chapter(chapter: &Chapter, source: &str, labels: &Labels) -> Result<EditionChapter, String> {
-    let text = number_citations(source, &chapter.references, labels).map_err(|e| format!("chapters/{}: {e}", chapter.name))?;
+    let text = number_citations(&missing::with_notices(source, &labels.missing), &chapter.references, labels)
+        .map_err(|e| format!("chapters/{}: {e}", chapter.name))?;
     Ok(EditionChapter {
         folder: chapter.folder.clone(),
         text,
@@ -134,6 +137,7 @@ mod tests {
             references: "R".into(),
             accessed: "Seen".into(),
             figure: "F".into(),
+            missing: "M".into(),
         };
         let text = number_citations("B [@b]. A [@a]. B [@b].", &[reference("a"), reference("b")], &labels).unwrap();
         assert!(text.starts_with("B [1]. A [2]. B [1].\n\n## R\n\n[1] Author b."), "{text}");
