@@ -79,4 +79,4 @@ A book about WordCraft. Its content is text, not app code: the rules above apply
 - **Wiki.** The wiki chapter adapts Craft Wiki (text under CC BY-SA 4.0). Record the wiki commit and say what was adapted. The wiki's terms license its text and don't mention its screenshots: take our own.
 - **Figures.** PNG or JPEG, ours or under an allowed licence, with alt text and a row in `ATTRIBUTION.md`. No personal data on screen.
 - **GitHub.** Don't write an at sign followed by text in issues, PRs or commits unless you mean to notify that person. Write "clean-room" in full.
-- **Checks.** `cargo xtask ci` runs all of them: format, lints, the tool's tests and `cargo xtask check`, which looks for defects in the sources. Run it before every push.
+- **Checks.** `cargo xtask ci` runs all of them: format, lints, the tool's tests and `cargo xtask check`, which looks for defects in the sources, and `cargo xtask build`, which makes the docx and PDF in `dist/` and fails if any text is missing from them. They need `wordcraft-cli` at the version in `book.toml`, on `PATH` or named by `WORDCRAFT_CLI`. Run it before every push.
