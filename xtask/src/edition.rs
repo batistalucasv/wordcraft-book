@@ -331,14 +331,16 @@ fn chapter(chapter: &Chapter, source: &str, labels: &Labels) -> Result<EditionCh
 fn short_url(url: &str) -> String {
     let bare = url.strip_prefix("https://").or_else(|| url.strip_prefix("http://")).unwrap_or(url);
     let bare = bare.trim_end_matches('/');
-    if let Some((repo, rest)) = bare.split_once("/blob/") {
-        if let Some((sha, path)) = rest.split_once('/') {
-            if sha.len() == 40 && sha.bytes().all(|b| b.is_ascii_hexdigit()) {
-                return format!("{repo} ({path})");
+    for marker in ["/blob/", "/tree/"] {
+        if let Some((repo, rest)) = bare.split_once(marker) {
+            if let Some((sha, path)) = rest.split_once('/') {
+                if sha.len() == 40 && sha.bytes().all(|b| b.is_ascii_hexdigit()) {
+                    return format!("{repo} ({path})").replace(']', "%5D");
+                }
             }
         }
     }
-    bare.to_owned()
+    bare.replace(']', "%5D")
 }
 
 /// Numbers the citations in the order they first appear and adds the list they point to.
@@ -374,22 +376,43 @@ mod tests {
 
     #[test]
     fn a_source_keeps_its_first_number_and_the_list_follows_the_text() {
-        let reference = |tag: &str| Reference {
+        let reference = |tag: &str, url: &str| Reference {
             tag: tag.to_owned(),
             author: format!("Author {tag}"),
             title: "T".to_owned(),
             year: None,
-            url: "https://github.com/org/repo/blob/0123456789abcdef0123456789abcdef01234567/README.md".to_owned(),
+            url: url.to_owned(),
             accessed: "2026-12-19".to_owned(),
         };
         let labels = Labels {
             references: "R".into(),
             ..Labels::default()
         };
-        let text = number_citations("B [@b]. A [@a]. B [@b].", &[reference("a"), reference("b")], &labels).unwrap();
+        let text = number_citations(
+            "B [@b]. A [@a]. B [@b].",
+            &[
+                reference(
+                    "a",
+                    "https://github.com/org/wiki/tree/0123456789abcdef0123456789abcdef01234567/docs/wordcraft",
+                ),
+                reference("b", "https://github.com/org/repo/blob/0123456789abcdef0123456789abcdef01234567/README.md"),
+            ],
+            &labels,
+        )
+        .unwrap();
         assert!(text.starts_with("B [1]. A [2]. B [1].\n\n## R\n\n[1] **T** — Author b"), "{text}");
         assert!(text.contains("[github.com/org/repo (README.md)]("), "{text}");
         assert!(text.contains("\n\n[2] **T** — Author a"), "{text}");
+        assert!(text.contains("[github.com/org/wiki (docs/wordcraft)]("), "{text}");
+        assert!(
+            !text::visible(&text).contains("0123456789abcdef"),
+            "pinned sha must not appear in visible label: {text}"
+        );
         assert!(!text.contains("2026-12-19"), "accessed date must not appear: {text}");
+    }
+
+    #[test]
+    fn short_url_escapes_closing_bracket_in_label() {
+        assert_eq!(short_url("https://example.org/a]b/"), "example.org/a%5Db");
     }
 }
