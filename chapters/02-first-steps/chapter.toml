@@ -1,0 +1,9 @@
+title = "First steps"
+commands = [
+  "file.new", "file.open", "file.save", "file.saveAs", "file.exportPdf", "file.rename", "file.close", "file.print",
+  "tools.search", "tools.customizeRibbon",
+  "para.heading1", "para.normal", "para.bullets", "text.insert", "text.newParagraph",
+  "format.bold", "edit.undo", "edit.redo", "edit.goto", "review.wordCount", "review.spelling",
+  "view.navigationPane", "view.ruler", "view.focus", "view.fullScreenView", "view.readMode", "view.printLayout", "view.webLayout",
+  "view.zoomIn", "view.zoomOut", "file.autosave",
+]

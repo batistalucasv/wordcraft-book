@@ -1,0 +1,331 @@
+# context<TAB>English<TAB>translation. Delete a row's # once it is translated.
+	First steps	Primeiros passos
+	This chapter takes you from nothing to a saved document. You install WordCraft, look at the first screen it shows, learn the names of the parts of the window, and write a short document that you save as a .docx file and as a PDF. The chapter names each part and says what it is for. The details of each ribbon tab come in later chapters.	Este capítulo leva você do zero até um documento salvo. Você instala o WordCraft, conhece a primeira tela que ele mostra, aprende os nomes das partes da janela e escreve um documento curto que você salva como arquivo .docx e como PDF. O capítulo dá nome a cada parte e diz para que ela serve. Os detalhes de cada guia da faixa de opções ficam para os próximos capítulos.
+	**Note:** Keyboard shortcuts in this book use the Windows and Linux keys. On macOS, use the Command key where a shortcut says `Ctrl`, unless the text says otherwise. For example, `Ctrl+S` is Command+S.	**Nota:** os atalhos de teclado deste livro usam as teclas do Windows e do Linux. No macOS, use a tecla Command onde um atalho diz `Ctrl`, salvo quando o texto disser o contrário. Por exemplo, `Ctrl+S` é Command+S.
+	Install and update	Instalar e atualizar
+	WordCraft runs on Windows, macOS, Linux and FreeBSD. A web version also exists. This section shows where to get each build, how to install it, and how to keep it current.	O WordCraft funciona no Windows, no macOS, no Linux e no FreeBSD. Também existe uma versão para a web. Esta seção mostra onde obter cada versão, como instalá-la e como mantê-la atualizada.
+	WordCraft is in alpha. Keep a copy of every document that matters to you.	O WordCraft está em alfa. Guarde uma cópia de todo documento que seja importante para você.
+	Choose where to download	Escolha onde baixar
+	Every build is on the WordCraft releases page on GitHub: [github.com/storytold/wordcraft/releases](https://github.com/storytold/wordcraft/releases). The newest version is at [github.com/storytold/wordcraft/releases/latest](https://github.com/storytold/wordcraft/releases/latest). The older versions and their notes are on the same page.	Todas as versões estão na página de lançamentos (releases) do WordCraft no GitHub: [github.com/storytold/wordcraft/releases](https://github.com/storytold/wordcraft/releases). A versão mais nova está em [github.com/storytold/wordcraft/releases/latest](https://github.com/storytold/wordcraft/releases/latest). As versões anteriores e suas notas ficam na mesma página.
+	The file names on that page contain the version number. This book writes it as `<ver>`, so that the names stay correct when a new version comes out. Look at the releases page for the number to use. The same page lists a file called `SHA256SUMS.txt`, which has a checksum for every download. You can compare a checksum with your file to check that the download is complete.	Os nomes dos arquivos dessa página contêm o número da versão. Este livro o escreve como `<ver>`, para que os nomes continuem corretos quando sair uma versão nova. Veja na página de lançamentos qual número usar. A mesma página lista um arquivo chamado `SHA256SUMS.txt`, que traz uma soma de verificação (checksum) de cada download. Você pode comparar essa soma com a do seu arquivo para conferir se o download está completo.
+	The table shows which file to take for each system.	A tabela mostra qual arquivo escolher para cada sistema.
+	System	Sistema
+	File	Arquivo
+	Notes	Observações
+	Windows, most PCs (64-bit Intel or AMD)	Windows, a maioria dos PCs (Intel ou AMD de 64 bits)
+	`wordcraft-<ver>-windows-x64.msi`	`wordcraft-<ver>-windows-x64.msi`
+	The portable `.zip` needs no installation	O `.zip` portátil não precisa de instalação
+	Windows, ARM PCs	Windows, PCs ARM
+	`wordcraft-<ver>-windows-arm64.msi`	`wordcraft-<ver>-windows-arm64.msi`
+	Also a portable `.zip`	Também há um `.zip` portátil
+	Windows, 32-bit	Windows de 32 bits
+	`wordcraft-<ver>-windows-x86.msi`	`wordcraft-<ver>-windows-x86.msi`
+	macOS, Apple silicon and Intel	macOS, Apple silicon e Intel
+	`wordcraft-<ver>-macos-universal.dmg`	`wordcraft-<ver>-macos-universal.dmg`
+	One file for both kinds of Mac	Um só arquivo para os dois tipos de Mac
+	Linux, 64-bit Intel or AMD	Linux, Intel ou AMD de 64 bits
+	`wordcraft-<ver>-linux-x86_64.AppImage`	`wordcraft-<ver>-linux-x86_64.AppImage`
+	Also `.flatpak`, `.deb`, `.rpm` and `.tar.gz`	Também `.flatpak`, `.deb`, `.rpm` e `.tar.gz`
+	Linux, ARM	Linux, ARM
+	`wordcraft-<ver>-linux-aarch64.AppImage`	`wordcraft-<ver>-linux-aarch64.AppImage`
+	The same formats as above	Os mesmos formatos acima
+	FreeBSD 15.1 or newer	FreeBSD 15.1 ou mais novo
+	`wordcraft-<ver>-freebsd-x86_64.tar.gz`	`wordcraft-<ver>-freebsd-x86_64.tar.gz`
+	Also an `aarch64` build	Também há uma versão `aarch64`
+	A web server	Um servidor web
+	`wordcraft-web-<ver>.zip`	`wordcraft-web-<ver>.zip`
+	The web version	A versão para a web
+	Install with ArtCraft Launcher	Instalar com o ArtCraft Launcher
+	The easiest way is ArtCraft Launcher. It installs, updates and opens the apps of the Craft App Suite, WordCraft included. It chooses the right build for your system and processor, checks it against the release's checksums before it installs it, and tells you when an update is out [@wiki-install].	O jeito mais fácil é o ArtCraft Launcher. Ele instala, atualiza e abre os aplicativos do Craft App Suite, inclusive o WordCraft. Ele escolhe a versão certa para o seu sistema e o seu processador, confere a versão com as somas de verificação do lançamento antes de instalá-la e avisa quando há uma atualização [@wiki-install].
+	Download ArtCraft Launcher from [github.com/storytold/craft-launcher/releases/latest](https://github.com/storytold/craft-launcher/releases/latest) and install it.	Baixe o ArtCraft Launcher em [github.com/storytold/craft-launcher/releases/latest](https://github.com/storytold/craft-launcher/releases/latest) e instale-o.
+	Open it and find the WordCraft card.	Abra-o e procure o cartão do WordCraft.
+	Choose **Install**.	Escolha **Install**.
+	Install on Windows	Instalar no Windows
+	Windows has two kinds of download. The `.msi` file is an installer. The portable `.zip` file holds the program in a folder, and you can run it from there.	O Windows tem dois tipos de download. O arquivo `.msi` é um instalador. O arquivo `.zip` portátil guarda o programa em uma pasta, e você pode executá-lo de lá.
+	Download the `.msi` file that fits your PC.	Baixe o arquivo `.msi` que corresponde ao seu PC.
+	Open it and follow the pages of the installer.	Abra-o e siga as páginas do instalador.
+	On the first page, keep the default to install WordCraft for your account only. This needs no administrator rights. To install it for everyone who uses the computer, choose **Everyone on this computer**. Windows then asks for an administrator.	Na primeira página, mantenha a opção padrão para instalar o WordCraft só para a sua conta. Isso não exige direitos de administrador. Para instalá-lo para todos que usam o computador, escolha **Everyone on this computer**. O Windows então pede um administrador.
+	You can have only one copy installed. To change from one choice to the other, uninstall WordCraft first. The installers and the programs are code-signed.	Só pode haver uma cópia instalada. Para passar de uma opção para a outra, desinstale o WordCraft primeiro. Os instaladores e os programas têm assinatura de código.
+	If the window flashes and closes, or never appears, the cause can be the graphics driver. The project's notes describe a fix. The variable `WGPU_BACKEND` chooses the graphics system, for example `vulkan` or `dx12`. In PowerShell, run these lines from the folder that holds `wordcraft.exe`:	Se a janela pisca e se fecha, ou nunca aparece, a causa pode ser o driver de vídeo. As notas do projeto descrevem uma solução. A variável `WGPU_BACKEND` escolhe o sistema gráfico, por exemplo `vulkan` ou `dx12`. No PowerShell, execute estas linhas na pasta que contém o `wordcraft.exe`:
+	Type `$env:WGPU_BACKEND = "vulkan"` and press `Enter`.	Digite `$env:WGPU_BACKEND = "vulkan"` e pressione `Enter`.
+	Type `& .\wordcraft.exe` and press `Enter`.	Digite `& .\wordcraft.exe` e pressione `Enter`.
+	After WordCraft opens, type `Remove-Item Env:WGPU_BACKEND` and press `Enter`. This removes the setting, so that later starts use the default.	Depois que o WordCraft abrir, digite `Remove-Item Env:WGPU_BACKEND` e pressione `Enter`. Isso remove a configuração, e as próximas inicializações usam o padrão.
+	Install on macOS	Instalar no macOS
+	Download `wordcraft-<ver>-macos-universal.dmg`.	Baixe `wordcraft-<ver>-macos-universal.dmg`.
+	Open the file.	Abra o arquivo.
+	Drag **WordCraft** to the Applications folder.	Arraste o **WordCraft** para a pasta Aplicativos.
+	The file is signed and notarized by Apple [@wiki-install].	O arquivo é assinado e notarizado pela Apple [@wiki-install].
+	Install on Linux	Instalar no Linux
+	Linux has the most choices. Take the format that your system uses.	O Linux é o sistema com mais opções. Escolha o formato que o seu sistema usa.
+	Format	Formato
+	How to use it	Como usar
+	AppImage	AppImage
+	Runs on most distributions. It is one file, and it needs no installation.	Funciona na maioria das distribuições. É um único arquivo e não precisa de instalação.
+	Flatpak	Flatpak
+	A sandboxed package. Install it with `flatpak install --user <file>`.	Um pacote em ambiente isolado (sandbox). Instale com `flatpak install --user <file>`.
+	`.deb`	`.deb`
+	For Debian and Ubuntu.	Para Debian e Ubuntu.
+	`.rpm`	`.rpm`
+	For Fedora, RHEL and openSUSE.	Para Fedora, RHEL e openSUSE.
+	`.tar.gz`	`.tar.gz`
+	Unpack it in any folder and run the program from there.	Descompacte em qualquer pasta e execute o programa de lá.
+	Every format also has an ARM64 build, where `aarch64` replaces `x86_64` in the file name. A RISC-V (`riscv64`) tarball also exists, for Ubuntu 24.04, Debian 13 and newer.	Todos os formatos também têm uma versão ARM64, em que `aarch64` substitui `x86_64` no nome do arquivo. Existe ainda um tarball RISC-V (`riscv64`), para Ubuntu 24.04, Debian 13 e mais novos.
+	On Arch Linux, community members maintain packages in the AUR. The quickest is `wordcraft-bin`, for example `yay -S wordcraft-bin`. The WordCraft team does not maintain these packages.	No Arch Linux, membros da comunidade mantêm pacotes no AUR. O mais rápido é o `wordcraft-bin`, por exemplo `yay -S wordcraft-bin`. A equipe do WordCraft não mantém esses pacotes.
+	On a Wayland desktop, WordCraft runs through XWayland when it is available. You can switch to the native Wayland backend in **File** > **Options** > **Advanced** > **Linux display server**. The change applies the next time WordCraft starts.	Em um desktop Wayland, o WordCraft funciona por meio do XWayland quando ele está disponível. Você pode mudar para o backend Wayland nativo em **Arquivo** > **Opções** > **Avançado** > **Servidor de exibição Linux**. A mudança vale na próxima vez que o WordCraft iniciar.
+	Start WordCraft	Iniciar o WordCraft
+	Open WordCraft from the Start menu, the Applications folder or your application launcher, as with any other program. The first screen is the start screen. The next section describes it.	Abra o WordCraft pelo menu Iniciar, pela pasta Aplicativos ou pelo lançador de aplicativos, como qualquer outro programa. A primeira tela é a tela inicial. A próxima seção a descreve.
+	Update WordCraft	Atualizar o WordCraft
+	WordCraft checks for a new version each time it starts, and it tells you when one is out [@wiki-install]. To check at any time, open the **Help** tab and choose **Check for Updates…**. A window shows the result. If a newer version exists, the window offers to install it. An update starts only while no document has unsaved changes, so save your work first.	O WordCraft procura uma versão nova toda vez que inicia e avisa quando há uma [@wiki-install]. Para verificar a qualquer momento, abra a guia **Ajuda** e escolha **Verificar se há atualizações…**. Uma janela mostra o resultado. Se existir uma versão mais nova, a janela oferece instalá-la. Uma atualização só começa quando nenhum documento tem alterações não salvas, por isso salve seu trabalho antes.
+	How you update depends on how you installed.	O modo de atualizar depende de como você instalou.
+	You installed with	Você instalou com
+	To update	Para atualizar
+	ArtCraft Launcher	ArtCraft Launcher
+	The Launcher tells you and updates WordCraft for you	O Launcher avisa você e atualiza o WordCraft para você
+	The `.msi` installer, the `.dmg`, a `.deb` or an `.rpm`	O instalador `.msi`, o `.dmg`, um `.deb` ou um `.rpm`
+	Install the new version over the old one	Instale a versão nova por cima da antiga
+	An AppImage	Um AppImage
+	Use AppImageUpdate on the file, or download the new AppImage	Use o AppImageUpdate no arquivo, ou baixe o AppImage novo
+	A Flatpak, a tarball or a portable `.zip`	Um Flatpak, um tarball ou um `.zip` portátil
+	Download the new version and replace the old one	Baixe a versão nova e substitua a antiga
+	Your settings are kept outside the folder of the program, so an update does not remove them [@wiki-install].	Suas configurações ficam fora da pasta do programa, por isso uma atualização não as remove [@wiki-install].
+	The start screen	A tela inicial
+	When WordCraft opens without a document to show, it opens on the start screen. It is the **Home** page of the **File** tab. No document is open yet. You choose how to begin.	Quando o WordCraft abre sem um documento para mostrar, ele abre na tela inicial. Ela é a página **Início** da guia **Arquivo**. Ainda não há nenhum documento aberto. Você escolhe como começar.
+	The start screen, with a greeting, four template cards and the list of recent documents	A tela inicial, com uma saudação, quatro cartões de modelos e a lista de documentos recentes
+	Read the start screen	Leia a tela inicial
+	The page begins with a greeting. It says Good morning, Good afternoon or Good evening, by the time on your computer. Below it is a row of cards, one for each template. Then comes the list of your recent documents.	A página começa com uma saudação. Ela diz Bom dia, Boa tarde ou Boa noite, conforme a hora do seu computador. Abaixo há uma fileira de cartões, um para cada modelo. Depois vem a lista dos seus documentos recentes.
+	A column of page names runs down the left side. It is the same column that every File page has. The next feature describes it.	Uma coluna com nomes de páginas desce pelo lado esquerdo. É a mesma coluna que todas as páginas de Arquivo têm. O próximo recurso a descreve.
+	Start a new document	Comece um documento novo
+	A template is a document that is already set up. When you choose one, WordCraft opens a new document made from it. Your copy is new. The template does not change.	Um modelo é um documento que já está preparado. Quando você escolhe um, o WordCraft abre um documento novo feito a partir dele. Sua cópia é nova. O modelo não muda.
+	The built-in templates are these.	Os modelos incluídos são estes.
+	Card	Cartão
+	What you get	O que você recebe
+	**Blank document**	**Documento em branco**
+	An empty page. Use this to follow the exercise at the end of this chapter.	Uma página vazia. Use este para acompanhar o exercício no fim deste capítulo.
+	**Studio handbook**	**Studio handbook**
+	A sample document of two pages with a title, headings, a list and more. It is good for looking around before you write.	Um documento de exemplo de duas páginas, com título, títulos de seção, uma lista e mais. É bom para conhecer o programa antes de escrever.
+	**Letter**	**Carta**
+	A letter with places for the sender, the date, the recipient and the body.	Uma carta com lugares para o remetente, a data, o destinatário e o corpo.
+	**Résumé**	**Currículo**
+	A one-page résumé with sections for experience, education and skills.	Um currículo de uma página, com seções de experiência, formação e habilidades.
+	**Report**	**Relatório**
+	A report with a title, a subtitle and sections called Summary, Background and Findings.	Um relatório com título, subtítulo e seções chamadas Summary, Background e Findings.
+	The start screen shows the first four cards (**Blank document**, **Studio handbook**, **Letter** and **Résumé**). The link **More templates →** opens **File** > **New**, which lists all five, including **Report**. **New** also has a **Search for templates** box. If you save your own templates in your templates folder, they appear there under **Personal**. A later chapter explains how to make and save a template.	A tela inicial mostra os quatro primeiros cartões (**Documento em branco**, **Manual do estúdio**, **Carta** e **Currículo**). O link **Mais modelos →** abre **Arquivo** > **Novo**, que lista os cinco, incluindo **Relatório**. **Novo** também tem uma caixa **Pesquisar modelos**. Se você salvar seus próprios modelos na sua pasta de modelos, eles aparecem ali em **Pessoal**. Um capítulo posterior explica como criar e salvar um modelo.
+	After you choose a template, the start screen closes and the new document opens with the caret ready to type.	Depois que você escolhe um modelo, a tela inicial se fecha e o documento novo abre com o cursor pronto para digitar.
+	Open a recent document	Abra um documento recente
+	The **Recent** list shows the documents you opened lately. Choose one to open it. If the file has moved or was deleted, WordCraft stays on the page and tells you why it could not open the file.	A lista **Recentes** mostra os documentos que você abriu há pouco. Escolha um para abri-lo. Se o arquivo foi movido ou apagado, o WordCraft permanece na página e diz por que não conseguiu abri-lo.
+	To see more or fewer names, change **Recent documents to show** in **File** > **Options** > **Advanced** > **Display**.	Para ver mais ou menos nomes, altere **Documentos recentes a mostrar** em **Arquivo** > **Opções** > **Avançado** > **Exibição**.
+	Open a file from your computer	Abra um arquivo do seu computador
+	To open a document that is not in the list, choose **Open** in the left column. Then choose **Browse…**. A file window opens, and you pick the file. The shortcut is `Ctrl+O`.	Para abrir um documento que não está na lista, escolha **Abrir** na coluna da esquerda. Depois escolha **Procurar…**. Uma janela de arquivos se abre e você escolhe o arquivo. O atalho é `Ctrl+O`.
+	On Linux and FreeBSD, if the system file window does not appear, choose **Browse in WordCraft…**. It opens WordCraft's own file browser.	No Linux e no FreeBSD, se a janela de arquivos do sistema não aparecer, escolha **Procurar no WordCraft…**. Ela abre o navegador de arquivos do próprio WordCraft.
+	Move around the File tab	Percorra a guia Arquivo
+	The left column of the File tab lists its pages. The table says what each one is for.	A coluna da esquerda da guia Arquivo lista as suas páginas. A tabela diz para que serve cada uma.
+	Page	Página
+	What it is for	Para que serve
+	**Home**	**Início**
+	The start screen.	A tela inicial.
+	**New**	**Novo**
+	All templates, with a search box.	Todos os modelos, com uma caixa de pesquisa.
+	**Open**	**Abrir**
+	**Browse…** and the list of recent documents.	**Procurar…** e a lista de documentos recentes.
+	**Info**	**Informações**
+	The properties of the document, its password protection and its statistics.	As propriedades do documento, a proteção por senha e as estatísticas.
+	**Recover**	**Recuperar**
+	Unsaved copies that WordCraft kept, if it closed without saving.	Cópias não salvas que o WordCraft guardou, se ele foi fechado sem salvar.
+	**Save**	**Salvar**
+	Saves the document. For a document with no file yet, it goes to **Save As**.	Salva o documento. Para um documento que ainda não tem arquivo, ele vai para **Salvar como**.
+	**Save As**	**Salvar como**
+	Saves the document under a name and a place that you choose.	Salva o documento com um nome e em um lugar que você escolhe.
+	**Print**	**Imprimir**
+	Prints the document, or saves its pages as a PDF.	Imprime o documento ou salva as páginas dele como PDF.
+	**Export**	**Exportar**
+	Saves a copy in another format, such as PDF or plain text.	Salva uma cópia em outro formato, como PDF ou texto simples.
+	**Close**	**Fechar**
+	Closes the document. WordCraft asks first if there are unsaved changes.	Fecha o documento. O WordCraft pergunta antes se houver alterações não salvas.
+	**Options**	**Opções**
+	The settings of WordCraft.	As configurações do WordCraft.
+	Below these pages are **Discord community** and **About**. **About** shows the version of WordCraft.	Abaixo dessas páginas estão **Comunidade do Discord** e **Sobre**. **Sobre** mostra a versão do WordCraft.
+	The arrow at the top of the column, or the `Esc` key, closes the File tab and returns you to the document. While no document is open, only **Home**, **New**, **Open** and **Options** work. The other pages are dimmed.	A seta no alto da coluna, ou a tecla `Esc`, fecha a guia Arquivo e leva você de volta ao documento. Enquanto nenhum documento está aberto, só **Início**, **Novo**, **Abrir** e **Opções** funcionam. As outras páginas ficam esmaecidas.
+	For keyboard users, press `Alt` and then `F` to see a letter on each page. Press the letter to open that page.	Para quem usa o teclado: pressione `Alt` e depois `F` para ver uma letra em cada página. Pressione a letra para abrir aquela página.
+	Leave the start screen without a document	Saia da tela inicial sem um documento
+	If you press `Esc` or the arrow on the start screen, WordCraft shows an empty window. No document is open, and the ribbon is dimmed. To begin, open the File tab again.	Se você pressionar `Esc` ou a seta na tela inicial, o WordCraft mostra uma janela vazia. Nenhum documento está aberto e a faixa de opções fica esmaecida. Para começar, abra a guia Arquivo de novo.
+	Turn the start screen off	Desligue a tela inicial
+	Some people prefer to start on an empty page. To do this, go to **File** > **Options** > **General**. Under **Start-up**, clear **Show the Start screen when WordCraft starts**. From then on, WordCraft opens a blank document.	Algumas pessoas preferem começar em uma página vazia. Para isso, vá em **Arquivo** > **Opções** > **Geral**. Em **Inicialização**, desmarque **Mostrar a tela inicial ao abrir o WordCraft**. A partir daí, o WordCraft abre um documento em branco.
+	A tour of the window	Um passeio pela janela
+	Once a document is open, the WordCraft window has the same parts from top to bottom. This section names them. Later chapters use these names.	Com um documento aberto, a janela do WordCraft tem sempre as mesmas partes, de cima para baixo. Esta seção dá nome a elas. Os capítulos seguintes usam esses nomes.
+	The WordCraft window with its parts marked	A janela do WordCraft com suas partes indicadas
+	The title bar	A barra de título
+	The title bar is the strip at the top. From left to right it holds these items.	A barra de título é a faixa no alto. Da esquerda para a direita, ela contém estes itens.
+	**AutoSave**: a switch. When it is on, WordCraft saves every change to the file. It needs a document that is already saved, so a new document must be saved once first.	**Salvamento automático**: uma chave. Quando está ligada, o WordCraft salva cada alteração no arquivo. Ela precisa de um documento que já tenha sido salvo, então um documento novo deve ser salvo uma vez antes.
+	The **Quick Access Toolbar**, described next.	A **Barra de acesso rápido**, descrita a seguir.
+	The name of the document, followed by its state. The state is **Edited** when there are unsaved changes, **Saved** when there are none, and **Not saved** for a new document that has no file yet. For example, a new document reads "Document1 — Not saved". Click the name to rename the document.	O nome do documento, seguido do estado dele. O estado é **Editado** quando há alterações não salvas, **Salvo** quando não há, e **Não salvo** para um documento novo que ainda não tem arquivo. Por exemplo, um documento novo mostra "Document1 — Não salvo". Clique no nome para renomear o documento.
+	The **Search** box. The section on search below explains it.	A caixa **Pesquisar**. A seção sobre pesquisa, mais adiante, a explica.
+	A **Discord** button that opens the ArtCraft community. You can hide it with **Show the community button in the title bar** in **File** > **Options** > **General**.	Um botão **Discord** que abre a comunidade da ArtCraft. Você pode ocultá-lo com **Mostrar o botão da comunidade na barra de título** em **Arquivo** > **Opções** > **Geral**.
+	A round badge with your initials. Click it to open the options where you set your user name.	Um emblema redondo com as suas iniciais. Clique nele para abrir as opções em que você define o seu nome de usuário.
+	In a narrow window, some of these items shrink to an icon, so that the title keeps its room.	Em uma janela estreita, alguns desses itens encolhem para um ícone, para que o título mantenha o seu espaço.
+	The Quick Access Toolbar	A Barra de acesso rápido
+	The Quick Access Toolbar holds a few buttons that stay in view whatever tab is open. By default it has **Save**, **Undo** and **Redo**. The small arrow next to **Undo** opens a list of your last actions, so that you can undo several at once.	A Barra de acesso rápido tem alguns botões que ficam à vista em qualquer guia aberta. Por padrão, ela tem **Salvar**, **Desfazer** e **Refazer**. A seta pequena ao lado de **Desfazer** abre uma lista das suas últimas ações, para que você possa desfazer várias de uma vez.
+	The **…** button at the end of the toolbar opens a menu. In the menu, you can switch common buttons on and off, open **More Commands…**, or choose **Hide Quick Access Toolbar**.	O botão **…** no fim da barra abre um menu. Nele você pode ligar e desligar botões comuns, abrir **Mais Comandos…** ou escolher **Ocultar Barra de Ferramentas de Acesso Rápido**.
+	To add a button from the ribbon, right-click it and choose **Add to Quick Access Toolbar**. The right-click menu on the ribbon also brings back a hidden toolbar with **Show Quick Access Toolbar**.	Para adicionar um botão da faixa de opções, clique nele com o botão direito e escolha **Adicionar à Barra de Ferramentas de Acesso Rápido**. O menu de clique direito da faixa de opções também traz de volta uma barra oculta, com **Mostrar Barra de Ferramentas de Acesso Rápido**.
+	The tab strip	A faixa de guias
+	Below the title bar is a row of tab names: **File**, **Home**, **Insert** and so on. Click a name to change the ribbon below. **File** is different. It does not change the ribbon. It opens the File pages.	Abaixo da barra de título há uma fileira de nomes de guias: **Arquivo**, **Início**, **Inserir** e assim por diante. Clique em um nome para mudar a faixa de opções abaixo. **Arquivo** é diferente. Ele não muda a faixa de opções. Ele abre as páginas de Arquivo.
+	At the far right end of the strip are three buttons.	No extremo direito da faixa há três botões.
+	**Comments** opens the Comments pane, where the comments of the document are listed.	**Comentários** abre o painel de comentários, onde ficam listados os comentários do documento.
+	**Editing** shows how your changes are recorded. Click it to choose **Editing**, where you edit the document directly, or **Reviewing**, where your edits become suggestions. While you review, the button reads **Reviewing**. A later chapter explains tracked changes.	**Edição** mostra como as suas alterações são registradas. Clique nele para escolher **Edição**, em que você edita o documento diretamente, ou **Revisão**, em que as suas edições viram sugestões. Enquanto você revisa, o botão mostra **Revisão**. Um capítulo posterior explica as alterações controladas.
+	**Share** opens the **Export** page of the File tab.	**Compartilhar** abre a página **Exportar** da guia Arquivo.
+	The ribbon	A faixa de opções
+	The ribbon is the band below the tab names. It holds the buttons. The next section explains it in full.	A faixa de opções é a faixa abaixo dos nomes das guias. Ela contém os botões. A próxima seção a explica por inteiro.
+	The page	A página
+	Below the ribbon is the page area. It shows the pages of your document as they will print. The caret, the thin line that blinks, shows where the next letter will go. Type to add text. Scroll bars run along the edge, and the wheel of your mouse scrolls the pages.	Abaixo da faixa de opções fica a área da página. Ela mostra as páginas do seu documento como serão impressas. O cursor, a linha fina que pisca, mostra onde irá a próxima letra. Digite para adicionar texto. Barras de rolagem correm pela borda, e a roda do mouse rola as páginas.
+	A ruler is on by default. To hide it, clear **Ruler** in **View** > **Show**. The same group has **Gridlines**, **Navigation Pane** and **Hide White Space**.	Uma régua vem ligada por padrão. Para ocultá-la, desmarque **Régua** em **Exibir** > **Mostrar**. O mesmo grupo tem **Linhas de grade**, **Painel de navegação** e **Ocultar espaço em branco**.
+	When you select text, a small formatting bar can appear next to it. It is called the mini toolbar. You can turn it off with **Show the mini toolbar when text is selected** in **File** > **Options** > **General**.	Quando você seleciona texto, uma pequena barra de formatação pode aparecer ao lado dele. Ela se chama minibarra de ferramentas. Você pode desligá-la com **Mostrar a minibarra de ferramentas ao selecionar texto** em **Arquivo** > **Opções** > **Geral**.
+	The side panes	Os painéis laterais
+	A pane is a column that opens beside the page. It stays open while you work. Several panes exist, and each belongs to a task.	Um painel é uma coluna que se abre ao lado da página. Ele fica aberto enquanto você trabalha. Existem vários painéis, e cada um pertence a uma tarefa.
+	The **Navigation Pane** has three tabs. **Headings** lists the headings of your document, and a click on one jumps to it. **Pages** lists the pages. **Results** lists what a search found. Open it with **View** > **Show** > **Navigation Pane**.	O **Painel de navegação** tem três guias. **Títulos** lista os títulos do seu documento, e um clique em um deles leva até ele. **Páginas** lista as páginas. **Resultados** lista o que uma pesquisa encontrou. Abra-o com **Exibir** > **Mostrar** > **Painel de navegação**.
+	The **Comments** pane lists comments. Open it with the **Comments** button at the end of the tab strip.	O painel **Comentários** lista os comentários. Abra-o com o botão **Comentários** no fim da faixa de guias.
+	Other panes, such as **Styles** and **Clipboard**, open from the small corner arrow of their group on the **Home** tab.	Outros painéis, como **Estilos** e **Área de transferência**, abrem pela seta pequena no canto do grupo deles, na guia **Início**.
+	The status bar	A barra de status
+	The status bar runs along the bottom. It has no buttons you need at first, but it shows useful facts. From left to right:	A barra de status corre pela parte de baixo. Ela não tem botões de que você precise no começo, mas mostra fatos úteis. Da esquerda para a direita:
+	**Page 1 of 2**: the page that you are looking at, and the total. Click it to open **Go To**.	**Página 1 de 2**: a página que você está vendo e o total. Clique nela para abrir **Ir para**.
+	The word count, for example **20 words**. Click it to open the **Word Count** window. Right-click it to count characters instead. When text is selected, it shows how many of the words are selected.	A contagem de palavras, por exemplo **Palavras: 20**. Clique nela para abrir a janela **Contagem de palavras**. Clique com o botão direito para contar caracteres. Quando há texto selecionado, ela mostra quantas das palavras estão selecionadas.
+	The language of the text at the caret. Click it to choose another language for spelling.	O idioma do texto no cursor. Clique nele para escolher outro idioma para a ortografia.
+	**Track Changes: On**, when change tracking is on.	**Controlar alterações: ativado**, quando o controle de alterações está ligado.
+	A notice such as **1 font not installed**, when the document uses a font that your computer does not have. Click it for details.	Um aviso como **1 font not installed**, quando o documento usa uma fonte que o seu computador não tem. Clique nele para ver detalhes.
+	At the right end are the view and zoom controls.	No extremo direito ficam os controles de exibição e de zoom.
+	**Focus** hides most of the window, so that you see mostly the page.	**Foco** oculta a maior parte da janela, para que você veja quase só a página.
+	Three icon buttons switch the view: **Read Mode**, **Print Layout** and **Web Layout**. Print Layout is the usual view.	Três botões de ícone trocam a exibição: **Modo de leitura**, **Layout de impressão** e **Layout da Web**. Layout de impressão é a exibição usual.
+	**Zoom Out** and **Zoom In** change the size of the page on the screen. The slider and the percentage do the same. Click the percentage to type a value.	**Reduzir** e **Ampliar** mudam o tamanho da página na tela. O controle deslizante e a porcentagem fazem o mesmo. Clique na porcentagem para digitar um valor.
+	Zoom changes only what you see. It does not change the size of the text in the document.	O zoom muda só o que você vê. Ele não muda o tamanho do texto no documento.
+	Other ways to see the page	Outras maneiras de ver a página
+	The **View** tab holds the views and the display options. Two of them are good to know now.	A guia **Exibir** reúne as exibições e as opções de tela. Duas delas valem a pena conhecer agora.
+	**Read Mode** replaces the ribbon with a reading bar. The bar offers **Column width**, **Text size**, **Line spacing** and **Page color**, and a **Navigation Pane** button. The **Edit Document** button returns you to Print Layout.	**Modo de leitura** troca a faixa de opções por uma barra de leitura. A barra oferece **Largura da coluna**, **Tamanho do texto**, **Espaçamento entre linhas** e **Cor da página**, além de um botão **Painel de navegação**. O botão **Editar documento** leva você de volta ao Layout de impressão.
+	**Focus** hides the title bar, the ribbon, the status bar, the panes and the ruler. A slim bar remains. Its first button, **Show the ribbon**, drops the ribbon down over the page. Its **Exit Focus** button, or the `Esc` key, leaves the mode. The **Full Screen View** button in **View** > **Immersive** also shows the pages alone, with a slim bar that holds the Search box.	**Foco** oculta a barra de título, a faixa de opções, a barra de status, os painéis e a régua. Uma barra fina permanece. O primeiro botão dela, **Mostrar a faixa de opções**, abre a faixa de opções sobre a página. O botão **Exit Focus** dela, ou a tecla `Esc`, sai do modo. O botão **Modo de tela inteira** em **Exibir** > **Imersivo** também mostra só as páginas, com uma barra fina que contém a caixa Pesquisar.
+	For the colors of the program itself, go to **File** > **Options** > **General** > **Interface**. There you can choose the **Interface theme** and the **Interface size**. `Ctrl+Shift+0` returns the interface size to automatic.	Para as cores do próprio programa, vá em **Arquivo** > **Opções** > **Geral** > **Interface**. Ali você pode escolher o **Tema da interface** e o **Tamanho da interface**. `Ctrl+Shift+0` volta o tamanho da interface para o automático.
+	The ribbon holds nearly all the commands of WordCraft. Its buttons are arranged in **groups**, and the groups are arranged in **tabs**. You open a tab by clicking its name. Each tab has one theme, so that you can guess where a button is.	A faixa de opções reúne quase todos os comandos do WordCraft. Os botões dela estão organizados em **grupos**, e os grupos estão organizados em **guias**. Você abre uma guia clicando no nome dela. Cada guia tem um tema, para que você possa adivinhar onde está um botão.
+	The Home tab of the ribbon	A guia Início da faixa de opções
+	How a ribbon is built	Como uma faixa de opções é montada
+	Look at the Home tab. The buttons are grouped under names at the bottom edge: Clipboard, Font, Paragraph and others. Large buttons have an icon over a label. Small buttons are stacked in rows beside them.	Olhe a guia Início. Os botões estão agrupados sob nomes na borda de baixo: Área de transferência, Fonte, Parágrafo e outros. Os botões grandes têm um ícone sobre um rótulo. Os botões pequenos ficam empilhados em fileiras ao lado deles.
+	A button with a small triangle opens a menu of related choices. A group that has a small arrow in its lower corner has a launcher. The launcher opens the full dialog or pane for that group. On the Home tab, for example, the arrow of **Font** opens the Font dialog, and the arrow of **Styles** opens the Styles pane.	Um botão com um pequeno triângulo abre um menu de opções relacionadas. Um grupo que tem uma seta pequena no canto inferior tem um iniciador. O iniciador abre a caixa de diálogo ou o painel completo daquele grupo. Na guia Início, por exemplo, a seta de **Fonte** abre a caixa de diálogo Fonte, e a seta de **Estilos** abre o painel Estilos.
+	If the window is too narrow to show every tab name, an overflow menu lists the others.	Se a janela é estreita demais para mostrar todos os nomes de guias, um menu de excesso lista os outros.
+	The tabs	As guias
+	The table lists every tab that is shown in a new installation, in order, with its groups. Chapters that follow explain them.	A tabela lista todas as guias que aparecem em uma instalação nova, em ordem, com os seus grupos. Os capítulos seguintes as explicam.
+	Tab	Guia
+	Groups	Grupos
+	**File**	**Arquivo**
+	Opens the File pages: open, save, print, export, options.	Abre as páginas de Arquivo: abrir, salvar, imprimir, exportar, opções.
+	(the pages described above)	(as páginas descritas acima)
+	The everyday tools: copy and paste, fonts, paragraphs, styles, find and replace.	As ferramentas do dia a dia: copiar e colar, fontes, parágrafos, estilos, localizar e substituir.
+	Clipboard, Font, Paragraph, Styles, Editing, Voice, Editor	Área de transferência, Fonte, Parágrafo, Estilos, Edição, Voz, Editor
+	**Insert**	**Inserir**
+	Adds things to the page: tables, pictures, links, headers, symbols.	Adiciona coisas à página: tabelas, imagens, links, cabeçalhos, símbolos.
+	Pages, Tables, Illustrations, Links, Comments, Header & Footer, Text, Symbols	Páginas, Tabelas, Ilustrações, Links, Comentários, Cabeçalho e rodapé, Texto, Símbolos
+	**Draw**	**Desenhar**
+	Drawing with a pen.	Desenhar com uma caneta.
+	Drawing Tools, Convert, Insert, Replay	Ferramentas de desenho, Converter, Inserir, Reproduzir
+	**Design**	**Design**
+	The look of the whole document.	A aparência do documento inteiro.
+	Themes, Document Formatting, Page Background	Temas, Formatação do documento, Plano de fundo da página
+	**Layout**	**Layout**
+	The page: margins, size, breaks, arrangement of objects.	A página: margens, tamanho, quebras, organização de objetos.
+	Page Setup, Paragraph, Arrange	Configuração da página, Parágrafo, Organizar
+	**References**	**Referências**
+	Contents, notes, captions, citations, index.	Sumário, notas, legendas, citações, índice.
+	Table of Contents, Footnotes, Research, Citations & Bibliography, Captions, Index, Table of Authorities	Sumário, Notas de rodapé, Pesquisa, Citações e bibliografia, Legendas, Índice, Índice de autoridades
+	**Mailings**	**Correspondências**
+	Mail merge, envelopes and labels.	Mala direta, envelopes e etiquetas.
+	Create, Start Mail Merge, Write & Insert Fields, Preview Results, Finish	Criar, Iniciar mala direta, Escrever e inserir campos, Visualizar resultados, Concluir
+	**Review**	**Revisão**
+	Checking and teamwork: spelling, comments, tracked changes, protection.	Verificação e trabalho em equipe: ortografia, comentários, alterações controladas, proteção.
+	Proofing, Speech, Accessibility, Language, Comments, Tracking, Changes, Compare, Protect, Ink	Correção de texto, Fala, Acessibilidade, Idioma, Comentários, Rastreamento, Alterações, Comparar, Proteger, Tinta
+	**View**	**Exibir**
+	How you see the document: views, zoom, windows, panes.	Como você vê o documento: exibições, zoom, janelas, painéis.
+	Views, Immersive, Page Movement, Show, Zoom, Dark Mode, Window, Macros, Templates	Exibições, Imersivo, Movimentação entre páginas, Mostrar, Zoom, Modo escuro, Janela, Macros, Modelos
+	**Developer**	**Desenvolvedor**
+	Content controls, such as check boxes and drop-down lists.	Controles de conteúdo, como caixas de seleção e listas suspensas.
+	Controls	Controles
+	**Citations**	**Citações**
+	Citations and a bibliography from a citation provider. Zotero is the one provider for now.	Citações e uma bibliografia a partir de um provedor de citações. O Zotero é o único provedor por enquanto.
+	Provider, Citations, Bibliography, Document	Provider, Citações, Bibliografia, Documento
+	**Help**	**Ajuda**
+	About WordCraft, updates and the community.	Sobre o WordCraft, atualizações e a comunidade.
+	Help, Agents	Ajuda, Agentes
+	The **Help** group has **Help**, which opens the About window, **Check for Updates…** and **Community Discord**. The **Agents** group has a **Commands** button. It is meant for people who connect programs to WordCraft, and you do not need it to write.	O grupo **Ajuda** tem **Ajuda**, que abre a janela Sobre, **Verificar se há atualizações…** e **Comunidade Discord**. O grupo **Agentes** tem um botão **Comandos**. Ele é pensado para quem conecta programas ao WordCraft, e você não precisa dele para escrever.
+	Tabs that appear by themselves	Guias que aparecem sozinhas
+	Some tabs show only when you need them. They appear at the end of the strip, and they leave when you move away.	Algumas guias aparecem só quando você precisa delas. Elas surgem no fim da faixa e somem quando você se afasta.
+	**Table Design** and **Table Layout** appear when the caret is in a table.	**Design da tabela** e **Layout de tabela** aparecem quando o cursor está em uma tabela.
+	**Picture Format** appears when you select a picture.	**Formato da imagem** aparece quando você seleciona uma imagem.
+	**Shape Format** appears when you select a shape or a text box.	**Formato da forma** aparece quando você seleciona uma forma ou uma caixa de texto.
+	**Chart Design** appears when you select a chart.	**Design do gráfico** aparece quando você seleciona um gráfico.
+	**Equation** appears while you edit an equation.	**Equação** aparece enquanto você edita uma equação.
+	**Outlining** appears next to **File** while you are in Outline view.	**Estrutura de tópicos** aparece ao lado de **Arquivo** enquanto você está na exibição de estrutura de tópicos.
+	If you select an object and a new tab comes up, that is the reason. Click away from the object and the tab goes.	Se você seleciona um objeto e surge uma guia nova, essa é a razão. Clique fora do objeto e a guia some.
+	Hide the ribbon to get more room	Oculte a faixa de opções para ter mais espaço
+	Press `Ctrl+F1` to collapse the ribbon, so that the page has more room. Press it again to bring the ribbon back. On macOS, the keys are Command+Option+R.	Pressione `Ctrl+F1` para recolher a faixa de opções, para que a página tenha mais espaço. Pressione de novo para trazê-la de volta. No macOS, as teclas são Command+Option+R.
+	Use the keyboard on the ribbon	Use o teclado na faixa de opções
+	Press `Alt` or `F10` to show small letter badges over the tabs, the Quick Access Toolbar and the Search box. Press the letter of a tab to open it. Badges then appear over the buttons of that tab, and a second letter presses a button. This lets you use the whole ribbon without the mouse.	Pressione `Alt` ou `F10` para mostrar pequenas etiquetas de letras sobre as guias, a Barra de acesso rápido e a caixa Pesquisar. Pressione a letra de uma guia para abri-la. Etiquetas aparecem então sobre os botões dessa guia, e uma segunda letra aciona um botão. Isso permite usar toda a faixa de opções sem o mouse.
+	KeyTips are on by default. You can turn them off with **Show KeyTips (Alt or F10)** in **File** > **Options** > **Advanced** > **Display**.	As dicas de teclas vêm ligadas por padrão. Você pode desligá-las com **Mostrar dicas de teclas (Alt ou F10)** em **Arquivo** > **Opções** > **Avançado** > **Exibição**.
+	Change the ribbon	Mude a faixa de opções
+	Right-click the ribbon to open a menu. It has **Customize the Ribbon…** and **Customize Quick Access Toolbar…**. With these you can hide tabs, change their order, and make your own tabs and groups from any commands. This book describes the default ribbon. If you change yours, the places in the book will differ.	Clique com o botão direito na faixa de opções para abrir um menu. Ele tem **Personalizar a Faixa de Opções…** e **Personalizar Barra de Ferramentas de Acesso Rápido…**. Com eles você pode ocultar guias, mudar a ordem delas e criar as suas próprias guias e grupos a partir de quaisquer comandos. Este livro descreve a faixa de opções padrão. Se você mudar a sua, os lugares indicados no livro serão diferentes.
+	Search for a command	Pesquisar um comando
+	WordCraft has hundreds of commands. You do not need to remember where each one is. The **Search** box in the title bar finds a command by its name. When you do not know the place of a button, search for it.	O WordCraft tem centenas de comandos. Você não precisa lembrar onde está cada um. A caixa **Pesquisar** na barra de título encontra um comando pelo nome. Quando você não sabe onde fica um botão, pesquise por ele.
+	The Search box with results for the word count	A caixa Pesquisar com os resultados para a contagem de palavras
+	Find a command by name	Encontre um comando pelo nome
+	Click the **Search** box in the title bar, or press `Alt+Q`. (On macOS, `Alt+Q` does not exist. Click the box.)	Clique na caixa **Pesquisar** na barra de título, ou pressione `Alt+Q`. (No macOS, `Alt+Q` não existe. Clique na caixa.)
+	Type a part of the name, for example `word count` or `bold`.	Digite uma parte do nome, por exemplo `word count` ou `bold`.
+	A list opens under the box. Each row has the name of the command, its place on the ribbon and its shortcut, if it has one.	Uma lista se abre sob a caixa. Cada linha tem o nome do comando, o lugar dele na faixa de opções e o atalho, se ele tiver um.
+	Choose a row to run the command.	Escolha uma linha para executar o comando.
+	Before you type, the list shows three common commands: **Spelling & Grammar**, **Word Count** and **Print**. A search matches what you type against the names of the commands. If your interface is in another language, the English names are found too.	Antes de você digitar, a lista mostra três comandos comuns: **Ortografia e gramática**, **Contagem de palavras** e **Imprimir**. Uma pesquisa compara o que você digita com os nomes dos comandos. Se a sua interface está em outro idioma, os nomes em inglês também são encontrados.
+	The place that each row shows, such as **Review** > **Proofing**, is a good way to learn the ribbon. The next time you can go to the button yourself.	O lugar que cada linha mostra, como **Revisão** > **Correção de texto**, é um bom jeito de aprender a faixa de opções. Da próxima vez você pode ir ao botão sozinho.
+	For example, a search for `bold` finds **Bold** in **Home** > **Font**, with the shortcut `Ctrl+B`. A search for `pdf` finds **Export PDF** in **File** > **Export** and **Print to PDF** in **File** > **Print**.	Por exemplo, uma pesquisa por `bold` encontra **Negrito** em **Início** > **Fonte**, com o atalho `Ctrl+B`. Uma pesquisa por `pdf` encontra **Exportar PDF** em **Arquivo** > **Exportar** e **Imprimir em PDF** em **Arquivo** > **Imprimir**.
+	Search the text of the document	Pesquisar no texto do documento
+	At the end of the results, the Search box offers **Find “…” in the document**, with the words you typed. Choose it to open the Navigation pane on the **Results** tab, with every match listed.	No fim dos resultados, a caixa Pesquisar oferece **Localizar “…” no documento**, com as palavras que você digitou. Escolha-o para abrir o Painel de navegação na guia **Resultados**, com todas as ocorrências listadas.
+	When the box is hidden	Quando a caixa está oculta
+	The **Focus** view hides the title bar, so the Search box is hidden as well. The command search then opens as a window of its own.	A exibição **Foco** oculta a barra de título, então a caixa Pesquisar também fica oculta. A pesquisa de comandos então se abre em uma janela própria.
+	Create and save a first document	Crie e salve um primeiro documento
+	This exercise takes you through one short document, from a blank page to a saved .docx file and a PDF. It uses a few tools that later chapters explain in full. The steps give the place of each button.	Este exercício leva você por um documento curto, de uma página em branco até um arquivo .docx salvo e um PDF. Ele usa algumas ferramentas que os capítulos seguintes explicam por inteiro. Os passos indicam o lugar de cada botão.
+	The finished document is a short garden note with a heading, a sentence, a list of three items and a closing line. It has three kinds of content, so that you see how a heading, ordinary text and a list differ.	O documento pronto é uma pequena nota de jardim com um título, uma frase, uma lista de três itens e uma linha final. Ele tem três tipos de conteúdo, para que você veja como um título, um texto comum e uma lista se diferenciam.
+	The finished document	O documento pronto
+	Start a blank document	Comece um documento em branco
+	Start WordCraft. The start screen opens.	Inicie o WordCraft. A tela inicial se abre.
+	Choose the **Blank document** card.	Escolha o cartão **Documento em branco**.
+	The start screen closes. You see an empty page and a blinking caret. The title bar reads "Document1 — Not saved". The status bar reads **Page 1 of 1**.	A tela inicial se fecha. Você vê uma página vazia e um cursor piscando. A barra de título mostra "Document1 — Não salvo". A barra de status mostra **Página 1 de 1**.
+	If WordCraft is already open with a document, press `Ctrl+N` instead. A new document opens in the same way.	Se o WordCraft já está aberto com um documento, pressione `Ctrl+N`. Um documento novo se abre do mesmo jeito.
+	Write a heading	Escreva um título
+	Type `Garden notes`.	Digite `Garden notes`.
+	On the **Home** tab, in the **Styles** group, choose **Heading 1**. You can also press `Ctrl+Alt+1`.	Na guia **Início**, no grupo **Estilos**, escolha **Título 1**. Você também pode pressionar `Ctrl+Alt+1`.
+	A style is a saved set of formatting. The line is now a heading: it is larger and bolder. The **Navigation Pane** (**View** > **Show**) lists it under **Headings**. Later chapters explain styles. For now, use **Heading 1** for the title.	Um estilo é um conjunto salvo de formatação. A linha agora é um título: fica maior e mais pesada. O **Painel de navegação** (**Exibir** > **Mostrar**) a lista em **Títulos**. Os capítulos seguintes explicam os estilos. Por enquanto, use **Título 1** para o título.
+	Write a paragraph	Escreva um parágrafo
+	Press `Enter` at the end of the heading. The caret moves to a new line, and the new line has the **Normal** style again.	Pressione `Enter` no fim do título. O cursor vai para uma linha nova, e a linha nova volta a ter o estilo **Normal**.
+	Type `This spring I plan to grow three things on the balcony.`	Digite `This spring I plan to grow three things on the balcony.`
+	Press `Enter`.	Pressione `Enter`.
+	If a line keeps the heading style when you do not want it, choose **Normal** in the **Styles** group, or press `Ctrl+Shift+N`.	Se uma linha mantiver o estilo de título quando você não quer, escolha **Normal** no grupo **Estilos**, ou pressione `Ctrl+Shift+N`.
+	Make a list	Faça uma lista
+	Type `Tomatoes`.	Digite `Tomatoes`.
+	In the **Paragraph** group of the **Home** tab, choose **Bullets**. The shortcut is `Ctrl+Shift+L`. A bullet appears before the word.	No grupo **Parágrafo** da guia **Início**, escolha **Marcadores**. O atalho é `Ctrl+Shift+L`. Um marcador aparece antes da palavra.
+	Press `Enter`. A new bullet appears. Type `Basil`.	Pressione `Enter`. Um novo marcador aparece. Digite `Basil`.
+	Press `Enter` and type `Mint`.	Pressione `Enter` e digite `Mint`.
+	Press `Enter` once more, with the new bullet still empty. The empty bullet goes, and the list ends.	Pressione `Enter` mais uma vez, com o novo marcador ainda vazio. O marcador vazio some e a lista termina.
+	Type `Water them every morning.`	Digite `Water them every morning.`
+	The result is a heading, a paragraph, three bullets and a last line. At the bottom of the window, the status bar shows **Page 1 of 1** and **20 words**.	O resultado é um título, um parágrafo, três marcadores e uma última linha. Na parte de baixo da janela, a barra de status mostra **Página 1 de 1** e **Palavras: 20**.
+	You can also begin a list by typing an asterisk and a space at the start of a line. WordCraft turns it into a bullet.	Você também pode começar uma lista digitando um asterisco e um espaço no começo de uma linha. O WordCraft a transforma em um marcador.
+	Change your mind	Mude de ideia
+	If you make a mistake, press `Ctrl+Z` to undo it, or choose **Undo** in the Quick Access Toolbar. `Ctrl+Y` redoes what you undid. The arrow next to **Undo** lets you go back several steps at once.	Se você errar, pressione `Ctrl+Z` para desfazer, ou escolha **Desfazer** na Barra de acesso rápido. `Ctrl+Y` refaz o que você desfez. A seta ao lado de **Desfazer** deixa você voltar vários passos de uma vez.
+	To try it, select the word `Basil` by double-clicking it, and press `Ctrl+B` to make it bold. Press `Ctrl+B` again to make it plain. This is the normal way to apply a format: select, then choose.	Para experimentar, selecione a palavra `Basil` com um clique duplo e pressione `Ctrl+B` para deixá-la em negrito. Pressione `Ctrl+B` de novo para deixá-la normal. Este é o jeito normal de aplicar um formato: selecionar e depois escolher.
+	Save the document as .docx	Salve o documento como .docx
+	Press `Ctrl+S`. For a document with no file, **Save** asks where to put it.	Pressione `Ctrl+S`. Para um documento sem arquivo, **Salvar** pergunta onde guardá-lo.
+	A file window opens. The name is already filled in as `Garden notes.docx`. WordCraft takes the name from the first words of the document, up to the first full stop or similar mark.	Uma janela de arquivos se abre. O nome já vem preenchido como `Garden notes.docx`. O WordCraft tira o nome das primeiras palavras do documento, até o primeiro ponto final ou sinal parecido.
+	Choose a folder, for example Documents.	Escolha uma pasta, por exemplo Documentos.
+	Check that the file type is .docx. A new document is saved as .docx by default. The list of types offers the other formats.	Confira se o tipo de arquivo é .docx. Um documento novo é salvo como .docx por padrão. A lista de tipos oferece os outros formatos.
+	Choose **Save**.	Escolha **Salvar**.
+	The title bar now reads "Garden notes — Saved". If you make another change, it reads "Garden notes — Edited", and `Ctrl+S` saves again, now without a question. A .docx file opens in most word processors, so you can send it to other people.	A barra de título agora mostra "Garden notes — Salvo". Se você fizer outra alteração, ela mostra "Garden notes — Editado", e `Ctrl+S` salva de novo, agora sem perguntar. Um arquivo .docx abre na maioria dos processadores de texto, então você pode enviá-lo a outras pessoas.
+	You can also reach the same window through **File** > **Save As** > **Browse…**. Use **Save As** whenever you want to keep the document under a new name or in another format. The shortcut is `F12`.	Você também chega à mesma janela por **Arquivo** > **Salvar como** > **Procurar…**. Use **Salvar como** sempre que quiser guardar o documento com outro nome ou em outro formato. O atalho é `F12`.
+	Save a PDF copy	Salve uma cópia em PDF
+	A PDF is a fixed copy that looks the same on every computer. It is the usual way to share a document that people only need to read.	Um PDF é uma cópia fixa que fica igual em qualquer computador. É o jeito usual de compartilhar um documento que as pessoas só precisam ler.
+	Choose **File** > **Export**.	Escolha **Arquivo** > **Exportar**.
+	In the list of formats, choose **PDF document**.	Na lista de formatos, escolha **Documento PDF**.
+	A file window opens with the name `Garden notes.pdf`. Choose a folder and choose **Save**.	Uma janela de arquivos se abre com o nome `Garden notes.pdf`. Escolha uma pasta e escolha **Salvar**.
+	The PDF is a copy. Your document stays open under its own name, `Garden notes.docx`, and the title bar does not change. The list on the **Export** page also has other formats, such as plain text and Markdown. The **Share** button at the end of the tab strip opens the same page.	O PDF é uma cópia. O seu documento continua aberto com o próprio nome, `Garden notes.docx`, e a barra de título não muda. A lista da página **Exportar** também tem outros formatos, como texto simples e Markdown. O botão **Compartilhar** no fim da faixa de guias abre a mesma página.
+	Check the result	Confira o resultado
+	Open the two files with your computer's file manager. You should see `Garden notes.docx` and `Garden notes.pdf` in the folder that you chose. Open the PDF in any PDF viewer. It has one page with the heading, the sentence, the three bullets and the last line.	Abra os dois arquivos com o gerenciador de arquivos do seu computador. Você deve ver `Garden notes.docx` e `Garden notes.pdf` na pasta que escolheu. Abra o PDF em qualquer leitor de PDF. Ele tem uma página com o título, a frase, os três marcadores e a última linha.
+	Summary	Resumo
+	You can now install WordCraft and keep it up to date. The start screen gives you a blank document, a template or a recent file. The window has a title bar with AutoSave, the Quick Access Toolbar and Search, a tab strip, the ribbon, the page, panes on the side and a status bar. The ribbon has tabs, and the tabs have groups. When you cannot find a button, press `Alt+Q` and search for it by name. A document is saved with `Ctrl+S`, and **File** > **Export** makes a PDF copy.	Agora você sabe instalar o WordCraft e mantê-lo atualizado. A tela inicial dá a você um documento em branco, um modelo ou um arquivo recente. A janela tem uma barra de título com Salvamento automático, a Barra de acesso rápido e a Pesquisa, uma faixa de guias, a faixa de opções, a página, painéis laterais e uma barra de status. A faixa de opções tem guias, e as guias têm grupos. Quando você não achar um botão, pressione `Alt+Q` e pesquise por ele pelo nome. Um documento é salvo com `Ctrl+S`, e **Arquivo** > **Exportar** cria uma cópia em PDF.
+	The next chapter covers the File pages in detail. After it, the chapters follow the ribbon, tab by tab.	O próximo capítulo trata em detalhes das páginas de Arquivo. Depois dele, os capítulos seguem a faixa de opções, guia por guia.
