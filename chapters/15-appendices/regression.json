@@ -1,0 +1,1089 @@
+{
+  "headings": [
+    "1 14. Appendices",
+    "2 14.1 Keyboard shortcuts",
+    "3 Files, window and search",
+    "3 Move the caret and select text",
+    "3 Type, delete and insert special characters",
+    "3 Clipboard, find and replace",
+    "3 Font formatting",
+    "3 Paragraph formatting, spacing and styles",
+    "3 Views and outlining",
+    "3 Insert, links, fields and references",
+    "3 Review and mail merge",
+    "2 14.2 From the easy name to the name in the app",
+    "3 Files, window and workspace",
+    "3 Writing, formatting and styles",
+    "3 Pages, layout, objects and tables",
+    "3 References, mailings, review and views",
+    "2 14.3 Glossary",
+    "3 A–D",
+    "3 E–L",
+    "3 M–P",
+    "3 R–Z",
+    "2 14.4 Summary"
+  ],
+  "tables": [
+    "14x3",
+    "20x3",
+    "24x3",
+    "13x3",
+    "22x3",
+    "28x3",
+    "18x3",
+    "22x3",
+    "12x3",
+    "14x4",
+    "16x4",
+    "17x4",
+    "19x4",
+    "19x2",
+    "16x2",
+    "20x2",
+    "23x2"
+  ],
+  "figures": [],
+  "list_items": 0,
+  "commands": {
+    "arrange.wrap": {
+      "label": "Wrap Text",
+      "location": "Layout › Arrange",
+      "shortcut": ""
+    },
+    "caret.docEnd": {
+      "label": "Document End",
+      "location": "Navigation",
+      "shortcut": "Mod+End"
+    },
+    "caret.docStart": {
+      "label": "Document Start",
+      "location": "Navigation",
+      "shortcut": "Mod+Home"
+    },
+    "caret.down": {
+      "label": "Down",
+      "location": "Navigation",
+      "shortcut": "Down"
+    },
+    "caret.end": {
+      "label": "Line End",
+      "location": "Navigation",
+      "shortcut": "End"
+    },
+    "caret.home": {
+      "label": "Line Start",
+      "location": "Navigation",
+      "shortcut": "Home"
+    },
+    "caret.left": {
+      "label": "Left",
+      "location": "Navigation",
+      "shortcut": "Left"
+    },
+    "caret.pageDown": {
+      "label": "Page Down",
+      "location": "Navigation",
+      "shortcut": "PageDown"
+    },
+    "caret.pageUp": {
+      "label": "Page Up",
+      "location": "Navigation",
+      "shortcut": "PageUp"
+    },
+    "caret.paraDown": {
+      "label": "Paragraph Down",
+      "location": "Navigation",
+      "shortcut": "Mod+Down / Alt+Down"
+    },
+    "caret.paraUp": {
+      "label": "Paragraph Up",
+      "location": "Navigation",
+      "shortcut": "Mod+Up / Alt+Up"
+    },
+    "caret.right": {
+      "label": "Right",
+      "location": "Navigation",
+      "shortcut": "Right"
+    },
+    "caret.up": {
+      "label": "Up",
+      "location": "Navigation",
+      "shortcut": "Up"
+    },
+    "caret.wordLeft": {
+      "label": "Word Left",
+      "location": "Navigation",
+      "shortcut": "Mod+Left / Alt+Left"
+    },
+    "caret.wordRight": {
+      "label": "Word Right",
+      "location": "Navigation",
+      "shortcut": "Mod+Right / Alt+Right"
+    },
+    "design.styleSet": {
+      "label": "Style Set",
+      "location": "Design › Document Formatting",
+      "shortcut": ""
+    },
+    "design.theme": {
+      "label": "Themes",
+      "location": "Design › Document Formatting",
+      "shortcut": ""
+    },
+    "design.watermark": {
+      "label": "Watermark",
+      "location": "Design › Page Background",
+      "shortcut": ""
+    },
+    "draw.inkToShape": {
+      "label": "Ink to Shape",
+      "location": "Draw › Convert",
+      "shortcut": ""
+    },
+    "edit.clipboardPane": {
+      "label": "Clipboard Pane",
+      "location": "Home › Clipboard",
+      "shortcut": ""
+    },
+    "edit.copy": {
+      "label": "Copy",
+      "location": "Home › Clipboard",
+      "shortcut": "Mod+C / Mod+Insert"
+    },
+    "edit.copyFormat": {
+      "label": "Copy Formatting",
+      "location": "Home › Clipboard",
+      "shortcut": "Mod+Shift+C"
+    },
+    "edit.cut": {
+      "label": "Cut",
+      "location": "Home › Clipboard",
+      "shortcut": "Mod+X"
+    },
+    "edit.find": {
+      "label": "Find",
+      "location": "Home › Editing",
+      "shortcut": "Mod+F"
+    },
+    "edit.findNext": {
+      "label": "Find Next",
+      "location": "Home › Editing › Find",
+      "shortcut": "Mod+G / F3 / Shift+F4 / Mod+PageDown"
+    },
+    "edit.findPrevious": {
+      "label": "Find Previous",
+      "location": "Home › Editing › Find",
+      "shortcut": "Mod+PageUp"
+    },
+    "edit.findReplace": {
+      "label": "Find and Replace",
+      "location": "Home › Editing",
+      "shortcut": "Mod+H"
+    },
+    "edit.formatPainter": {
+      "label": "Format Painter",
+      "location": "Home › Clipboard",
+      "shortcut": ""
+    },
+    "edit.goBack": {
+      "label": "Go Back",
+      "location": "Navigation",
+      "shortcut": "Shift+F5 / Mod+Alt+Z"
+    },
+    "edit.goto": {
+      "label": "Go To",
+      "location": "Home › Editing › Find",
+      "shortcut": "Mod+Alt+G / F5"
+    },
+    "edit.insertSpike": {
+      "label": "Insert Spike",
+      "location": "Editing",
+      "shortcut": "Mod+Shift+F3"
+    },
+    "edit.paste": {
+      "label": "Paste",
+      "location": "Home › Clipboard",
+      "shortcut": "Mod+V / Shift+Insert"
+    },
+    "edit.pasteFormat": {
+      "label": "Paste Formatting",
+      "location": "Home › Clipboard",
+      "shortcut": "Mod+Shift+V"
+    },
+    "edit.pasteSpecial": {
+      "label": "Paste Special",
+      "location": "Home › Clipboard › Paste",
+      "shortcut": "Mod+Alt+V"
+    },
+    "edit.pasteText": {
+      "label": "Paste: Keep Text Only",
+      "location": "Home › Clipboard › Paste",
+      "shortcut": "Mod+Shift+Alt+V"
+    },
+    "edit.redo": {
+      "label": "Redo",
+      "location": "Quick Access Toolbar",
+      "shortcut": "Mod+Y / Mod+Shift+Z"
+    },
+    "edit.repeat": {
+      "label": "Repeat",
+      "location": "Quick Access Toolbar",
+      "shortcut": "F4"
+    },
+    "edit.spike": {
+      "label": "Spike",
+      "location": "Editing",
+      "shortcut": "Mod+F3"
+    },
+    "edit.undo": {
+      "label": "Undo",
+      "location": "Quick Access Toolbar",
+      "shortcut": "Mod+Z"
+    },
+    "fields.lock": {
+      "label": "Lock Fields",
+      "location": "Insert › Text › Quick Parts",
+      "shortcut": "Mod+F11"
+    },
+    "fields.next": {
+      "label": "Next Field",
+      "location": "Insert › Text › Quick Parts",
+      "shortcut": "Alt+F1"
+    },
+    "fields.previous": {
+      "label": "Previous Field",
+      "location": "Insert › Text › Quick Parts",
+      "shortcut": "Shift+F11 / Alt+Shift+F1"
+    },
+    "fields.toggleCode": {
+      "label": "Toggle Field Codes",
+      "location": "Insert › Text › Quick Parts",
+      "shortcut": "Shift+F9"
+    },
+    "fields.unlink": {
+      "label": "Unlink Fields",
+      "location": "Insert › Text › Quick Parts",
+      "shortcut": "Mod+Shift+F9"
+    },
+    "fields.unlock": {
+      "label": "Unlock Fields",
+      "location": "Insert › Text › Quick Parts",
+      "shortcut": "Mod+Shift+F11"
+    },
+    "file.accessibility": {
+      "label": "Check Accessibility",
+      "location": "Review › Accessibility",
+      "shortcut": ""
+    },
+    "file.close": {
+      "label": "Close",
+      "location": "File",
+      "shortcut": "Mod+W / Mod+F4"
+    },
+    "file.encrypt": {
+      "label": "Encrypt with Password",
+      "location": "File › Info › Protect Document",
+      "shortcut": ""
+    },
+    "file.exportPdf": {
+      "label": "Export PDF",
+      "location": "File › Export",
+      "shortcut": ""
+    },
+    "file.new": {
+      "label": "New",
+      "location": "File",
+      "shortcut": "Mod+N"
+    },
+    "file.open": {
+      "label": "Open",
+      "location": "File",
+      "shortcut": "Mod+O / Mod+F12 / Mod+Alt+F2"
+    },
+    "file.print": {
+      "label": "Print",
+      "location": "File",
+      "shortcut": "Mod+P / Mod+Shift+F12 / Mod+F2 / Mod+Alt+I"
+    },
+    "file.privacyOptions": {
+      "label": "Privacy Options",
+      "location": "File › Options › Save",
+      "shortcut": ""
+    },
+    "file.recover": {
+      "label": "Recover Unsaved Documents",
+      "location": "File › Info",
+      "shortcut": ""
+    },
+    "file.save": {
+      "label": "Save",
+      "location": "File",
+      "shortcut": "Mod+S / Shift+F12 / Alt+Shift+F2"
+    },
+    "file.saveAs": {
+      "label": "Save As",
+      "location": "File",
+      "shortcut": "F12 / Alt+F2"
+    },
+    "format.allCaps": {
+      "label": "All Caps",
+      "location": "Home › Font › Font",
+      "shortcut": "Mod+Shift+A"
+    },
+    "format.bold": {
+      "label": "Bold",
+      "location": "Home › Font",
+      "shortcut": "Mod+B"
+    },
+    "format.changeCase": {
+      "label": "Change Case",
+      "location": "Home › Font",
+      "shortcut": "Shift+F3"
+    },
+    "format.clear": {
+      "label": "Clear All Formatting",
+      "location": "Home › Font",
+      "shortcut": ""
+    },
+    "format.doubleUnderline": {
+      "label": "Double Underline",
+      "location": "Home › Font › Underline",
+      "shortcut": "Mod+Shift+D"
+    },
+    "format.enclose": {
+      "label": "Enclose Characters",
+      "location": "Home › Font",
+      "shortcut": ""
+    },
+    "format.font": {
+      "label": "Font",
+      "location": "Home › Font",
+      "shortcut": "Mod+Shift+F"
+    },
+    "format.fontDialog": {
+      "label": "Font Dialog",
+      "location": "Home › Font",
+      "shortcut": "Mod+D"
+    },
+    "format.growFont": {
+      "label": "Increase Font Size",
+      "location": "Home › Font",
+      "shortcut": "Mod+Shift+. / Mod+Shift+>"
+    },
+    "format.growFont1": {
+      "label": "Grow Font 1 Point",
+      "location": "Home › Font",
+      "shortcut": "Mod+]"
+    },
+    "format.hidden": {
+      "label": "Hidden",
+      "location": "Home › Font › Font",
+      "shortcut": "Mod+Shift+H"
+    },
+    "format.highlight": {
+      "label": "Text Highlight Color",
+      "location": "Home › Font",
+      "shortcut": "Mod+Alt+H"
+    },
+    "format.italic": {
+      "label": "Italic",
+      "location": "Home › Font",
+      "shortcut": "Mod+I"
+    },
+    "format.phonetic": {
+      "label": "Phonetic Guide",
+      "location": "Home › Font",
+      "shortcut": ""
+    },
+    "format.resetChar": {
+      "label": "Reset Character Formatting",
+      "location": "Home › Font",
+      "shortcut": "Mod+Space"
+    },
+    "format.shrinkFont": {
+      "label": "Decrease Font Size",
+      "location": "Home › Font",
+      "shortcut": "Mod+Shift+, / Mod+Shift+<"
+    },
+    "format.shrinkFont1": {
+      "label": "Shrink Font 1 Point",
+      "location": "Home › Font",
+      "shortcut": "Mod+["
+    },
+    "format.size": {
+      "label": "Font Size",
+      "location": "Home › Font",
+      "shortcut": "Mod+Shift+P"
+    },
+    "format.smallCaps": {
+      "label": "Small Caps",
+      "location": "Home › Font › Font",
+      "shortcut": "Mod+Shift+K"
+    },
+    "format.strikethrough": {
+      "label": "Strikethrough",
+      "location": "Home › Font",
+      "shortcut": "Mod+Shift+X"
+    },
+    "format.subscript": {
+      "label": "Subscript",
+      "location": "Home › Font",
+      "shortcut": "Mod+="
+    },
+    "format.superscript": {
+      "label": "Superscript",
+      "location": "Home › Font",
+      "shortcut": "Mod+Shift+="
+    },
+    "format.underline": {
+      "label": "Underline",
+      "location": "Home › Font",
+      "shortcut": "Mod+U"
+    },
+    "format.wordUnderline": {
+      "label": "Underline Words Only",
+      "location": "Home › Font › Underline",
+      "shortcut": "Mod+Shift+W"
+    },
+    "insert.autoText": {
+      "label": "AutoText",
+      "location": "Insert › Text › Quick Parts",
+      "shortcut": "Alt+F3"
+    },
+    "insert.bookmark": {
+      "label": "Bookmark",
+      "location": "Insert › Links",
+      "shortcut": "Mod+Shift+F5"
+    },
+    "insert.dateField": {
+      "label": "Insert Date Field",
+      "location": "Insert › Text › Quick Parts",
+      "shortcut": "Alt+Shift+D"
+    },
+    "insert.dropCap": {
+      "label": "Drop Cap",
+      "location": "Insert › Text",
+      "shortcut": ""
+    },
+    "insert.equation": {
+      "label": "Equation",
+      "location": "Insert › Symbols",
+      "shortcut": "Alt+="
+    },
+    "insert.field": {
+      "label": "Field",
+      "location": "Insert › Text › Quick Parts",
+      "shortcut": "Mod+F9"
+    },
+    "insert.link": {
+      "label": "Link",
+      "location": "Insert › Links",
+      "shortcut": "Mod+K"
+    },
+    "insert.pageField": {
+      "label": "Insert Page Field",
+      "location": "Insert › Text › Quick Parts",
+      "shortcut": "Alt+Shift+P"
+    },
+    "insert.quickParts": {
+      "label": "Quick Parts",
+      "location": "Insert › Text",
+      "shortcut": ""
+    },
+    "insert.smartArt": {
+      "label": "Diagram",
+      "location": "Insert › Illustrations",
+      "shortcut": ""
+    },
+    "insert.timeField": {
+      "label": "Insert Time Field",
+      "location": "Insert › Text › Quick Parts",
+      "shortcut": "Alt+Shift+T"
+    },
+    "insert.wordArt": {
+      "label": "Decorative Text",
+      "location": "Insert › Text",
+      "shortcut": ""
+    },
+    "layout.break": {
+      "label": "Breaks",
+      "location": "Layout › Page Setup",
+      "shortcut": ""
+    },
+    "layout.fitOnePage": {
+      "label": "Fit One Page",
+      "location": "Layout › Page Setup",
+      "shortcut": ""
+    },
+    "layout.hyphenation": {
+      "label": "Hyphenation",
+      "location": "Layout › Page Setup",
+      "shortcut": ""
+    },
+    "layout.lineNumbers": {
+      "label": "Line Numbers",
+      "location": "Layout › Page Setup",
+      "shortcut": ""
+    },
+    "layout.linkToPrevious": {
+      "label": "Link to Previous",
+      "location": "Header & Footer › Navigation",
+      "shortcut": "Alt+Shift+R"
+    },
+    "layout.orientation": {
+      "label": "Orientation",
+      "location": "Layout › Page Setup",
+      "shortcut": ""
+    },
+    "mailings.editRecipients": {
+      "label": "Edit Recipient List",
+      "location": "Mailings › Start Mail Merge",
+      "shortcut": "Alt+Shift+E"
+    },
+    "mailings.finish": {
+      "label": "Finish & Merge",
+      "location": "Mailings › Finish",
+      "shortcut": "Alt+Shift+N"
+    },
+    "mailings.insertField": {
+      "label": "Insert Merge Field",
+      "location": "Mailings › Write & Insert Fields",
+      "shortcut": "Alt+Shift+F"
+    },
+    "mailings.preview": {
+      "label": "Preview Results",
+      "location": "Mailings › Preview Results",
+      "shortcut": "Alt+Shift+K"
+    },
+    "mailings.printDocuments": {
+      "label": "Print Documents",
+      "location": "Mailings › Finish › Finish & Merge",
+      "shortcut": "Alt+Shift+M"
+    },
+    "mailings.rules": {
+      "label": "Rules",
+      "location": "Mailings › Write & Insert Fields",
+      "shortcut": ""
+    },
+    "mailings.start": {
+      "label": "Start Mail Merge",
+      "location": "Mailings › Start Mail Merge",
+      "shortcut": ""
+    },
+    "outline.collapse": {
+      "label": "Collapse",
+      "location": "Outlining › Outline Tools",
+      "shortcut": "Alt+Shift+-"
+    },
+    "outline.expand": {
+      "label": "Expand",
+      "location": "Outlining › Outline Tools",
+      "shortcut": "Alt+Shift+="
+    },
+    "outline.firstLineOnly": {
+      "label": "Show First Line Only",
+      "location": "Outlining › Outline Tools",
+      "shortcut": "Alt+Shift+L"
+    },
+    "outline.showAll": {
+      "label": "Show All Levels",
+      "location": "Outlining › Outline Tools",
+      "shortcut": "Alt+Shift+A"
+    },
+    "outline.showLevel1": {
+      "label": "Show Level 1",
+      "location": "Outlining › Outline Tools",
+      "shortcut": "Alt+Shift+1"
+    },
+    "outline.showLevel2": {
+      "label": "Show Level 2",
+      "location": "Outlining › Outline Tools",
+      "shortcut": "Alt+Shift+2"
+    },
+    "outline.showLevel3": {
+      "label": "Show Level 3",
+      "location": "Outlining › Outline Tools",
+      "shortcut": "Alt+Shift+3"
+    },
+    "outline.showLevel4": {
+      "label": "Show Level 4",
+      "location": "Outlining › Outline Tools",
+      "shortcut": "Alt+Shift+4"
+    },
+    "outline.showLevel5": {
+      "label": "Show Level 5",
+      "location": "Outlining › Outline Tools",
+      "shortcut": "Alt+Shift+5"
+    },
+    "outline.showLevel6": {
+      "label": "Show Level 6",
+      "location": "Outlining › Outline Tools",
+      "shortcut": "Alt+Shift+6"
+    },
+    "outline.showLevel7": {
+      "label": "Show Level 7",
+      "location": "Outlining › Outline Tools",
+      "shortcut": "Alt+Shift+7"
+    },
+    "outline.showLevel8": {
+      "label": "Show Level 8",
+      "location": "Outlining › Outline Tools",
+      "shortcut": "Alt+Shift+8"
+    },
+    "outline.showLevel9": {
+      "label": "Show Level 9",
+      "location": "Outlining › Outline Tools",
+      "shortcut": "Alt+Shift+9"
+    },
+    "para.addSpaceBefore": {
+      "label": "Add Space Before Paragraph",
+      "location": "Home › Paragraph › Line Spacing",
+      "shortcut": "Mod+0"
+    },
+    "para.alignCenter": {
+      "label": "Center",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+E"
+    },
+    "para.alignLeft": {
+      "label": "Align Left",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+L"
+    },
+    "para.alignRight": {
+      "label": "Align Right",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+R"
+    },
+    "para.bullets": {
+      "label": "Bullets",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+Shift+L"
+    },
+    "para.convertBreaks": {
+      "label": "Convert Line Breaks to Paragraphs",
+      "location": "Home › Paragraph › Paragraph Tools",
+      "shortcut": ""
+    },
+    "para.demote": {
+      "label": "Demote",
+      "location": "Home › Paragraph",
+      "shortcut": "Alt+Shift+Right"
+    },
+    "para.distribute": {
+      "label": "Distributed",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+Shift+J"
+    },
+    "para.double": {
+      "label": "Double Spacing",
+      "location": "Home › Paragraph › Line Spacing",
+      "shortcut": "Mod+2"
+    },
+    "para.hangingIndent": {
+      "label": "Hanging Indent",
+      "location": "Home › Paragraph › Paragraph",
+      "shortcut": "Mod+T"
+    },
+    "para.heading1": {
+      "label": "Heading 1",
+      "location": "Home › Styles",
+      "shortcut": "Mod+Alt+1"
+    },
+    "para.heading2": {
+      "label": "Heading 2",
+      "location": "Home › Styles",
+      "shortcut": "Mod+Alt+2"
+    },
+    "para.heading3": {
+      "label": "Heading 3",
+      "location": "Home › Styles",
+      "shortcut": "Mod+Alt+3"
+    },
+    "para.indent": {
+      "label": "Increase Indent",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+M"
+    },
+    "para.justify": {
+      "label": "Justify",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+J"
+    },
+    "para.keepNext": {
+      "label": "Keep with Next",
+      "location": "Home › Paragraph › Line and Page Breaks",
+      "shortcut": ""
+    },
+    "para.moveDown": {
+      "label": "Move Paragraph Down",
+      "location": "Home › Paragraph",
+      "shortcut": "Alt+Shift+Down"
+    },
+    "para.moveUp": {
+      "label": "Move Paragraph Up",
+      "location": "Home › Paragraph",
+      "shortcut": "Alt+Shift+Up"
+    },
+    "para.normal": {
+      "label": "Normal Style",
+      "location": "Home › Styles",
+      "shortcut": "Mod+Shift+N"
+    },
+    "para.oneAndHalf": {
+      "label": "1.5 Line Spacing",
+      "location": "Home › Paragraph › Line Spacing",
+      "shortcut": "Mod+5"
+    },
+    "para.outdent": {
+      "label": "Decrease Indent",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+Shift+M"
+    },
+    "para.promote": {
+      "label": "Promote",
+      "location": "Home › Paragraph",
+      "shortcut": "Alt+Shift+Left"
+    },
+    "para.removeHanging": {
+      "label": "Reduce Hanging Indent",
+      "location": "Home › Paragraph › Paragraph",
+      "shortcut": "Mod+Shift+T"
+    },
+    "para.reset": {
+      "label": "Reset Paragraph Formatting",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+Q"
+    },
+    "para.single": {
+      "label": "Single Spacing",
+      "location": "Home › Paragraph › Line Spacing",
+      "shortcut": "Mod+1"
+    },
+    "para.widowControl": {
+      "label": "Widow/Orphan Control",
+      "location": "Home › Paragraph › Line and Page Breaks",
+      "shortcut": ""
+    },
+    "references.caption": {
+      "label": "Insert Caption",
+      "location": "References › Captions",
+      "shortcut": ""
+    },
+    "references.endnote": {
+      "label": "Insert Endnote",
+      "location": "References › Footnotes",
+      "shortcut": "Mod+Alt+D"
+    },
+    "references.footnote": {
+      "label": "Insert Footnote",
+      "location": "References › Footnotes",
+      "shortcut": "Mod+Alt+F"
+    },
+    "references.index": {
+      "label": "Insert Index",
+      "location": "References › Index",
+      "shortcut": ""
+    },
+    "references.markCitation": {
+      "label": "Mark Citation",
+      "location": "References › Table of Authorities",
+      "shortcut": "Alt+Shift+I"
+    },
+    "references.markEntry": {
+      "label": "Mark Entry",
+      "location": "References › Index",
+      "shortcut": "Alt+Shift+X"
+    },
+    "references.nextFootnote": {
+      "label": "Next Footnote",
+      "location": "References › Footnotes",
+      "shortcut": "Alt+Shift+> / Alt+Shift+."
+    },
+    "references.tableOfAuthorities": {
+      "label": "Insert Table of Authorities",
+      "location": "References › Table of Authorities",
+      "shortcut": ""
+    },
+    "references.toc": {
+      "label": "Table of Contents",
+      "location": "References › Table of Contents",
+      "shortcut": ""
+    },
+    "references.updateFields": {
+      "label": "Update Field",
+      "location": "References",
+      "shortcut": "F9"
+    },
+    "review.compare": {
+      "label": "Compare",
+      "location": "Review › Compare",
+      "shortcut": ""
+    },
+    "review.newComment": {
+      "label": "New Comment",
+      "location": "Review › Comments",
+      "shortcut": "Mod+Alt+M"
+    },
+    "review.readAloud": {
+      "label": "Read Aloud",
+      "location": "Review › Speech",
+      "shortcut": "Mod+Alt+Space"
+    },
+    "review.restrict": {
+      "label": "Restrict Editing",
+      "location": "Review › Protect",
+      "shortcut": ""
+    },
+    "review.spelling": {
+      "label": "Spelling & Grammar",
+      "location": "Review › Proofing",
+      "shortcut": "F7 / Alt+F7"
+    },
+    "review.thesaurus": {
+      "label": "Thesaurus",
+      "location": "Review › Proofing",
+      "shortcut": "Shift+F7"
+    },
+    "review.trackChanges": {
+      "label": "Track Changes",
+      "location": "Review › Tracking",
+      "shortcut": "Mod+Shift+E"
+    },
+    "review.wordCount": {
+      "label": "Word Count",
+      "location": "Review › Proofing",
+      "shortcut": "Mod+Shift+G"
+    },
+    "select.all": {
+      "label": "Select All",
+      "location": "Home › Editing › Select",
+      "shortcut": "Mod+A"
+    },
+    "select.collapse": {
+      "label": "Collapse Selection",
+      "location": "Navigation",
+      "shortcut": "Escape"
+    },
+    "select.column": {
+      "label": "Column Selection",
+      "location": "Editing › Selection",
+      "shortcut": "Mod+Shift+F8"
+    },
+    "select.extend": {
+      "label": "Extend Selection",
+      "location": "Editing › Selection",
+      "shortcut": "F8"
+    },
+    "styles.apply": {
+      "label": "Apply Styles",
+      "location": "Home › Styles",
+      "shortcut": "Mod+Shift+S"
+    },
+    "styles.inspector": {
+      "label": "Style Inspector",
+      "location": "Home › Styles",
+      "shortcut": "Shift+F1"
+    },
+    "styles.manage": {
+      "label": "Manage Styles",
+      "location": "Home › Styles",
+      "shortcut": ""
+    },
+    "styles.pane": {
+      "label": "Styles Pane",
+      "location": "Home › Styles",
+      "shortcut": "Mod+Alt+Shift+S"
+    },
+    "table.fromText": {
+      "label": "Convert Text to Table",
+      "location": "Insert › Tables",
+      "shortcut": ""
+    },
+    "text.backTab": {
+      "label": "Shift+Tab",
+      "location": "Editing",
+      "shortcut": "Shift+Tab"
+    },
+    "text.backspace": {
+      "label": "Backspace",
+      "location": "Editing",
+      "shortcut": "Backspace"
+    },
+    "text.columnBreak": {
+      "label": "Column Break",
+      "location": "Layout › Breaks",
+      "shortcut": "Mod+Shift+Enter"
+    },
+    "text.copyright": {
+      "label": "Copyright Sign",
+      "location": "Insert › Symbols",
+      "shortcut": "Mod+Alt+C"
+    },
+    "text.delete": {
+      "label": "Delete",
+      "location": "Editing",
+      "shortcut": "Delete"
+    },
+    "text.deleteSentenceBack": {
+      "label": "Delete Previous Sentence",
+      "location": "Editing",
+      "shortcut": "Mod+Shift+Backspace"
+    },
+    "text.deleteWordBack": {
+      "label": "Delete Previous Word",
+      "location": "Editing",
+      "shortcut": "Mod+Backspace / Alt+Backspace"
+    },
+    "text.deleteWordForward": {
+      "label": "Delete Next Word",
+      "location": "Editing",
+      "shortcut": "Mod+Delete / Alt+Delete"
+    },
+    "text.ellipsis": {
+      "label": "Ellipsis",
+      "location": "Insert › Symbols",
+      "shortcut": "Mod+Alt+."
+    },
+    "text.emDash": {
+      "label": "Em Dash",
+      "location": "Insert › Symbols",
+      "shortcut": "Mod+Alt+-"
+    },
+    "text.insertTab": {
+      "label": "Tab Character",
+      "location": "Editing",
+      "shortcut": "Mod+Tab"
+    },
+    "text.lineBreak": {
+      "label": "Line Break",
+      "location": "Editing",
+      "shortcut": "Shift+Enter"
+    },
+    "text.nbHyphen": {
+      "label": "Nonbreaking Hyphen",
+      "location": "Insert › Symbols",
+      "shortcut": "Mod+Shift+-"
+    },
+    "text.nbsp": {
+      "label": "Nonbreaking Space",
+      "location": "Insert › Symbols",
+      "shortcut": "Mod+Shift+Space"
+    },
+    "text.newParagraph": {
+      "label": "New Paragraph",
+      "location": "Editing",
+      "shortcut": "Enter"
+    },
+    "text.optionalHyphen": {
+      "label": "Optional Hyphen",
+      "location": "Insert › Symbols",
+      "shortcut": "Mod+-"
+    },
+    "text.pageBreak": {
+      "label": "Page Break",
+      "location": "Insert › Pages",
+      "shortcut": "Mod+Enter"
+    },
+    "text.registered": {
+      "label": "Registered Sign",
+      "location": "Insert › Symbols",
+      "shortcut": "Mod+Alt+R"
+    },
+    "text.tab": {
+      "label": "Tab",
+      "location": "Editing",
+      "shortcut": "Tab"
+    },
+    "text.toggleUnicode": {
+      "label": "Toggle Unicode Character",
+      "location": "Editing",
+      "shortcut": "Alt+X"
+    },
+    "text.trademark": {
+      "label": "Trademark Sign",
+      "location": "Insert › Symbols",
+      "shortcut": "Mod+Alt+T"
+    },
+    "tools.autocorrect": {
+      "label": "AutoCorrect Options",
+      "location": "File › Options › Proofing",
+      "shortcut": ""
+    },
+    "tools.customizeKeyboard": {
+      "label": "Customize Keyboard",
+      "location": "File › Options",
+      "shortcut": ""
+    },
+    "tools.customizeRibbon": {
+      "label": "Customize Ribbon",
+      "location": "File › Options",
+      "shortcut": ""
+    },
+    "tools.macros": {
+      "label": "Macros",
+      "location": "View › Macros",
+      "shortcut": "Alt+F8"
+    },
+    "tools.search": {
+      "label": "Search",
+      "location": "Title Bar",
+      "shortcut": "Alt+Q"
+    },
+    "view.darkMode": {
+      "label": "Switch Modes",
+      "location": "View › Dark Mode",
+      "shortcut": ""
+    },
+    "view.draft": {
+      "label": "Draft",
+      "location": "View › Views",
+      "shortcut": "Mod+Alt+N"
+    },
+    "view.fieldCodes": {
+      "label": "Field Codes",
+      "location": "View › Show",
+      "shortcut": "Alt+F9"
+    },
+    "view.focus": {
+      "label": "Focus",
+      "location": "View › Immersive",
+      "shortcut": ""
+    },
+    "view.fullScreen": {
+      "label": "Full Screen",
+      "location": "View › Window",
+      "shortcut": "F11"
+    },
+    "view.interfaceTheme": {
+      "label": "Interface Theme",
+      "location": "View › Dark Mode",
+      "shortcut": ""
+    },
+    "view.marks": {
+      "label": "Show/Hide ¶",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+Shift+8 / Mod+8"
+    },
+    "view.outline": {
+      "label": "Outline",
+      "location": "View › Views",
+      "shortcut": "Mod+Alt+O"
+    },
+    "view.printLayout": {
+      "label": "Print Layout",
+      "location": "View › Views",
+      "shortcut": "Mod+Alt+P"
+    },
+    "view.readMode": {
+      "label": "Read Mode",
+      "location": "View › Views",
+      "shortcut": ""
+    },
+    "view.split": {
+      "label": "Split",
+      "location": "View › Window",
+      "shortcut": "Mod+Alt+S"
+    }
+  }
+}

@@ -1,0 +1,711 @@
+# context<TAB>English<TAB>translation. Delete a row's # once it is translated.
+	Appendices	Apêndices
+	This chapter brings together three quick references for WordCraft: the full list of built-in keyboard shortcuts, a guide from plain task descriptions to the exact names in the app, and a glossary of document and open-source terms.	Este capítulo reúne três guias rápidos de consulta para o WordCraft: a lista completa de atalhos de teclado integrados, um guia que leva de tarefas em linguagem simples aos nomes exatos no aplicativo e um glossário de termos de documentos e código aberto.
+	**Note:** In the shortcuts of this chapter, `Ctrl` is the Command key on macOS. On macOS, word and paragraph navigation uses Option instead of `Ctrl`, and Command+Left or Command+Right jumps to the start or end of a line.	**Nota:** nos atalhos deste capítulo, `Ctrl` corresponde à tecla Command no macOS. No macOS, a navegação por palavras e parágrafos usa Option em vez de `Ctrl`, e Command+Seta esquerda ou Command+Seta direita salta para o início ou o fim da linha.
+	Keyboard shortcuts	Atalhos de teclado
+	WordCraft binds default shortcuts to 164 editing, formatting, navigation and command actions. You can inspect or change any binding in **File** > **Options** > **Advanced** > **Customize…** next to keyboard shortcuts.	O WordCraft associa atalhos padrão a 164 ações de edição, formatação, navegação e comando. Você pode consultar ou alterar qualquer associação em **Arquivo** > **Opções** > **Avançado** > **Personalizar…**, ao lado de atalhos de teclado.
+	In addition to command shortcuts, four window keys work across the interface: press `Alt` or `F10` to show **KeyTips** badges over tabs and buttons, press `F6` to move keyboard focus out of the page to the ribbon or side panes, press `Shift+F10` to open the context menu at the caret, and press `Esc` to close menus, KeyTips, **Focus**, **Full Screen** or **Read Mode**.	Além dos atalhos de comando, quatro teclas de janela funcionam em toda a interface: pressione `Alt` ou `F10` para mostrar os selos de **Dicas de teclas** sobre as guias e os botões, pressione `F6` para mover o foco do teclado da página para a faixa de opções ou os painéis laterais, pressione `Shift+F10` para abrir o menu de contexto na posição do cursor e pressione `Esc` para fechar menus, Dicas de teclas, **Foco**, **Tela inteira** ou **Modo de leitura**.
+	Files, window and search	Arquivos, janela e pesquisa
+	These shortcuts manage documents, undo changes, open search and switch window modes.	Estes atalhos gerenciam documentos, desfazem alterações, abrem a pesquisa e alternam modos de janela.
+	Command	Comando
+	Shortcut	Atalho
+	Location	Local
+	New	Novo
+	`Ctrl+N`	`Ctrl+N`
+	File	Arquivo
+	Open	Abrir
+	`Ctrl+O / Ctrl+F12 / Ctrl+Alt+F2`	`Ctrl+O / Ctrl+F12 / Ctrl+Alt+F2`
+	Save	Salvar
+	`Ctrl+S / Shift+F12 / Alt+Shift+F2`	`Ctrl+S / Shift+F12 / Alt+Shift+F2`
+	Save As	Salvar como
+	`F12 / Alt+F2`	`F12 / Alt+F2`
+	Print	Imprimir
+	`Ctrl+P / Ctrl+Shift+F12 / Ctrl+F2 / Ctrl+Alt+I`	`Ctrl+P / Ctrl+Shift+F12 / Ctrl+F2 / Ctrl+Alt+I`
+	Close	Fechar
+	`Ctrl+W / Ctrl+F4`	`Ctrl+W / Ctrl+F4`
+	Undo	Desfazer
+	`Ctrl+Z`	`Ctrl+Z`
+	Quick Access Toolbar	Barra de acesso rápido
+	Redo	Refazer
+	`Ctrl+Y / Ctrl+Shift+Z`	`Ctrl+Y / Ctrl+Shift+Z`
+	Repeat	Repetir
+	`F4`	`F4`
+	Search	Pesquisar
+	`Alt+Q`	`Alt+Q`
+	Title Bar	Barra de título
+	Full Screen	Tela inteira
+	`F11`	`F11`
+	View > Window	Exibir > Janela
+	Split	Dividir
+	`Ctrl+Alt+S`	`Ctrl+Alt+S`
+	Macros	Macros
+	`Alt+F8`	`Alt+F8`
+	View > Macros	Exibir > Macros
+	Move the caret and select text	Mover o cursor e selecionar texto
+	Hold Shift with any movement key below to extend the selection instead of moving the caret.	Segure Shift com qualquer tecla de movimento abaixo para estender a seleção em vez de apenas mover o cursor.
+	Left	Esquerda
+	`Left`	`Left`
+	Navigation	Navegação
+	Right	Direita
+	`Right`	`Right`
+	Up	Para cima
+	`Up`	`Up`
+	Down	Para baixo
+	`Down`	`Down`
+	Word Left	Palavra à esquerda
+	`Ctrl+Left / Alt+Left`	`Ctrl+Left / Alt+Left`
+	Word Right	Palavra à direita
+	`Ctrl+Right / Alt+Right`	`Ctrl+Right / Alt+Right`
+	Line Start	Início da linha
+	`Home`	`Home`
+	Line End	Fim da linha
+	`End`	`End`
+	Paragraph Up	Parágrafo acima
+	`Ctrl+Up / Alt+Up`	`Ctrl+Up / Alt+Up`
+	Paragraph Down	Parágrafo abaixo
+	`Ctrl+Down / Alt+Down`	`Ctrl+Down / Alt+Down`
+	Document Start	Início do documento
+	`Ctrl+Home`	`Ctrl+Home`
+	Document End	Fim do documento
+	`Ctrl+End`	`Ctrl+End`
+	Page Up	Página acima
+	`PageUp`	`PageUp`
+	Page Down	Página abaixo
+	`PageDown`	`PageDown`
+	Go Back	Voltar
+	`Shift+F5 / Ctrl+Alt+Z`	`Shift+F5 / Ctrl+Alt+Z`
+	Select All	Selecionar tudo
+	`Ctrl+A`	`Ctrl+A`
+	Home > Editing > Select	Início > Edição > Selecionar
+	Collapse Selection	Recolher seleção
+	`Escape`	`Escape`
+	Extend Selection	Expandir seleção
+	`F8`	`F8`
+	Editing > Selection	Edição > Seleção
+	Column Selection	Seleção de coluna
+	`Ctrl+Shift+F8`	`Ctrl+Shift+F8`
+	You can also select text with the pointer in the left margin selection bar: click to select a line, double-click for a paragraph, triple-click or `Ctrl`-click for the whole document, or hold `Alt` and drag across the page to select a column block.	Você também pode selecionar texto com o ponteiro na barra de seleção da margem esquerda: clique para selecionar uma linha, dê clique duplo para um parágrafo, clique triplo ou `Ctrl`+clique para o documento inteiro, ou segure `Alt` e arraste pela página para selecionar um bloco em coluna.
+	Type, delete and insert special characters	Digitar, apagar e inserir caracteres especiais
+	These keys insert breaks, tabs, special punctuation and Unicode characters, or erase text by word or sentence.	Estas teclas inserem quebras, tabulações, pontuação especial e caracteres Unicode, ou apagam texto por palavra ou frase.
+	New Paragraph	Novo parágrafo
+	`Enter`	`Enter`
+	Editing	Edição
+	Line Break	Quebra de linha
+	`Shift+Enter`	`Shift+Enter`
+	Page Break	Quebra de página
+	`Ctrl+Enter`	`Ctrl+Enter`
+	Insert > Pages	Inserir > Páginas
+	Column Break	Quebra de coluna
+	`Ctrl+Shift+Enter`	`Ctrl+Shift+Enter`
+	Layout > Breaks	Layout > Quebras
+	Tab	Tab
+	`Tab`	`Tab`
+	Shift+Tab	Shift+Tab
+	`Shift+Tab`	`Shift+Tab`
+	Tab Character	Caractere de tabulação
+	`Ctrl+Tab`	`Ctrl+Tab`
+	Backspace	Backspace
+	`Backspace`	`Backspace`
+	Delete	Excluir
+	`Delete`	`Delete`
+	Delete Previous Word	Excluir palavra anterior
+	`Ctrl+Backspace / Alt+Backspace`	`Ctrl+Backspace / Alt+Backspace`
+	Delete Previous Sentence	Excluir frase anterior
+	`Ctrl+Shift+Backspace`	`Ctrl+Shift+Backspace`
+	Delete Next Word	Excluir próxima palavra
+	`Ctrl+Delete / Alt+Delete`	`Ctrl+Delete / Alt+Delete`
+	Spike	Coletor
+	`Ctrl+F3`	`Ctrl+F3`
+	Insert Spike	Inserir coletor
+	`Ctrl+Shift+F3`	`Ctrl+Shift+F3`
+	Toggle Unicode Character	Alternar caractere Unicode
+	`Alt+X`	`Alt+X`
+	Nonbreaking Space	Espaço inseparável
+	`Ctrl+Shift+Space`	`Ctrl+Shift+Space`
+	Insert > Symbols	Inserir > Símbolos
+	Nonbreaking Hyphen	Hífen inseparável
+	`Ctrl+Shift+-`	`Ctrl+Shift+-`
+	Optional Hyphen	Hífen opcional
+	`Ctrl+-`	`Ctrl+-`
+	Em Dash	Travessão
+	`Ctrl+Alt+-`	`Ctrl+Alt+-`
+	Ellipsis	Reticências
+	`Ctrl+Alt+.`	`Ctrl+Alt+.`
+	Copyright Sign	Sinal de copyright
+	`Ctrl+Alt+C`	`Ctrl+Alt+C`
+	Registered Sign	Sinal de marca registrada
+	`Ctrl+Alt+R`	`Ctrl+Alt+R`
+	Trademark Sign	Sinal de marca comercial
+	`Ctrl+Alt+T`	`Ctrl+Alt+T`
+	Clipboard, find and replace	Área de transferência, localizar e substituir
+	Cut, copy, paste, copy formatting from one place to another, or jump to text and pages.	Recorte, copie, cole, copie formatação de um lugar para outro ou salte para textos e páginas.
+	Cut	Recortar
+	`Ctrl+X`	`Ctrl+X`
+	Home > Clipboard	Início > Área de transferência
+	Copy	Copiar
+	`Ctrl+C / Ctrl+Insert`	`Ctrl+C / Ctrl+Insert`
+	Paste	Colar
+	`Ctrl+V / Shift+Insert`	`Ctrl+V / Shift+Insert`
+	Paste: Keep Text Only	Colar: manter somente o texto
+	`Ctrl+Shift+Alt+V`	`Ctrl+Shift+Alt+V`
+	Home > Clipboard > Paste	Início > Área de transferência > Colar
+	Paste Special	Colar especial
+	`Ctrl+Alt+V`	`Ctrl+Alt+V`
+	Copy Formatting	Copiar formatação
+	`Ctrl+Shift+C`	`Ctrl+Shift+C`
+	Paste Formatting	Colar formatação
+	`Ctrl+Shift+V`	`Ctrl+Shift+V`
+	Find	Localizar
+	`Ctrl+F`	`Ctrl+F`
+	Home > Editing	Início > Edição
+	Find Next	Localizar próxima
+	`Ctrl+G / F3 / Shift+F4 / Ctrl+PageDown`	`Ctrl+G / F3 / Shift+F4 / Ctrl+PageDown`
+	Home > Editing > Find	Início > Edição > Localizar
+	Find Previous	Localizar anterior
+	`Ctrl+PageUp`	`Ctrl+PageUp`
+	Find and Replace	Localizar e substituir
+	`Ctrl+H`	`Ctrl+H`
+	Go To	Ir para
+	`Ctrl+Alt+G / F5`	`Ctrl+Alt+G / F5`
+	Font formatting	Formatação de fonte
+	Apply character styles, resize text, change letter case or open the Font dialog.	Aplique estilos de caractere, redimensione o texto, altere maiúsculas e minúsculas ou abra a caixa de diálogo Fonte.
+	Bold	Negrito
+	`Ctrl+B`	`Ctrl+B`
+	Home > Font	Início > Fonte
+	Italic	Itálico
+	`Ctrl+I`	`Ctrl+I`
+	Underline	Sublinhado
+	`Ctrl+U`	`Ctrl+U`
+	Double Underline	Sublinhado duplo
+	`Ctrl+Shift+D`	`Ctrl+Shift+D`
+	Home > Font > Underline	Início > Fonte > Sublinhado
+	Underline Words Only	Sublinhar somente palavras
+	`Ctrl+Shift+W`	`Ctrl+Shift+W`
+	Strikethrough	Tachado
+	`Ctrl+Shift+X`	`Ctrl+Shift+X`
+	Subscript	Subscrito
+	`Ctrl+=`	`Ctrl+=`
+	Superscript	Sobrescrito
+	`Ctrl+Shift+=`	`Ctrl+Shift+=`
+	All Caps	Tudo em maiúsculas
+	`Ctrl+Shift+A`	`Ctrl+Shift+A`
+	Home > Font > Font	Início > Fonte > Fonte
+	Small Caps	Versaletes
+	`Ctrl+Shift+K`	`Ctrl+Shift+K`
+	Hidden	Oculto
+	`Ctrl+Shift+H`	`Ctrl+Shift+H`
+	Font	Fonte
+	`Ctrl+Shift+F`	`Ctrl+Shift+F`
+	Font Size	Tamanho da fonte
+	`Ctrl+Shift+P`	`Ctrl+Shift+P`
+	Increase Font Size	Aumentar tamanho da fonte
+	`Ctrl+Shift+. / Ctrl+Shift+>`	`Ctrl+Shift+. / Ctrl+Shift+>`
+	Decrease Font Size	Diminuir tamanho da fonte
+	`Ctrl+Shift+, / Ctrl+Shift+<`	`Ctrl+Shift+, / Ctrl+Shift+<`
+	Grow Font 1 Point	Aumentar fonte em 1 ponto
+	`Ctrl+]`	`Ctrl+]`
+	Shrink Font 1 Point	Diminuir fonte em 1 ponto
+	`Ctrl+[`	`Ctrl+[`
+	Text Highlight Color	Cor de realce do texto
+	`Ctrl+Alt+H`	`Ctrl+Alt+H`
+	Change Case	Alterar maiúsculas/minúsculas
+	`Shift+F3`	`Shift+F3`
+	Reset Character Formatting	Redefinir formatação de caracteres
+	`Ctrl+Space`	`Ctrl+Space`
+	Font Dialog	Diálogo de fonte
+	`Ctrl+D`	`Ctrl+D`
+	Paragraph formatting, spacing and styles	Formatação de parágrafo, espaçamento e estilos
+	Align paragraphs, set indents and line spacing, move paragraphs up or down, and apply built-in styles.	Alinhe parágrafos, defina recuos e espaçamento entre linhas, mova parágrafos para cima ou para baixo e aplique estilos internos.
+	Align Left	Alinhar à esquerda
+	`Ctrl+L`	`Ctrl+L`
+	Home > Paragraph	Início > Parágrafo
+	Center	Centralizar
+	`Ctrl+E`	`Ctrl+E`
+	Align Right	Alinhar à direita
+	`Ctrl+R`	`Ctrl+R`
+	Justify	Justificar
+	`Ctrl+J`	`Ctrl+J`
+	Distributed	Distribuído
+	`Ctrl+Shift+J`	`Ctrl+Shift+J`
+	Increase Indent	Aumentar recuo
+	`Ctrl+M`	`Ctrl+M`
+	Decrease Indent	Diminuir recuo
+	`Ctrl+Shift+M`	`Ctrl+Shift+M`
+	Hanging Indent	Recuo deslocado
+	`Ctrl+T`	`Ctrl+T`
+	Home > Paragraph > Paragraph	Início > Parágrafo > Parágrafo
+	Reduce Hanging Indent	Reduzir recuo deslocado
+	`Ctrl+Shift+T`	`Ctrl+Shift+T`
+	Single Spacing	Espaçamento simples
+	`Ctrl+1`	`Ctrl+1`
+	Home > Paragraph > Line Spacing	Início > Parágrafo > Espaçamento entre linhas
+	1.5 Line Spacing	Espaçamento de 1,5 linha
+	`Ctrl+5`	`Ctrl+5`
+	Double Spacing	Espaçamento duplo
+	`Ctrl+2`	`Ctrl+2`
+	Add Space Before Paragraph	Adicionar espaço antes do parágrafo
+	`Ctrl+0`	`Ctrl+0`
+	Reset Paragraph Formatting	Redefinir formatação de parágrafo
+	`Ctrl+Q`	`Ctrl+Q`
+	Bullets	Marcadores
+	`Ctrl+Shift+L`	`Ctrl+Shift+L`
+	Move Paragraph Up	Mover parágrafo para cima
+	`Alt+Shift+Up`	`Alt+Shift+Up`
+	Move Paragraph Down	Mover parágrafo para baixo
+	`Alt+Shift+Down`	`Alt+Shift+Down`
+	Promote	Promover
+	`Alt+Shift+Left`	`Alt+Shift+Left`
+	Demote	Rebaixar
+	`Alt+Shift+Right`	`Alt+Shift+Right`
+	Show/Hide ¶	Mostrar/ocultar ¶
+	`Ctrl+Shift+8 / Ctrl+8`	`Ctrl+Shift+8 / Ctrl+8`
+	Normal Style	Estilo Normal
+	`Ctrl+Shift+N`	`Ctrl+Shift+N`
+	Home > Styles	Início > Estilos
+	Heading 1	Título 1
+	`Ctrl+Alt+1`	`Ctrl+Alt+1`
+	Heading 2	Título 2
+	`Ctrl+Alt+2`	`Ctrl+Alt+2`
+	Heading 3	Título 3
+	`Ctrl+Alt+3`	`Ctrl+Alt+3`
+	Apply Styles	Aplicar estilos
+	`Ctrl+Shift+S`	`Ctrl+Shift+S`
+	Styles Pane	Painel de estilos
+	`Ctrl+Alt+Shift+S`	`Ctrl+Alt+Shift+S`
+	Style Inspector	Inspetor de estilos
+	`Shift+F1`	`Shift+F1`
+	Views and outlining	Exibições e estrutura de tópicos
+	Switch document views, toggle field codes and reorganize headings in Outline view.	Alterne modos de exibição do documento, mostre códigos de campo e reorganize títulos na exibição Estrutura de tópicos.
+	Print Layout	Layout de impressão
+	`Ctrl+Alt+P`	`Ctrl+Alt+P`
+	View > Views	Exibir > Exibições
+	Draft	Rascunho
+	`Ctrl+Alt+N`	`Ctrl+Alt+N`
+	Outline	Estrutura de tópicos
+	`Ctrl+Alt+O`	`Ctrl+Alt+O`
+	Field Codes	Códigos de campo
+	`Alt+F9`	`Alt+F9`
+	View > Show	Exibir > Mostrar
+	Expand	Expandir
+	`Alt+Shift+=`	`Alt+Shift+=`
+	Outlining > Outline Tools	Estrutura de tópicos > Ferramentas de tópicos
+	Collapse	Recolher
+	`Alt+Shift+-`	`Alt+Shift+-`
+	Show Level 1	Mostrar nível 1
+	`Alt+Shift+1`	`Alt+Shift+1`
+	Show Level 2	Mostrar nível 2
+	`Alt+Shift+2`	`Alt+Shift+2`
+	Show Level 3	Mostrar nível 3
+	`Alt+Shift+3`	`Alt+Shift+3`
+	Show Level 4	Mostrar nível 4
+	`Alt+Shift+4`	`Alt+Shift+4`
+	Show Level 5	Mostrar nível 5
+	`Alt+Shift+5`	`Alt+Shift+5`
+	Show Level 6	Mostrar nível 6
+	`Alt+Shift+6`	`Alt+Shift+6`
+	Show Level 7	Mostrar nível 7
+	`Alt+Shift+7`	`Alt+Shift+7`
+	Show Level 8	Mostrar nível 8
+	`Alt+Shift+8`	`Alt+Shift+8`
+	Show Level 9	Mostrar nível 9
+	`Alt+Shift+9`	`Alt+Shift+9`
+	Show All Levels	Mostrar todos os níveis
+	`Alt+Shift+A`	`Alt+Shift+A`
+	Show First Line Only	Mostrar só a primeira linha
+	`Alt+Shift+L`	`Alt+Shift+L`
+	Insert, links, fields and references	Inserir, links, campos e referências
+	Add links, bookmarks, equations, Quick Parts, dynamic fields, footnotes and index entries.	Adicione links, indicadores, equações, Partes rápidas, campos dinâmicos, notas de rodapé e entradas de índice.
+	Link	Link
+	`Ctrl+K`	`Ctrl+K`
+	Insert > Links	Inserir > Links
+	Bookmark	Indicador
+	`Ctrl+Shift+F5`	`Ctrl+Shift+F5`
+	Equation	Equação
+	`Alt+=`	`Alt+=`
+	AutoText	Autotexto
+	`Alt+F3`	`Alt+F3`
+	Insert > Text > Quick Parts	Inserir > Texto > Partes rápidas
+	Field	Campo
+	`Ctrl+F9`	`Ctrl+F9`
+	Insert Date Field	Inserir campo de data
+	`Alt+Shift+D`	`Alt+Shift+D`
+	Insert Time Field	Inserir campo de hora
+	`Alt+Shift+T`	`Alt+Shift+T`
+	Insert Page Field	Inserir campo de página
+	`Alt+Shift+P`	`Alt+Shift+P`
+	Toggle Field Codes	Alternar códigos de campo
+	`Shift+F9`	`Shift+F9`
+	Unlink Fields	Desvincular campos
+	`Ctrl+Shift+F9`	`Ctrl+Shift+F9`
+	Lock Fields	Bloquear campos
+	`Ctrl+F11`	`Ctrl+F11`
+	Unlock Fields	Desbloquear campos
+	`Ctrl+Shift+F11`	`Ctrl+Shift+F11`
+	Next Field	Próximo campo
+	`Alt+F1`	`Alt+F1`
+	Previous Field	Campo anterior
+	`Shift+F11 / Alt+Shift+F1`	`Shift+F11 / Alt+Shift+F1`
+	Link to Previous	Vincular ao anterior
+	`Alt+Shift+R`	`Alt+Shift+R`
+	Header & Footer > Navigation	Cabeçalho e rodapé > Navegação
+	Insert Footnote	Inserir nota de rodapé
+	`Ctrl+Alt+F`	`Ctrl+Alt+F`
+	References > Footnotes	Referências > Notas de rodapé
+	Insert Endnote	Inserir nota de fim
+	`Ctrl+Alt+D`	`Ctrl+Alt+D`
+	Next Footnote	Próxima nota de rodapé
+	`Alt+Shift+> / Alt+Shift+.`	`Alt+Shift+> / Alt+Shift+.`
+	Update Field	Atualizar campo
+	`F9`	`F9`
+	References	Referências
+	Mark Entry	Marcar entrada
+	`Alt+Shift+X`	`Alt+Shift+X`
+	References > Index	Referências > Índice
+	Mark Citation	Marcar citação
+	`Alt+Shift+I`	`Alt+Shift+I`
+	References > Table of Authorities	Referências > Índice de autoridades
+	Review and mail merge	Revisão e mala direta
+	Check spelling, count words, listen to the document, review changes and manage mail merge fields.	Verifique ortografia, conte palavras, ouça o documento, revise alterações e gerencie campos de mala direta.
+	Spelling & Grammar	Ortografia e gramática
+	`F7 / Alt+F7`	`F7 / Alt+F7`
+	Review > Proofing	Revisão > Correção de texto
+	Thesaurus	Dicionário de sinônimos
+	`Shift+F7`	`Shift+F7`
+	Word Count	Contagem de palavras
+	`Ctrl+Shift+G`	`Ctrl+Shift+G`
+	Read Aloud	Ler em voz alta
+	`Ctrl+Alt+Space`	`Ctrl+Alt+Space`
+	Review > Speech	Revisão > Fala
+	New Comment	Novo comentário
+	`Ctrl+Alt+M`	`Ctrl+Alt+M`
+	Review > Comments	Revisão > Comentários
+	Track Changes	Controlar alterações
+	`Ctrl+Shift+E`	`Ctrl+Shift+E`
+	Review > Tracking	Revisão > Controle
+	Edit Recipient List	Editar lista de destinatários
+	`Alt+Shift+E`	`Alt+Shift+E`
+	Mailings > Start Mail Merge	Correspondências > Iniciar mala direta
+	Insert Merge Field	Inserir campo de mesclagem
+	`Alt+Shift+F`	`Alt+Shift+F`
+	Mailings > Write & Insert Fields	Correspondências > Escrever e inserir campos
+	Preview Results	Visualizar resultados
+	`Alt+Shift+K`	`Alt+Shift+K`
+	Mailings > Preview Results	Correspondências > Visualizar resultados
+	Finish & Merge	Concluir e mesclar
+	`Alt+Shift+N`	`Alt+Shift+N`
+	Mailings > Finish	Correspondências > Concluir
+	Print Documents	Imprimir documentos
+	`Alt+Shift+M`	`Alt+Shift+M`
+	Mailings > Finish > Finish & Merge	Correspondências > Concluir > Concluir e mesclar
+	From the easy name to the name in the app	Do nome simples ao nome no aplicativo
+	Throughout this book, headings describe each task in plain words and then name the button, pane or dialog shown in WordCraft. Use the tables below to jump straight from what you want to do to the label in the interface.	Ao longo deste livro, os títulos descrevem cada tarefa em palavras simples e depois informam o botão, o painel ou a caixa de diálogo mostrados no WordCraft. Use as tabelas abaixo para ir direto do que você quer fazer ao rótulo na interface.
+	Files, window and workspace	Arquivos, janela e área de trabalho
+	Use this table when you want to manage files, protect a document or change how WordCraft itself behaves.	Use esta tabela quando quiser gerenciar arquivos, proteger um documento ou alterar o comportamento do próprio WordCraft.
+	What you want to do	O que você quer fazer
+	Name in WordCraft	Nome no WordCraft
+	Where to find it	Onde encontrar
+	Chapter	Capítulo
+	Start screen with templates and recent files	Tela inicial com modelos e arquivos recentes
+	Home	Início
+	File > Home	Arquivo > Início
+	Chapter 2	Capítulo 2
+	Create a document from a template	Criar um documento a partir de um modelo
+	File > New	Arquivo > Novo
+	Chapter 3	Capítulo 3
+	Save under a new name or file type	Salvar com um novo nome ou tipo de arquivo
+	File > Save As	Arquivo > Salvar como
+	Save a PDF or plain copy without renaming	Salvar uma cópia em PDF ou texto simples sem renomear
+	Export	Exportar
+	File > Export	Arquivo > Exportar
+	Get unsaved changes back after a crash	Recuperar alterações não salvas após um travamento
+	Recover Unsaved Documents	Recuperar documentos não salvos
+	File > Recover	Arquivo > Recuperar
+	Lock a document with a password	Proteger um documento com senha
+	Encrypt with Password	Criptografar com senha
+	File > Info > Protect Document	Arquivo > Informações > Proteger documento
+	Strip author names and timestamps on save	Remover nomes de autores e datas ao salvar
+	Privacy Options	Opções de privacidade
+	File > Options > Save	Arquivo > Opções > Salvar
+	Find any command by typing its name	Encontrar qualquer comando digitando o nome
+	Use keyboard letter badges on the ribbon	Usar selos de letras do teclado na faixa de opções
+	KeyTips	Dicas de teclas
+	Title Bar / Ribbon (`Alt` or `F10`)	Barra de título / Faixa de opções (`Alt` ou `F10`)
+	Pin favorite buttons above the ribbon	Fixar botões favoritos acima da faixa de opções
+	Chapter 13	Capítulo 13
+	Hide, show or reorder ribbon tabs	Ocultar, mostrar ou reordenar guias da faixa de opções
+	Customize Ribbon	Personalizar Faixa de Opções
+	File > Options > Advanced	Arquivo > Opções > Avançado
+	Change or inspect keyboard shortcuts	Alterar ou consultar atalhos de teclado
+	Customize Keyboard	Personalizar teclado
+	Set agent folder and closed-app behavior	Definir pasta de agentes e comportamento com o app fechado
+	Agents	Agentes
+	File > Options > Agents	Arquivo > Opções > Agentes
+	Writing, formatting and styles	Escrita, formatação e estilos
+	Use this table for copying formatting, fixing spacing, managing lists and applying styles.	Use esta tabela para copiar formatação, corrigir espaçamento, gerenciar listas e aplicar estilos.
+	Copy the look of text to another place	Copiar a aparência de um texto para outro lugar
+	Format Painter	Pincel de formatação
+	Chapter 4	Capítulo 4
+	Paste words without keeping source formatting	Colar palavras sem manter a formatação original
+	Choose a specific format from the clipboard	Escolher um formato específico da área de transferência
+	Pick from earlier copied items	Escolher entre itens copiados anteriormente
+	Clipboard	Área de transferência
+	Cut and collect several items to paste together	Recortar e juntar vários itens para colar de uma vez
+	Spike / Insert Spike	Espeto / Inserir Espeto
+	Keyboard (`Ctrl+F3` / `Ctrl+Shift+F3`)	Teclado (`Ctrl+F3` / `Ctrl+Shift+F3`)
+	Change between lowercase, uppercase and title case	Alternar entre minúsculas, maiúsculas e iniciais maiúsculas
+	Draw a circle or box around one or two characters	Desenhar um círculo ou caixa ao redor de um ou dois caracteres
+	Enclose Characters	Envolver caracteres
+	Add a reading guide above Asian characters	Adicionar um guia de leitura acima de caracteres asiáticos
+	Phonetic Guide	Guia fonético
+	Remove manual formatting back to plain text	Remover a formatação manual de volta ao texto simples
+	Clear All Formatting	Limpar toda a formatação
+	See spaces, tabs, paragraph marks and breaks	Ver espaços, tabulações, marcas de parágrafo e quebras
+	Clean up empty lines and stray spaces	Limpar linhas vazias e espaços sobrando
+	Paragraph Tools	Ferramentas de parágrafo
+	Home > Paragraph > Paragraph Tools	Início > Parágrafo > Ferramentas de parágrafo
+	Keep a heading attached to the next paragraph	Manter um título junto ao parágrafo seguinte
+	Keep with Next	Manter com o próximo
+	Home > Paragraph > Line and Page Breaks	Início > Parágrafo > Quebras de linha e de página
+	Stop single lines from sitting alone on a page	Evitar que linhas isoladas fiquem sozinhas em uma página
+	Widow/Orphan Control	Controle de viúvas e órfãs
+	See whether formatting comes from a style or direct edits	Ver se a formatação vem de um estilo ou de edições diretas
+	Edit automatic typo fixes and smart quotes	Editar correções automáticas de digitação e aspas inteligentes
+	AutoCorrect Options	Opções de autocorreção
+	File > Options > Proofing	Arquivo > Opções > Correção de texto
+	Pages, layout, objects and tables	Páginas, layout, objetos e tabelas
+	Use this table for page breaks, margins, visual objects, formulas and ink.	Use esta tabela para quebras de página, margens, objetos visuais, fórmulas e tinta.
+	Start the next section on a new page	Iniciar a próxima seção em uma nova página
+	Chapter 5	Capítulo 5
+	Give part of a document its own size or orientation	Dar a uma parte do documento seu próprio tamanho ou orientação
+	Breaks (Section Breaks)	Quebras (Quebras de seção)
+	Layout > Page Setup > Breaks	Layout > Configuração da página > Quebras
+	Chapter 7	Capítulo 7
+	Turn pages sideways	Virar páginas na horizontal
+	Orientation > Landscape	Orientação > Paisagem
+	Layout > Page Setup	Layout > Configuração da página
+	Shrink spacing slightly to fit onto one fewer page	Reduzir levemente o espaçamento para caber em uma página a menos
+	Fit One Page	Caber em uma página
+	Show numbers beside every line	Mostrar números ao lado de cada linha
+	Line Numbers	Números de linha
+	Split long words at line endings	Dividir palavras longas no fim das linhas
+	Hyphenation	Hifenização
+	Control how body text flows around an image	Controlar como o texto flui ao redor de uma imagem
+	Wrap Text	Quebrar texto
+	Layout > Arrange	Layout > Organizar
+	Put pale text such as DRAFT behind every page	Colocar texto claro como RASCUNHO atrás de cada página
+	Watermark	Marca-d'água
+	Design > Page Background	Design > Plano de fundo da página
+	Chapter 6	Capítulo 6
+	Change document colors and fonts together	Alterar cores e fontes do documento em conjunto
+	Themes / Style Set	Temas / Conjunto de estilos
+	Design > Document Formatting	Design > Formatação do documento
+	Turn delimited lines into rows and columns	Transformar linhas delimitadas em linhas e colunas
+	Convert Text to Table	Converter texto em tabela
+	Insert > Tables > Table	Inserir > Tabelas > Tabela
+	Add a structured list, cycle or hierarchy graphic	Adicionar um gráfico estruturado de lista, ciclo ou hierarquia
+	Diagram	Diagrama
+	Insert > Illustrations	Inserir > Ilustrações
+	Chapter 12	Capítulo 12
+	Add a stylized display heading with effects	Adicionar um título estilizado com efeitos
+	Decorative Text	Texto decorativo
+	Insert > Text	Inserir > Texto
+	Make the opening letter of a paragraph three lines tall	Deixar a primeira letra de um parágrafo com três linhas de altura
+	Drop Cap	Capitular
+	Insert dynamic dates, page numbers or reusable snippets	Inserir datas dinâmicas, números de página ou trechos reutilizáveis
+	Quick Parts / Field	Partes rápidas / Campo
+	Build a mathematical formula	Montar uma fórmula matemática
+	Turn hand-drawn strokes into clean geometry	Transformar traços feitos à mão em formas geométricas limpas
+	Ink to Shape	Tinta para forma
+	Draw > Convert	Desenhar > Converter
+	References, mailings, review and views	Referências, correspondências, revisão e exibições
+	Use this table for long-document navigation, form letters, reviewing edits and reading views.	Use esta tabela para navegação em documentos longos, cartas modelo, revisão de edições e modos de leitura.
+	Build an automatic list of headings and page numbers	Criar uma lista automática de títulos e números de página
+	Table of Contents	Sumário
+	References > Table of Contents	Referências > Sumário
+	Chapter 8	Capítulo 8
+	Place a note at the bottom of the current page	Colocar uma nota na parte inferior da página atual
+	Place a note at the end of the document	Colocar uma nota no fim do documento
+	Add a numbered label to a figure, table or equation	Adicionar um rótulo numerado a uma figura, tabela ou equação
+	Insert Caption	Inserir legenda
+	References > Captions	Referências > Legendas
+	Build an alphabetical keyword list at the back	Criar uma lista alfabética de palavras-chave no final
+	Insert Index	Inserir índice
+	Build a legal source list of cases and statutes	Criar uma lista jurídica de casos e leis
+	Insert Table of Authorities	Inserir índice de autoridades
+	Generate personalized letters from a table of recipients	Gerar cartas personalizadas a partir de uma tabela de destinatários
+	Start Mail Merge	Iniciar mala direta
+	Chapter 9	Capítulo 9
+	Insert conditional text inside a mail merge	Inserir texto condicional dentro de uma mala direta
+	Rules	Regras
+	Leave a review note in the margin	Deixar uma anotação de revisão na margem
+	Chapter 10	Capítulo 10
+	Record every insertion and deletion for approval	Registrar cada inserção e exclusão para aprovação
+	Show every difference between two files	Mostrar cada diferença entre dois arquivos
+	Compare	Comparar
+	Review > Compare	Revisão > Comparar
+	Lock parts of a document or allow comments only	Bloquear partes de um documento ou permitir apenas comentários
+	Restrict Editing	Restringir edição
+	Review > Protect	Revisão > Proteger
+	Check headings, tables and alt text for screen readers	Verificar títulos, tabelas e texto alternativo para leitores de tela
+	Check Accessibility	Verificar acessibilidade
+	Review > Accessibility	Revisão > Acessibilidade
+	Read without editing toolbars in clean columns	Ler sem barras de edição em colunas limpas
+	Read Mode	Modo de leitura
+	Chapter 11	Capítulo 11
+	Hide all toolbars while writing	Ocultar todas as barras de ferramentas enquanto você escreve
+	Focus	Foco
+	View > Immersive	Exibir > Imersivo
+	Switch the interface or page to a dark color scheme	Mudar a interface ou a página para um esquema de cores escuro
+	Switch Modes / Interface Theme	Alternar modos / Tema da interface
+	View > Dark Mode	Exibir > Modo escuro
+	Reorganize headings in a collapsible tree	Reorganizar títulos em uma árvore recolhível
+	Outline / Outlining	Estrutura de tópicos
+	View two scroll positions in the same file at once	Ver duas posições de rolagem no mesmo arquivo ao mesmo tempo
+	Glossary	Glossário
+	This glossary explains the core document, formatting and open-source terms used across the book.	Este glossário explica os principais termos de documentos, formatação e código aberto usados ao longo do livro.
+	A–D	A–D
+	Term	Termo
+	Meaning	Significado
+	Accessibility	Acessibilidade
+	Design practices and checks that make a document usable with screen readers and keyboard navigation, such as heading hierarchy, table headers and alternative text.	Práticas de design e verificações que tornam um documento utilizável com leitores de tela e navegação por teclado, como hierarquia de títulos, cabeçalhos de tabela e texto alternativo.
+	Alpha version	Versão alfa
+	An early development release whose main features already work, while layout fidelity, stability and file-format round trips are still being completed.	Uma versão inicial de desenvolvimento cujos recursos principais já funcionam, enquanto a fidelidade de layout, a estabilidade e a preservação de formatos ainda estão sendo concluídas.
+	Alt text	Texto alternativo
+	A short written description attached to a picture, shape or chart so assistive tools can read what the visual shows.	Uma breve descrição escrita anexada a uma imagem, forma ou gráfico para que ferramentas assistivas possam ler o que o elemento visual mostra.
+	Anchor	Âncora
+	The paragraph attachment point of a floating picture, shape or text box, shown as a small anchor mark when formatting marks are visible.	O ponto de fixação no parágrafo de uma imagem, forma ou caixa de texto flutuante, mostrado como uma pequena marca de âncora quando as marcas de formatação estão visíveis.
+	AutoCorrect	Autocorreção
+	Automatic replacement of common typos, fractions, dashes and straight quotes as you type.	Substituição automática de erros comuns de digitação, frações, travessões e aspas retas enquanto você digita.
+	AutoSave	Salvamento automático
+	Automatic saving of changes to an existing saved `.docx` file at short intervals while you work.	Gravação automática das alterações em um arquivo `.docx` já salvo em intervalos curtos enquanto você trabalha.
+	Backstage	Backstage
+	The full-window **File** view containing **Home**, **New**, **Open**, **Info**, **Save**, **Save As**, **Recover**, **Print**, **Export** and **Options**.	A exibição em janela inteira de **Arquivo** que contém **Início**, **Novo**, **Abrir**, **Informações**, **Salvar**, **Salvar como**, **Recuperar**, **Imprimir**, **Exportar** e **Opções**.
+	Bibliography	Bibliografia
+	A formatted reference list generated from the document's saved citation sources.	Uma lista de referências formatada e gerada a partir das fontes de citação salvas no documento.
+	A named, invisible marker at a location or selection in a document that links and cross-references can jump to.	Uma marca invisível e nomeada em um ponto ou seleção do documento para onde links e referências cruzadas podem saltar.
+	Caption	Legenda
+	A numbered label placed above or below a picture, table or equation, tracked by WordCraft so numbers update automatically.	Um rótulo numerado colocado acima ou abaixo de uma imagem, tabela ou equação, controlado pelo WordCraft para que os números se atualizem automaticamente.
+	Caret	Cursor de texto
+	The blinking vertical bar that marks where typed text, breaks or pasted objects enter the document.	A barra vertical piscante que indica onde o texto digitado, as quebras ou os objetos colados entram no documento.
+	Clean-room development	Desenvolvimento clean-room
+	Building compatible software strictly from public specifications, public documentation and observed behavior, without copying another product's code, assets or text.	Construir software compatível apenas a partir de especificações públicas, documentação pública e comportamento observado, sem copiar código, recursos visuais ou textos de outro produto.
+	Column break	Quebra de coluna
+	A break that pushes following text to the top of the next newspaper column on the page.	Uma quebra que empurra o texto seguinte para o topo da próxima coluna da página.
+	Contextual tab	Guia contextual
+	A ribbon tab—such as **Table Design**, **Picture Format**, **Shape Format**, **Diagram Design**, **Equation** or **Chart Design**—that appears only when a matching object is selected.	Uma guia da faixa de opções — como **Design da tabela**, **Formato de imagem**, **Formato de forma**, **Design de diagrama**, **Equação** ou **Design do gráfico** — que aparece apenas quando um objeto correspondente está selecionado.
+	Cross-reference	Referência cruzada
+	A dynamic field pointing to a heading, bookmark, footnote or caption that updates its label or page number when the document changes.	Um campo dinâmico que aponta para um título, indicador, nota de rodapé ou legenda e atualiza o rótulo ou o número da página quando o documento muda.
+	Direct formatting	Formatação direta
+	Formatting applied directly to selected text or paragraphs (such as bold or manual spacing) on top of a named style.	Formatação aplicada diretamente a um texto ou parágrafo selecionado (como negrito ou espaçamento manual) por cima de um estilo nomeado.
+	.docx	.docx
+	WordCraft's primary document file format, based on the Open XML (OOXML) zipped XML standard.	O formato principal de arquivo de documento do WordCraft, baseado no padrão XML compactado Open XML (OOXML).
+	Drop cap	Capitular
+	A large decorative initial letter at the start of a paragraph that drops across two or more lines of body text.	Uma grande letra inicial decorativa no começo de um parágrafo que ocupa duas ou mais linhas do corpo do texto.
+	E–L	E–L
+	Endnote	Nota de fim
+	A reference note placed at the end of a section or at the end of the document, linked by a superscript mark in the body text.	Uma nota de referência colocada ao final de uma seção ou ao final do documento, ligada por uma marca sobrescrita no corpo do texto.
+	A placeholder that WordCraft fills automatically—such as page numbers, dates, tables of contents, cross-references or mail-merge values.	Um marcador que o WordCraft preenche automaticamente — como números de página, datas, sumários, referências cruzadas ou valores de mala direta.
+	Field code	Código de campo
+	The underlying instruction inside a field (for example `PAGE` or `TOC`), revealed in place of the result with `Alt+F9` or `Shift+F9`.	A instrução interna de um campo (por exemplo, `PAGE` ou `TOC`), exibida no lugar do resultado com `Alt+F9` ou `Shift+F9`.
+	Focus mode	Modo foco
+	A distraction-free view (**View** > **Immersive** > **Focus**) that hides the ribbon and panels around the page.	Uma exibição sem distrações (**Exibir** > **Imersivo** > **Foco**) que oculta a faixa de opções e os painéis ao redor da página.
+	Footer	Rodapé
+	A repeating content area in the bottom margin of pages in a section, often holding page numbers or document titles.	Uma área de conteúdo repetida na margem inferior das páginas de uma seção, frequentemente usada para números de página ou títulos do documento.
+	Footnote	Nota de rodapé
+	A reference note placed at the bottom of the page where its superscript mark appears.	Uma nota de referência colocada na parte inferior da página onde aparece sua marca sobrescrita.
+	A tool (**Home** > **Clipboard**) that copies character or paragraph formatting from one place and applies it to another without changing the words.	Uma ferramenta (**Início** > **Área de transferência**) que copia a formatação de caractere ou parágrafo de um lugar e a aplica em outro sem alterar as palavras.
+	Formatting marks	Marcas de formatação
+	Non-printing symbols—such as spaces (`·`), tabs (`→`) and paragraph marks (`¶`)—toggled with **Show/Hide ¶** (`Ctrl+Shift+8`).	Símbolos não imprimíveis — como espaços (`·`), tabulações (`→`) e marcas de parágrafo (`¶`) — alternados com **Mostrar tudo ¶** (`Ctrl+Shift+8`).
+	Hanging indent	Recuo deslocado
+	A paragraph indent where the first line stays at the left margin while wrapped lines below it are indented.	Um recuo de parágrafo em que a primeira linha permanece na margem esquerda enquanto as linhas seguintes ficam recuadas.
+	Header	Cabeçalho
+	A repeating content area in the top margin of pages in a section.	Uma área de conteúdo repetida na margem superior das páginas de uma seção.
+	Automatic splitting of long words across line endings with hyphens to keep right margins and justified columns even.	Divisão automática de palavras longas no fim das linhas com hífens para manter as margens direitas e colunas justificadas mais uniformes.
+	IME (Input Method Editor)	IME (Editor de método de entrada)
+	An operating-system input layer used to compose accented characters, CJK scripts and dead-key sequences before committing them to the page.	Uma camada de entrada do sistema operacional usada para compor caracteres acentuados, escritas CJK e sequências com teclas mortas antes de enviá-las para a página.
+	Indent	Recuo
+	The horizontal distance pushing a paragraph's left, right or first line inward from the page margin.	A distância horizontal que empurra a borda esquerda, direita ou a primeira linha de um parágrafo para dentro a partir da margem da página.
+	Index	Índice
+	An alphabetical list of marked keywords and their page numbers, placed at the end of a book or manual.	Uma lista alfabética de palavras-chave marcadas com seus números de página, colocada no fim de um livro ou manual.
+	Justification	Alinhamento
+	Paragraph alignment (**Justify**, `Ctrl+J`) that stretches spaces between words so both left and right edges align with the margins.	Alinhamento de parágrafo (**Justificar**, `Ctrl+J`) que estica os espaços entre palavras para alinhar as bordas esquerda e direita às margens.
+	M–P	M–P
+	Mail merge	Mala direta
+	Combining a template document with a tabular recipient list (`.csv`, `.tsv`, `.xlsx` or `.ods`) to produce personalized letters, directories or labels.	Combinação de um documento modelo com uma lista tabular de destinatários (`.csv`, `.tsv`, `.xlsx` ou `.ods`) para gerar cartas personalizadas, diretórios ou etiquetas.
+	Margin	Margem
+	The blank space between the edge of the paper and the text area on top, bottom, left and right.	O espaço em branco entre a borda do papel e a área de texto nas partes superior, inferior, esquerda e direita.
+	Markdown (`.md`)	Markdown (`.md`)
+	A lightweight plain-text markup format that WordCraft can open, edit in **Markdown Source** view and export.	Um formato leve de marcação em texto simples que o WordCraft pode abrir, editar na exibição **Código Markdown** e exportar.
+	MCP (Model Context Protocol)	MCP (Model Context Protocol)
+	An open protocol over `stdio` that lets external AI assistants call WordCraft's commands within configured read and write folder boundaries.	Um protocolo aberto via `stdio` que permite a assistentes de IA externos chamar comandos do WordCraft dentro de limites configurados de pastas de leitura e escrita.
+	Multilevel list	Lista de vários níveis
+	A numbered or bulleted list with nested sublevels such as `1.`, `1.1.` and `1.1.1.`.	Uma lista numerada ou com marcadores que possui subníveis aninhados, como `1.`, `1.1.` e `1.1.1.`.
+	Nonbreaking hyphen	Hífen inquebrável
+	A hyphen (`Ctrl+Shift+-`) that keeps both sides of a hyphenated compound together instead of wrapping at a line end.	Um hífen (`Ctrl+Shift+-`) que mantém juntos os dois lados de uma palavra composta em vez de quebrar no fim da linha.
+	Nonbreaking space	Espaço inquebrável
+	A space (`Ctrl+Shift+Space`) that prevents WordCraft from breaking a line between two words, such as a number and its unit.	Um espaço (`Ctrl+Shift+Space`) que impede o WordCraft de quebrar uma linha entre duas palavras, como um número e sua unidade.
+	ODT	ODT
+	OpenDocument Text (`.odt`), an open XML document format supported by WordCraft for opening and saving.	OpenDocument Text (`.odt`), um formato aberto de documento XML suportado pelo WordCraft para abrir e salvar.
+	Open source	Código aberto
+	Software whose source code is published under a license allowing anyone to read, modify and redistribute it within the license terms.	Software cujo código-fonte é publicado sob uma licença que permite a qualquer pessoa ler, modificar e redistribuir dentro dos termos da licença.
+	Orientation	Orientação
+	Page direction: **Portrait** (taller than wide) or **Landscape** (wider than tall).	Direção da página: **Retrato** (mais alta do que larga) ou **Paisagem** (mais larga do que alta).
+	Outline view	Exibição Estrutura de tópicos
+	A structural view (**Ctrl+Alt+O**) showing headings as a collapsible hierarchy so sections can be promoted, demoted or reordered.	Uma exibição estrutural (**Ctrl+Alt+O**) que mostra os títulos como uma hierarquia recolhível para promover, rebaixar ou reordenar seções.
+	Overtype mode	Modo sobrescrever
+	An editing mode where newly typed characters overwrite existing characters to the right of the caret instead of pushing them forward.	Um modo de edição no qual os caracteres recém-digitados sobrescrevem os caracteres à direita do cursor em vez de empurrá-los para a frente.
+	Page break	Quebra de página
+	A manual break (`Ctrl+Enter`) that ends the current page at the caret and starts the next page.	Uma quebra manual (`Ctrl+Enter`) que encerra a página atual na posição do cursor e inicia a próxima página.
+	Paragraph mark (`¶`)	Marca de parágrafo (`¶`)
+	Also called a pilcrow; the invisible character at the end of a paragraph that stores its paragraph formatting.	Também chamada de pé-de-mosca ou pilcrow; o caractere invisível ao final de um parágrafo que armazena a formatação dele.
+	PDF	PDF
+	Portable Document Format, an output format for sharing fixed-layout pages with selectable text, links and bookmarks.	Portable Document Format, um formato de saída para compartilhar páginas com layout fixo, texto selecionável, links e indicadores.
+	Point (`pt`)	Ponto (`pt`)
+	The standard typographic unit used for font sizes, spacing and borders, equal to 1/72 of an inch.	A unidade tipográfica padrão usada para tamanhos de fonte, espaçamentos e bordas, equivalente a 1/72 de polegada.
+	The default editing view (`Ctrl+Alt+P`) showing exact pages, margins, headers, footers and breaks as they print.	A exibição padrão de edição (`Ctrl+Alt+P`) que mostra as páginas, margens, cabeçalhos, rodapés e quebras exatamente como serão impressos.
+	Print Markup	Imprimir marcação
+	A Print and PDF option that includes comment balloons and tracked-change bars alongside each exported page.	Uma opção de Impressão e PDF que inclui balões de comentário e barras de alterações controladas ao lado de cada página exportada.
+	Proofing language	Idioma de revisão
+	The language assigned to a run of text so spellchecking, grammar checks and hyphenation apply the right rules and dictionaries.	O idioma atribuído a um trecho de texto para que a verificação ortográfica, gramatical e a hifenização apliquem as regras e os dicionários corretos.
+	R–Z	R–Z
+	A reading view that hides editing controls and flows text into clean, adjustable columns.	Uma exibição de leitura que oculta os controles de edição e organiza o texto em colunas limpas e ajustáveis.
+	Recovery copy	Cópia de recuperação
+	A periodic snapshot of unsaved changes stored locally by WordCraft (for non-password documents) so work can be restored after an unexpected close.	Uma cópia periódica de alterações não salvas guardada localmente pelo WordCraft (em documentos sem senha) para recuperar o trabalho após um fechamento inesperado.
+	Protection settings (**Review** > **Protect**) that lock parts of a document or limit edits to comments, tracked changes or read-only viewing.	Configurações de proteção (**Revisão** > **Proteger**) que bloqueiam partes de um documento ou limitam edições a comentários, alterações controladas ou leitura.
+	Ribbon	Faixa de Opções
+	The strip of tabbed toolbars across the top of the WordCraft window, organized into tabs and named command groups.	A faixa de barras de ferramentas em guias na parte superior da janela do WordCraft, organizada em guias e grupos nomeados de comandos.
+	RTF	RTF
+	Rich Text Format (`.rtf`), a portable formatted-text file format supported for opening and saving.	Rich Text Format (`.rtf`), um formato portátil de texto formatado suportado para abrir e salvar.
+	Ruler	Régua
+	The horizontal and vertical measurement bars beside the page used to inspect margins, drag indents and place tab stops.	As barras de medição horizontal e vertical ao lado da página usadas para conferir margens, arrastar recuos e posicionar paradas de tabulação.
+	Section	Seção
+	A division of a document that carries its own page setup—paper size, orientation, margins, columns, line numbers and headers or footers.	Uma divisão do documento que carrega sua própria configuração de página — tamanho do papel, orientação, margens, colunas, números de linha e cabeçalhos ou rodapés.
+	Selection bar	Barra de seleção
+	The narrow invisible strip inside the left margin where clicking selects whole lines, paragraphs or the entire document.	A faixa estreita e invisível dentro da margem esquerda onde clicar seleciona linhas inteiras, parágrafos ou o documento todo.
+	Source code	Código-fonte
+	The human-readable program instructions—written in Rust for WordCraft—that are compiled into the application.	As instruções legíveis do programa — escritas em Rust no caso do WordCraft — que são compiladas no aplicativo.
+	A cumulative cut buffer (`Ctrl+F3` to cut and append, `Ctrl+Shift+F3` to insert and clear) for gathering several fragments and pasting them together.	Um buffer cumulativo de recorte (`Ctrl+F3` para recortar e anexar, `Ctrl+Shift+F3` para inserir e limpar) para reunir vários trechos e colá-los juntos.
+	Split window	Janela dividida
+	A view mode (`Ctrl+Alt+S`) that divides the document canvas into two independently scrolling panes.	Um modo de exibição (`Ctrl+Alt+S`) que divide a área do documento em dois painéis com rolagem independente.
+	Style	Estilo
+	A named bundle of character and paragraph settings—such as **Normal** or **Heading 1**—that updates every matching paragraph at once when modified.	Um conjunto nomeado de configurações de caractere e parágrafo — como **Normal** ou **Título 1** — que atualiza todos os parágrafos correspondentes de uma vez quando modificado.
+	Style set	Conjunto de estilos
+	A coordinated collection of heading, title and body styles chosen from **Design** > **Document Formatting**.	Uma coleção coordenada de estilos de título, subtítulo e corpo escolhida em **Design** > **Formatação do documento**.
+	Table of authorities	Índice de autoridades
+	A reference list of legal cases, statutes and rules cited in a brief, built from marked citations.	Uma lista de referência de processos, leis e normas citados em uma peça jurídica, montada a partir de citações marcadas.
+	Table of contents	Sumário
+	An automatically generated list of headings and their page numbers inserted at the front of a document.	Uma lista gerada automaticamente com os títulos e seus números de página, inserida no início do documento.
+	Template	Modelo
+	A starter document with preconfigured styles, page setup and boilerplate used to create fresh documents without altering the original.	Um documento inicial com estilos, configuração de página e texto-base prontos, usado para criar novos documentos sem alterar o original.
+	Theme	Tema
+	A coordinated palette of colors and pair of heading/body fonts applied across the whole document from **Design** > **Document Formatting**.	Uma paleta coordenada de cores e um par de fontes de título e corpo aplicados a todo o documento em **Design** > **Formatação do documento**.
+	A review mode (`Ctrl+Shift+E`) that records insertions, deletions and formatting edits by author so each change can be accepted or rejected.	Um modo de revisão (`Ctrl+Shift+E`) que registra inserções, exclusões e edições de formatação por autor para que cada alteração possa ser aceita ou rejeitada.
+	Unicode	Unicode
+	The international standard assigning a unique hexadecimal code point to every character; toggled from hex at the caret with `Alt+X`.	O padrão internacional que atribui um código hexadecimal único a cada caractere; alternado a partir do hexadecimal no cursor com `Alt+X`.
+	Pale background text placed behind every page in a section, such as `DRAFT` or `CONFIDENTIAL`.	Texto claro de fundo colocado atrás de cada página de uma seção, como `DRAFT` ou `CONFIDENTIAL`.
+	Widow and orphan control	Controle de linhas órfãs e viúvas
+	A paragraph pagination rule that prevents a single first or last line of a paragraph from sitting alone at the bottom or top of a page.	Uma regra de paginação de parágrafo que impede que uma única primeira ou última linha fique sozinha no fim ou no topo de uma página.
+	Wrap text	Quebra automática de texto
+	Layout settings (**Layout** > **Arrange** > **Wrap Text**) controlling whether body text flows around, above and below, or behind a floating object.	Configurações de layout (**Layout** > **Organizar** > **Quebra automática de texto**) que controlam se o texto flui ao redor, acima e abaixo ou atrás de um objeto flutuante.
+	Summary	Resumo
+	These three appendices work together as a desk reference: **Keyboard shortcuts** lists every built-in key combination in WordCraft, **From the easy name to the name in the app** translates everyday tasks into exact interface labels, and the **Glossary** defines the terms that recur throughout the book.	Estes três apêndices funcionam juntos como um guia de consulta rápida: **Atalhos de teclado** lista todas as combinações integradas do WordCraft, **Do nome simples ao nome no aplicativo** traduz tarefas do dia a dia para os rótulos exatos da interface, e o **Glossário** define os termos que reaparecem ao longo do livro.
