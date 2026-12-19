@@ -7,5 +7,11 @@ One row per figure and per text adapted from someone else.
 | `AGENTS.md` (the `craft-agents` block) | [storytold/craft-contrib](https://github.com/storytold/craft-contrib), `standards/app-agents.md` | ArtCraft's shared rules, copied unchanged |
 | `xtask/tests/fixture/` | Text and images generated for the tool's tests | MIT |
 | `assets/cover.png` | Original stylized WordCraft editorial cover illustration generated for The WordCraft Book | CC BY-SA 4.0 |
+| `chapters/01-open-source/figures/wordcraft-window.png` | Screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
+| `chapters/02-first-steps/figures/start-screen.png` | Screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
+| `chapters/02-first-steps/figures/window-parts.png` | Annotated screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
+| `chapters/02-first-steps/figures/ribbon-home.png` | Screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
+| `chapters/02-first-steps/figures/search-results.png` | Screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
+| `chapters/02-first-steps/figures/first-document.png` | Screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
 
 ArtCraft, WordCraft and the names, logos and icons of the Craft Apps are trademarks of ArtCraft and are not covered by this book's licence.

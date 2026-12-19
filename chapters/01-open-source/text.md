@@ -56,7 +56,7 @@ The documentation site, Craft Wiki, is run by ArtCraft. It has guides for each a
 
 WordCraft is a word processor. It is a program for writing and designing documents. If you have used a modern word processor, it will feel familiar. It has the ribbon (the strip of tools at the top), styles, tables, track changes, references and mail merge [@wiki-wordcraft]. It opens and saves **.docx** files. It runs on Windows, macOS, Linux, FreeBSD and in a web browser.
 
-![The WordCraft window, with the ribbon at the top](missing/wordcraft-window.png "The whole WordCraft 0.21.0 window in the light theme, with the Home tab open over the built-in sample document")
+![The WordCraft window, with the ribbon at the top](figures/wordcraft-window.png "The WordCraft 0.21.0 window in the light theme, with the Home tab open over The Open Studio Handbook sample document")
 
 It also works with other file types. WordCraft opens and saves .odt, .rtf, .html, .md (Markdown), .tex (LaTeX) and .txt files. It opens older .doc files. It exports PDF files with text you can select [@wiki-wordcraft]. Spelling and everything else work offline, and your documents stay on your computer.
 
