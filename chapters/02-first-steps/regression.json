@@ -1,0 +1,219 @@
+{
+  "headings": [
+    "1 First steps",
+    "2 Install and update",
+    "3 Choose where to download",
+    "3 Install with ArtCraft Launcher",
+    "3 Install on Windows",
+    "3 Install on macOS",
+    "3 Install on Linux",
+    "3 Start WordCraft",
+    "3 Update WordCraft",
+    "2 The start screen",
+    "3 Read the start screen",
+    "3 Start a new document",
+    "3 Open a recent document",
+    "3 Open a file from your computer",
+    "3 Move around the File tab",
+    "3 Leave the start screen without a document",
+    "3 Turn the start screen off",
+    "2 A tour of the window",
+    "3 The title bar",
+    "3 The Quick Access Toolbar",
+    "3 The tab strip",
+    "3 The ribbon",
+    "3 The page",
+    "3 The side panes",
+    "3 The status bar",
+    "3 Other ways to see the page",
+    "2 The ribbon",
+    "3 How a ribbon is built",
+    "3 The tabs",
+    "3 Tabs that appear by themselves",
+    "3 Hide the ribbon to get more room",
+    "3 Use the keyboard on the ribbon",
+    "3 Change the ribbon",
+    "2 Search for a command",
+    "3 Find a command by name",
+    "3 Search the text of the document",
+    "3 When the box is hidden",
+    "2 Create and save a first document",
+    "3 Start a blank document",
+    "3 Write a heading",
+    "3 Write a paragraph",
+    "3 Make a list",
+    "3 Change your mind",
+    "3 Save the document as .docx",
+    "3 Save a PDF copy",
+    "3 Check the result",
+    "2 Summary",
+    "2 References"
+  ],
+  "tables": [
+    "9x3",
+    "6x2",
+    "5x2",
+    "6x2",
+    "12x2",
+    "14x3"
+  ],
+  "figures": [],
+  "list_items": 63,
+  "commands": {
+    "edit.goto": {
+      "label": "Go To",
+      "location": "Home › Editing › Find",
+      "shortcut": "Mod+Alt+G / F5"
+    },
+    "edit.redo": {
+      "label": "Redo",
+      "location": "Quick Access Toolbar",
+      "shortcut": "Mod+Y / Mod+Shift+Z"
+    },
+    "edit.undo": {
+      "label": "Undo",
+      "location": "Quick Access Toolbar",
+      "shortcut": "Mod+Z"
+    },
+    "file.autosave": {
+      "label": "AutoSave",
+      "location": "Quick Access Toolbar",
+      "shortcut": ""
+    },
+    "file.close": {
+      "label": "Close",
+      "location": "File",
+      "shortcut": "Mod+W / Mod+F4"
+    },
+    "file.exportPdf": {
+      "label": "Export PDF",
+      "location": "File › Export",
+      "shortcut": ""
+    },
+    "file.new": {
+      "label": "New",
+      "location": "File",
+      "shortcut": "Mod+N"
+    },
+    "file.open": {
+      "label": "Open",
+      "location": "File",
+      "shortcut": "Mod+O / Mod+F12 / Mod+Alt+F2"
+    },
+    "file.print": {
+      "label": "Print",
+      "location": "File",
+      "shortcut": "Mod+P / Mod+Shift+F12 / Mod+F2 / Mod+Alt+I"
+    },
+    "file.rename": {
+      "label": "Rename Document",
+      "location": "File › Info",
+      "shortcut": ""
+    },
+    "file.save": {
+      "label": "Save",
+      "location": "File",
+      "shortcut": "Mod+S / Shift+F12 / Alt+Shift+F2"
+    },
+    "file.saveAs": {
+      "label": "Save As",
+      "location": "File",
+      "shortcut": "F12 / Alt+F2"
+    },
+    "format.bold": {
+      "label": "Bold",
+      "location": "Home › Font",
+      "shortcut": "Mod+B"
+    },
+    "para.bullets": {
+      "label": "Bullets",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+Shift+L"
+    },
+    "para.heading1": {
+      "label": "Heading 1",
+      "location": "Home › Styles",
+      "shortcut": "Mod+Alt+1"
+    },
+    "para.normal": {
+      "label": "Normal Style",
+      "location": "Home › Styles",
+      "shortcut": "Mod+Shift+N"
+    },
+    "review.spelling": {
+      "label": "Spelling & Grammar",
+      "location": "Review › Proofing",
+      "shortcut": "F7 / Alt+F7"
+    },
+    "review.wordCount": {
+      "label": "Word Count",
+      "location": "Review › Proofing",
+      "shortcut": "Mod+Shift+G"
+    },
+    "text.insert": {
+      "label": "Type Text",
+      "location": "Editing",
+      "shortcut": ""
+    },
+    "text.newParagraph": {
+      "label": "New Paragraph",
+      "location": "Editing",
+      "shortcut": "Enter"
+    },
+    "tools.customizeRibbon": {
+      "label": "Customize Ribbon",
+      "location": "File › Options",
+      "shortcut": ""
+    },
+    "tools.search": {
+      "label": "Search",
+      "location": "Title Bar",
+      "shortcut": "Alt+Q"
+    },
+    "view.focus": {
+      "label": "Focus",
+      "location": "View › Immersive",
+      "shortcut": ""
+    },
+    "view.fullScreenView": {
+      "label": "Full Screen View",
+      "location": "View › Immersive",
+      "shortcut": ""
+    },
+    "view.navigationPane": {
+      "label": "Navigation Pane",
+      "location": "View › Show",
+      "shortcut": ""
+    },
+    "view.printLayout": {
+      "label": "Print Layout",
+      "location": "View › Views",
+      "shortcut": "Mod+Alt+P"
+    },
+    "view.readMode": {
+      "label": "Read Mode",
+      "location": "View › Views",
+      "shortcut": ""
+    },
+    "view.ruler": {
+      "label": "Ruler",
+      "location": "View › Show",
+      "shortcut": ""
+    },
+    "view.webLayout": {
+      "label": "Web Layout",
+      "location": "View › Views",
+      "shortcut": ""
+    },
+    "view.zoomIn": {
+      "label": "Zoom In",
+      "location": "View › Zoom",
+      "shortcut": ""
+    },
+    "view.zoomOut": {
+      "label": "Zoom Out",
+      "location": "View › Zoom",
+      "shortcut": ""
+    }
+  }
+}
