@@ -330,9 +330,16 @@ fn reading_mode(edition: &Edition, editions: &[Edition]) -> String {
             "<span class=\"turn\"></span>".to_owned()
         };
         let body_class = if is_cover { "sheet-body cover" } else { "sheet-body" };
+        let foot = if is_cover {
+            String::new()
+        } else {
+            format!(
+                "\n<footer class=\"sheet-foot\"><span>{}</span><span>{n} / {total}</span></footer>",
+                escape(&running_title)
+            )
+        };
         stage.push_str(&format!(
-            "<section class=\"book-page\" id=\"p{n}\">\n{prev}\n<article class=\"sheet\">\n<div class=\"{body_class}\">\n{body}</div>\n<footer class=\"sheet-foot\"><span>{}</span><span>{n} / {total}</span></footer>\n</article>\n{next}\n</section>\n",
-            escape(&running_title)
+            "<section class=\"book-page\" id=\"p{n}\">\n{prev}\n<article class=\"sheet\">\n<div class=\"{body_class}\">\n{body}</div>{foot}\n</article>\n{next}\n</section>\n"
         ));
     }
     let up = if edition.locale.is_some() { "../../" } else { "../" };
@@ -415,9 +422,10 @@ mod tests {
             assert!(portuguese.contains(piece), "{piece}");
         }
         let book_mode = fs::read_to_string(site.join("pt-br/read/index.html")).unwrap();
-        for piece in ["Ler como livro", "id=\"p1\"", "id=\"p2\"", "href=\"index.html#p2\""] {
+        for piece in ["Ler como livro", "id=\"p1\"", "id=\"p2\"", "href=\"index.html#p2\"", "<span>2 / "] {
             assert!(book_mode.contains(piece), "{piece}");
         }
+        assert!(!book_mode.contains("<span>1 / "), "cover page must not show 1 / N footer");
     }
 
     #[test]

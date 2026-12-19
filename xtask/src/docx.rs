@@ -139,6 +139,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         select("MARKER-CONTENTS"),
         command("references.toc", json!({"levels": 2, "title": edition.labels.contents})),
         command("insert.pageNumber", json!({"position": "bottom", "align": "center"})),
+        command("layout.differentFirstPage", json!({"value": true})),
         command("review.language", json!({"lang": edition.language, "scope": "document"})),
         command("references.updateFields", json!({"all": true})),
     ]);
