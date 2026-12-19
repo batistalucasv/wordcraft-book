@@ -78,6 +78,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
     let mut markdown = String::new();
     let mut commands = vec![
         command("file.properties", json!({"title": edition.title, "subject": edition.subtitle})),
+        command("styles.modify", json!({"style": "Normal", "para": {"align": "justify"}})),
         command("styles.modify", json!({"style": "Heading1", "para": {"pageBreakBefore": true}})),
         command("styles.modify", json!({"style": "Heading2", "para": {"spaceBefore": 24}})),
         command("styles.modify", json!({"style": "Heading3", "para": {"spaceBefore": 16}})),
