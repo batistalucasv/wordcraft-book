@@ -1,0 +1,8 @@
+title = "File"
+commands = [
+  "file.new", "file.open", "file.save", "file.saveAs", "file.close", "file.rename",
+  "file.info", "file.properties", "file.encrypt", "file.recover", "file.newFromTemplate",
+  "file.saveTemplate", "file.listTemplates", "file.autosave", "file.print", "file.printPdf",
+  "file.printMarkup", "file.exportPdf", "file.exportPng", "file.options", "file.privacy",
+  "file.privacyOptions", "file.setAuthor",
+]

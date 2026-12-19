@@ -12,6 +12,7 @@ translations = ["pt-br"]
 chapters = [
   "01-open-source",
   "02-first-steps",
+  "03-file",
 ]
 
 # The WordCraft that builds the book. Moving it is a pull request of its own.

@@ -1,0 +1,176 @@
+{
+  "headings": [
+    "1 File",
+    "2 The File page",
+    "2 New documents and templates",
+    "3 Start a new document",
+    "3 Choose a built-in template",
+    "3 Keep your own templates",
+    "3 Change what a blank document starts with",
+    "2 Open and recent files",
+    "3 Open a file",
+    "3 Open a file that has a password",
+    "3 Open a recent file",
+    "2 Save and Save As",
+    "3 Save",
+    "3 Save under a new name or format",
+    "3 Formats that keep your document and formats that do not",
+    "3 AutoSave",
+    "3 Rename a document",
+    "3 Close a document",
+    "2 Recovery",
+    "3 Get your work back",
+    "3 When copies are made and deleted",
+    "3 Documents with a password",
+    "2 Info and protection",
+    "3 Properties and statistics",
+    "3 Protect with a password",
+    "3 Limit editing",
+    "3 Remove your name and dates when you save",
+    "2 Print",
+    "3 The Print page",
+    "3 Print to a PDF file",
+    "3 Print Markup",
+    "2 Export",
+    "3 Save a copy in another format",
+    "3 What each export keeps",
+    "2 Options",
+    "3 General",
+    "3 Display",
+    "3 Proofing",
+    "3 Save",
+    "3 Language",
+    "3 Accessibility",
+    "3 Advanced",
+    "3 Customization and agents",
+    "2 Summary",
+    "2 References"
+  ],
+  "tables": [
+    "6x2",
+    "8x6",
+    "5x2",
+    "8x2",
+    "14x2",
+    "9x2"
+  ],
+  "figures": [],
+  "list_items": 83,
+  "commands": {
+    "file.autosave": {
+      "label": "AutoSave",
+      "location": "Quick Access Toolbar",
+      "shortcut": ""
+    },
+    "file.close": {
+      "label": "Close",
+      "location": "File",
+      "shortcut": "Mod+W / Mod+F4"
+    },
+    "file.encrypt": {
+      "label": "Encrypt with Password",
+      "location": "File › Info › Protect Document",
+      "shortcut": ""
+    },
+    "file.exportPdf": {
+      "label": "Export PDF",
+      "location": "File › Export",
+      "shortcut": ""
+    },
+    "file.exportPng": {
+      "label": "Export Page as PNG",
+      "location": "File › Export",
+      "shortcut": ""
+    },
+    "file.info": {
+      "label": "Info",
+      "location": "File",
+      "shortcut": ""
+    },
+    "file.listTemplates": {
+      "label": "Personal Templates",
+      "location": "File › New",
+      "shortcut": ""
+    },
+    "file.new": {
+      "label": "New",
+      "location": "File",
+      "shortcut": "Mod+N"
+    },
+    "file.newFromTemplate": {
+      "label": "New from Template",
+      "location": "File › New",
+      "shortcut": ""
+    },
+    "file.open": {
+      "label": "Open",
+      "location": "File",
+      "shortcut": "Mod+O / Mod+F12 / Mod+Alt+F2"
+    },
+    "file.options": {
+      "label": "Options",
+      "location": "File",
+      "shortcut": ""
+    },
+    "file.print": {
+      "label": "Print",
+      "location": "File",
+      "shortcut": "Mod+P / Mod+Shift+F12 / Mod+F2 / Mod+Alt+I"
+    },
+    "file.printMarkup": {
+      "label": "Print Markup",
+      "location": "File › Print",
+      "shortcut": ""
+    },
+    "file.printPdf": {
+      "label": "Print to PDF",
+      "location": "File › Print",
+      "shortcut": ""
+    },
+    "file.privacy": {
+      "label": "Privacy Settings",
+      "location": "File › Options › Save",
+      "shortcut": ""
+    },
+    "file.privacyOptions": {
+      "label": "Privacy Options",
+      "location": "File › Options › Save",
+      "shortcut": ""
+    },
+    "file.properties": {
+      "label": "Properties",
+      "location": "File › Info",
+      "shortcut": ""
+    },
+    "file.recover": {
+      "label": "Recover Unsaved Documents",
+      "location": "File › Info",
+      "shortcut": ""
+    },
+    "file.rename": {
+      "label": "Rename Document",
+      "location": "File › Info",
+      "shortcut": ""
+    },
+    "file.save": {
+      "label": "Save",
+      "location": "File",
+      "shortcut": "Mod+S / Shift+F12 / Alt+Shift+F2"
+    },
+    "file.saveAs": {
+      "label": "Save As",
+      "location": "File",
+      "shortcut": "F12 / Alt+F2"
+    },
+    "file.saveTemplate": {
+      "label": "Save as Template",
+      "location": "File › Save As",
+      "shortcut": ""
+    },
+    "file.setAuthor": {
+      "label": "User Name",
+      "location": "File › Options › General",
+      "shortcut": ""
+    }
+  }
+}
