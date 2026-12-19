@@ -198,6 +198,13 @@ mod tests {
         assert!(blocks
             .iter()
             .any(|b| b["style"] == "TOC1" && b["text"].as_str().is_some_and(|t| t.starts_with("Second chapter"))));
+
+        // Partly translated: `build` itself checks that the translated and the English text are all there.
+        let docx = build(&Edition::translated(&book, "pt-br").unwrap(), &wordcraft, &dist).unwrap();
+        let text = wordcraft.run(&["text", &docx.to_string_lossy()]).unwrap();
+        for piece in ["Sumário", "Primeiro capítulo", "Figura 1", "Second chapter"] {
+            assert!(text.contains(piece), "{piece}");
+        }
     }
 
     #[test]

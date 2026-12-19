@@ -2,6 +2,7 @@
 
 use crate::{
     book::{Book, Chapter, Reference},
+    i18n::{self, Catalog},
     text,
 };
 use std::path::PathBuf;
@@ -13,6 +14,9 @@ pub struct Labels {
     pub accessed: String,
     pub figure: String,
 }
+
+/// The English of `Labels`.
+pub const WORDS: [&str; 4] = ["Contents", "References", "Accessed", "Figure"];
 
 pub struct Edition {
     pub title: String,
@@ -34,20 +38,38 @@ pub struct EditionChapter {
 
 impl Edition {
     pub fn english(book: &Book) -> Result<Edition, String> {
+        Edition::new(book, None)
+    }
+
+    pub fn translated(book: &Book, locale: &str) -> Result<Edition, String> {
+        Edition::new(book, Some(locale))
+    }
+
+    fn new(book: &Book, locale: Option<&str>) -> Result<Edition, String> {
+        let catalog = locale.map_or_else(|| Ok(Catalog::default()), |l| Catalog::load(&i18n::book_catalog(book, l)))?;
+        let word = |english: &str| catalog.get(english).to_owned();
         let labels = Labels {
-            contents: "Contents".to_owned(),
-            references: "References".to_owned(),
-            accessed: "Accessed".to_owned(),
-            figure: "Figure".to_owned(),
+            contents: word("Contents"),
+            references: word("References"),
+            accessed: word("Accessed"),
+            figure: word("Figure"),
         };
+        let mut chapters = Vec::new();
+        for c in &book.chapters {
+            let source = match locale.map(|l| i18n::chapter_catalog(c, l)).filter(|path| path.exists()) {
+                Some(path) => Catalog::load(&path)?.translate(&c.text),
+                None => c.text.clone(),
+            };
+            chapters.push(chapter(c, &source, &labels)?);
+        }
         Ok(Edition {
-            title: book.config.title.clone(),
-            subtitle: book.config.subtitle.clone(),
-            credit: book.config.credit.clone(),
-            language: "en-US".to_owned(),
-            file_name: "wordcraft-book".to_owned(),
-            chapters: book.chapters.iter().map(|c| chapter(c, &c.text, &labels)).collect::<Result<_, _>>()?,
+            title: word(&book.config.title),
+            subtitle: word(&book.config.subtitle),
+            credit: word(&book.config.credit),
+            language: catalog.id("language.tag").unwrap_or("en-US").to_owned(),
+            file_name: locale.map_or_else(|| "wordcraft-book".to_owned(), |l| format!("wordcraft-book.{l}")),
             labels,
+            chapters,
         })
     }
 }

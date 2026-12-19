@@ -75,6 +75,43 @@ pub fn visible(text: &str) -> String {
     one_spaced(&seen.replace(['*', '`'], ""))
 }
 
+/// Rewrites each unit of translatable text and keeps everything around it. A unit is a line's text without its block
+/// mark, a table cell, or a figure's caption or alt text.
+pub fn map_units(markdown: &str, mut change: impl FnMut(&str) -> String) -> String {
+    let mut out = String::with_capacity(markdown.len());
+    for line in markdown.lines() {
+        if line.is_empty() || is_table_rule(line) {
+            out.push_str(line);
+        } else if line.starts_with('|') {
+            let row: Vec<String> = cells(line)
+                .into_iter()
+                .map(|c| if c.is_empty() { String::new() } else { change(c) })
+                .collect();
+            out.push_str(&format!("| {} |", row.join(" | ")));
+        } else if let Some(Figure { caption, file, alt }) = figure(line) {
+            out.push_str(&format!("![{}]({file} \"{}\")", change(caption), change(alt)));
+        } else {
+            let (mark, body) = split_mark(line);
+            out.push_str(mark);
+            out.push_str(&change(body));
+        }
+        out.push('\n');
+    }
+    out
+}
+
+/// The units of a text, in order, each once.
+pub fn units(markdown: &str) -> Vec<String> {
+    let mut units: Vec<String> = Vec::new();
+    map_units(markdown, |unit| {
+        if !units.iter().any(|u| u == unit) {
+            units.push(unit.to_owned());
+        }
+        String::new()
+    });
+    units
+}
+
 pub fn one_spaced(text: &str) -> String {
     text.split_whitespace().collect::<Vec<_>>().join(" ")
 }

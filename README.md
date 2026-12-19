@@ -14,6 +14,7 @@ One step at a time. Each step is an issue and a pull request: first the rules, t
 |---|---|
 | `AGENTS.md` | The rules: ArtCraft's shared ones, then this book's |
 | `book.toml` | Title, chapter order and the pinned WordCraft version |
+| `i18n/` | Translations of the book's own words |
 | `xtask/` | The tool that checks and builds the book |
 | `chapters/<chapter>/` | One folder per chapter, like a crate; each arrives with its own pull request |
 
@@ -30,6 +31,17 @@ cargo xtask ci       # everything CI runs
 ```
 
 CI attaches the docx and the PDF to each run.
+
+## Translate
+
+English is the source. Each chapter has one catalog per language, `chapters/<chapter>/i18n/<locale>.tsv`, in the format of ArtCraft's craft-i18n: `context<TAB>English<TAB>translation`, with one paragraph, heading, list item, table cell, caption or alt text per row. `i18n/<locale>.tsv` holds the book's own words, such as the title.
+
+- A row that starts with `#` is not translated yet. Delete the `#` and type the translation after the last tab.
+- Anything missing shows in English, so a partial translation still builds.
+- When the English changes, `cargo xtask i18n --update` adds the new text as untranslated and keeps the old row as `#~`, to copy from.
+- Keep links and citations such as `[@osi-osd]`. CI checks them.
+- `cargo xtask i18n` shows how much is done.
+- To add a language, add its locale to `translations` in `book.toml`, copy `i18n/pt-br.tsv` to `i18n/<locale>.tsv` and translate it, then run `cargo xtask i18n --update`.
 
 ## Licence
 

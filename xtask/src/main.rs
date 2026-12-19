@@ -4,6 +4,7 @@ mod book;
 mod check;
 mod docx;
 mod edition;
+mod i18n;
 mod regression;
 mod text;
 
@@ -17,7 +18,9 @@ use std::{
 const USAGE: &str = "cargo xtask <command>
 
   check   look for defects in the sources
-  build   make the docx and the PDF in dist/ with WordCraft
+  build   make the docx and the PDF in dist/ with WordCraft, in every language
+  i18n [--update]
+          show translation progress, or bring the catalogs up to date with the English text
   regression [--update]
           build, then compare with each chapter's regression.json, or write it
   ci      format, lints, tests, check, build and regression: what CI runs";
@@ -38,6 +41,11 @@ fn run() -> Result<(), String> {
     match args.iter().map(String::as_str).collect::<Vec<_>>()[..] {
         ["check"] => check(root),
         ["build"] => build(root).map(|_| ()),
+        ["i18n"] => i18n_progress(root),
+        ["i18n", "--update"] => {
+            i18n::update(&Book::load(root)?)?;
+            i18n_progress(root)
+        }
         ["regression"] => regression(root, false),
         ["regression", "--update"] => regression(root, true),
         ["ci"] => {
@@ -85,8 +93,16 @@ fn build(root: &Path) -> Result<Option<Built>, String> {
         println!("build: the book has no chapters yet, so nothing was built");
         return Ok(None);
     }
-    let docx = docx::build(&Edition::english(&book)?, &wordcraft, &root.join("dist"))?;
+    let dist = root.join("dist");
+    // Regression reads the English book: a translation has the same shape.
+    let docx = docx::build(&Edition::english(&book)?, &wordcraft, &dist)?;
     println!("build: {}", docx.display());
+    for locale in &book.config.translations {
+        println!(
+            "build: {}",
+            docx::build(&Edition::translated(&book, locale)?, &wordcraft, &dist)?.display()
+        );
+    }
     Ok(Some(Built { book, wordcraft, docx }))
 }
 
@@ -110,4 +126,11 @@ fn regression(root: &Path, update: bool) -> Result<(), String> {
             changes.join("\n")
         ))
     }
+}
+
+fn i18n_progress(root: &Path) -> Result<(), String> {
+    for line in i18n::progress(&Book::load(root)?)? {
+        println!("{line}");
+    }
+    Ok(())
 }
