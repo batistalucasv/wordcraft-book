@@ -444,6 +444,8 @@ Keep with next, Keep lines together and Page break before are also commands of t
 
 Press **OK** to apply every change you made as one step, which one Undo reverses. If the settings can't be applied, the window stays open and tells you why.
 
+**Set As Default** is a button at the bottom of the window. It does not change the selected paragraphs. It makes the settings in the window the default paragraph formatting of the document, so every paragraph that does not set its own spacing, alignment or indents uses them.
+
 ### Clean up empty lines and spaces
 
 The *Paragraph Tools* button sits in a small group of its own, to the right of the Paragraph group. Its job is to fix the problems this topic describes. Its menu works on the selected paragraphs, with three rows that work on the whole document.
