@@ -1,6 +1,6 @@
 # The WordCraft Book
 
-A book that explains [WordCraft](https://github.com/storytold/wordcraft), feature by feature, to the people who use it. It is written in English, made to be translated, and WordCraft itself will build it as a `.docx`.
+A book that explains [WordCraft](https://github.com/storytold/wordcraft), feature by feature, to the people who use it. It is written in English, made to be translated, and WordCraft itself builds it as a `.docx`.
 
 Private and in progress. This is not an official ArtCraft publication.
 
@@ -14,12 +14,20 @@ One step at a time. Each step is an issue and a pull request: first the rules, t
 |---|---|
 | `AGENTS.md` | The rules: ArtCraft's shared ones, then this book's |
 | `book.toml` | Title, chapter order and the pinned WordCraft version |
-| `xtask/` | The tool that checks the book |
+| `xtask/` | The tool that checks and builds the book |
 | `chapters/<chapter>/` | One folder per chapter, like a crate; each arrives with its own pull request |
 
-## Check
+## Build
 
-You need Rust. `cargo xtask check` looks for defects in the sources, and `cargo xtask ci` runs everything CI runs.
+You need Rust and `wordcraft-cli` at the version in `book.toml`, on `PATH` or named by `WORDCRAFT_CLI`.
+
+```sh
+cargo xtask check    # look for defects in the sources
+cargo xtask build    # make the docx and the PDF in dist/
+cargo xtask ci       # everything CI runs
+```
+
+CI attaches the docx and the PDF to each run.
 
 ## Licence
 
