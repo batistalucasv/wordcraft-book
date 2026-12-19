@@ -243,6 +243,8 @@ Two more buttons sit in the same group.
 
 **Effects.** In 0.21.0, the **Effects** button does not change the look of the document. It only adds the word "(Subtle)" to the theme's name, which the document stores. You can leave it alone.
 
+**Scale Font Sizes.** The command *Scale Font Sizes* (`design.scaleFontSizes`) scales font sizes across the document; it has no ribbon button in 0.21.0 and is reached through command search.
+
 ## Page background
 
 The last group of the Design tab, **Page Background**, changes the page itself and not the text on it. It has three buttons: **Watermark**, **Page Color** and **Page Borders**.
@@ -297,6 +299,7 @@ Choose a pale color, so that the text stays easy to read.
 The border sits 24 pt from the edge of the paper. The dialog starts with **Whole document** chosen. To remove it, open the dialog again, choose **None** and click **OK**.
 
 If the document has more than one section, **This section** changes only the section where the caret is.
+
 ## Summary
 
 The Draw tab puts ink on the page. You pick a pen, a pencil or a highlighter, set its color and thickness, and drag. The eraser deletes whole strokes, and the lasso selects strokes to move, recolor or delete. Ink to Shape turns neat-looking strokes into real shapes, either as you draw or afterward. Ink Replay plays the drawing back, and Hide Ink takes it off the screen.
