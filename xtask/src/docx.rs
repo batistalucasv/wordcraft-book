@@ -117,9 +117,27 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 "chr": {"size": 10.0, "bold": true, "caps": true, "spacing": 2.5, "color": "#E97132"},
                 "para": {
                     "align": "left",
-                    "spaceBefore": 56.0,
+                    "spaceBefore": if edition.cover.is_some() { 28.0 } else { 56.0 },
                     "spaceAfter": 10.0,
                     "borders": {"top": {"style": "single", "width": 4.5, "color": "#156082", "space": 16.0}}
+                }
+            }),
+        ),
+        command("styles.create", json!({"name": "CoverArt", "basedOn": "Normal"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "CoverArt",
+                "para": {
+                    "align": "center",
+                    "spaceBefore": 12.0,
+                    "spaceAfter": 12.0,
+                    "borders": {
+                        "top": {"style": "single", "width": 0.75, "color": "#D5E1E7", "space": 4.0},
+                        "bottom": {"style": "single", "width": 0.75, "color": "#D5E1E7", "space": 4.0},
+                        "left": {"style": "single", "width": 0.75, "color": "#D5E1E7", "space": 4.0},
+                        "right": {"style": "single", "width": 0.75, "color": "#D5E1E7", "space": 4.0}
+                    }
                 }
             }),
         ),
@@ -131,7 +149,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 "chr": {"size": 9.5, "color": "#595959"},
                 "para": {
                     "align": "left",
-                    "spaceBefore": 300.0,
+                    "spaceBefore": if edition.cover.is_some() { 96.0 } else { 300.0 },
                     "spaceAfter": 0.0,
                     "borders": {"top": {"style": "single", "width": 0.75, "color": "#D5E1E7", "space": 10.0}}
                 }
@@ -267,7 +285,6 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         ("MARKER-EYEBROW", "WORDCRAFT", "CoverEyebrow"),
         ("MARKER-TITLE", &edition.title, "Title"),
         ("MARKER-SUBTITLE", &edition.subtitle, "Subtitle"),
-        ("MARKER-CREDIT", &edition.credit, "CoverCredit"),
     ] {
         markdown.push_str(&format!("{marker}\n\n"));
         commands.extend([
@@ -276,6 +293,27 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             command("styles.apply", json!({"style": style})),
         ]);
     }
+    if let Some(cover) = &edition.cover {
+        markdown.push_str("MARKER-COVER\n\n");
+        commands.extend([
+            select("MARKER-COVER"),
+            command(
+                "insert.picture",
+                json!({
+                    "path": cover,
+                    "width": FIGURE_WIDTH,
+                    "alt": "Stylized WordCraft cover illustration featuring a dog-eared cream document page, pen, layered sheets, and ruler marks on a cobalt-blue editorial frame"
+                }),
+            ),
+            command("styles.apply", json!({"style": "CoverArt"})),
+        ]);
+    }
+    markdown.push_str("MARKER-CREDIT\n\n");
+    commands.extend([
+        select("MARKER-CREDIT"),
+        command("text.insert", json!({"text": &edition.credit, "raw": true})),
+        command("styles.apply", json!({"style": "CoverCredit"})),
+    ]);
     markdown.push_str("MARKER-CONTENTS\n\n");
 
     let (mut figures, mut tables, mut callouts) = (0, 0, 0);
@@ -465,5 +503,20 @@ mod tests {
         assert!(has_cmd("styles.apply", "QuoteTip"));
         assert!(has_cmd("table.style", "GridTable4AccentBlue"));
         assert!(has_cmd("insert.header", &edition.title));
+    }
+
+    #[test]
+    fn script_inserts_cover_artwork_when_present() {
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixture");
+        let mut edition = Edition::english(&Book::load(&fixture).unwrap()).unwrap();
+        edition.cover = Some(fixture.join("cover.png"));
+        let (markdown, commands) = script(&edition);
+        assert!(markdown.contains("MARKER-COVER"));
+        assert!(commands
+            .iter()
+            .any(|c| c["command"] == "insert.picture" && c.to_string().contains("cover.png")));
+        assert!(commands
+            .iter()
+            .any(|c| c["command"] == "styles.apply" && c["params"]["style"] == "CoverArt"));
     }
 }
