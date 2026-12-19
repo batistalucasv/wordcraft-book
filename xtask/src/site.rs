@@ -4,7 +4,7 @@ use crate::{
     edition::{Edition, EditionChapter},
     text,
 };
-use pulldown_cmark::{html, Options, Parser};
+use pulldown_cmark::{html, Event, Options, Parser, Tag, TagEnd};
 use std::{fs, path::Path};
 
 const STYLE: &str = "\
@@ -77,7 +77,7 @@ fn languages(edition: &Edition, editions: &[Edition], up: &str, page: &str) -> S
         let folder = e.locale.as_ref().map_or(String::new(), |l| format!("{l}/"));
         format!(
             "<a href=\"{up}{folder}{page}index.html\" lang=\"{0}\" hreflang=\"{0}\">{1}</a>",
-            e.language,
+            escape(&e.language),
             escape(&e.language_name)
         )
     };
@@ -87,7 +87,7 @@ fn languages(edition: &Edition, editions: &[Edition], up: &str, page: &str) -> S
 fn page(edition: &Edition, title: &str, nav: &str, body: &str) -> String {
     format!(
         "<!doctype html>\n<html lang=\"{}\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>{}</title>\n<style>{STYLE}</style>\n</head>\n<body>\n<nav>{nav}</nav>\n<main>\n{body}</main>\n<footer>{}</footer>\n</body>\n</html>\n",
-        edition.language,
+        escape(&edition.language),
         escape(title),
         escape(&edition.credit)
     )
@@ -107,10 +107,10 @@ fn contents(edition: &Edition, editions: &[Edition]) -> String {
         let file = |extension: &str| format!("<a href=\"{0}.{extension}\">{extension}</a>", edition.file_name);
         body.push_str(&format!(
             "<p>{}: {}, {}</p>\n<h2>{}</h2>\n<ol>\n",
-            edition.labels.download,
+            escape(&edition.labels.download),
             file("docx"),
             file("pdf"),
-            edition.labels.contents
+            escape(&edition.labels.contents)
         ));
         for chapter in &edition.chapters {
             let address = format!("{}/index.html", chapter.name);
@@ -133,13 +133,13 @@ fn chapter_page(edition: &Edition, editions: &[Edition], index: usize) -> String
     let chapter = &edition.chapters[index];
     let link = |i: usize, label: &str| {
         edition.chapters.get(i).map_or(String::new(), |c| {
-            format!("<a href=\"../{}/index.html\">{label}: {}</a>", c.name, escape(&title(c)))
+            format!("<a href=\"../{}/index.html\">{}: {}</a>", c.name, escape(label), escape(&title(c)))
         })
     };
     let up = if edition.locale.is_some() { "../../" } else { "../" };
     let nav = format!(
         "<a href=\"../index.html\">{}</a>{}",
-        edition.labels.contents,
+        escape(&edition.labels.contents),
         languages(edition, editions, up, &format!("{}/", chapter.name))
     );
     let around = format!(
@@ -151,31 +151,58 @@ fn chapter_page(edition: &Edition, editions: &[Edition], index: usize) -> String
     page(edition, &format!("{} - {}", title(chapter), edition.title), &nav, &body)
 }
 
+fn is_safe_link(dest: &str) -> bool {
+    let before_path = dest.split(['/', '?', '#']).next().unwrap_or(dest);
+    !before_path.contains(':') || dest.starts_with("https://")
+}
+
+fn push_markdown(out: &mut String, source: &str) {
+    if source.is_empty() {
+        return;
+    }
+    let mut unsafe_links = Vec::new();
+    let events = Parser::new_ext(source, Options::ENABLE_TABLES | Options::ENABLE_HEADING_ATTRIBUTES).filter(|event| match event {
+        Event::Html(_) | Event::InlineHtml(_) => false,
+        Event::Start(Tag::Link { dest_url, .. }) => {
+            let safe = is_safe_link(dest_url);
+            unsafe_links.push(!safe);
+            safe
+        }
+        Event::End(TagEnd::Link) => !unsafe_links.pop().unwrap_or(false),
+        _ => true,
+    });
+    let mut html = String::new();
+    html::push_html(&mut html, events);
+    out.push_str(
+        &html
+            .replace("<table>", "<div class=\"wide\"><table>")
+            .replace("</table>", "</table></div>"),
+    );
+}
+
 /// The chapter as HTML. Topics get the ids `t1`, `t2`…, the same in every language.
 fn render(markdown: &str) -> String {
     let mut source = String::new();
+    let mut out = String::new();
     let mut topic = 0;
     for line in markdown.lines() {
         if let Some(figure) = text::figure(line) {
+            push_markdown(&mut out, &source);
+            source.clear();
             let (file, alt, caption) = (escape(figure.file), escape(figure.alt), escape(&text::visible(figure.caption)));
-            source.push_str(&format!(
-                "<figure><img src=\"{file}\" alt=\"{alt}\"><figcaption>{caption}</figcaption></figure>"
+            out.push_str(&format!(
+                "<figure><img src=\"{file}\" alt=\"{alt}\"><figcaption>{caption}</figcaption></figure>\n"
             ));
         } else if line.starts_with("## ") {
             topic += 1;
-            source.push_str(&format!("{line} {{#t{topic}}}"));
+            source.push_str(&format!("{line} {{#t{topic}}}\n"));
         } else {
             source.push_str(line);
+            source.push('\n');
         }
-        source.push('\n');
     }
-    let mut out = String::new();
-    html::push_html(
-        &mut out,
-        Parser::new_ext(&source, Options::ENABLE_TABLES | Options::ENABLE_HEADING_ATTRIBUTES),
-    );
-    out.replace("<table>", "<div class=\"wide\"><table>")
-        .replace("</table>", "</table></div>")
+    push_markdown(&mut out, &source);
+    out
 }
 
 #[cfg(test)]
@@ -234,5 +261,13 @@ mod tests {
         ] {
             assert!(portuguese.contains(piece), "{piece}");
         }
+    }
+
+    #[test]
+    fn raw_html_and_unsafe_links_are_stripped() {
+        let html = render("# T\n\n<script>alert(1)</script>\n\nSee [bad](javascript:alert(1)) and [good](https://example.org).\n");
+        assert!(!html.contains("<script"), "{html}");
+        assert!(!html.contains("javascript:"), "{html}");
+        assert!(html.contains("bad") && html.contains("href=\"https://example.org\""), "{html}");
     }
 }

@@ -62,6 +62,7 @@ fn run() -> Result<(), String> {
             cargo(&["clippy", "--locked", "--all-targets", "--", "-D", "warnings"])?;
             cargo(&["test", "--locked", "--quiet"])?;
             check(root)?;
+            i18n_progress(root)?;
             regression(root, false)
         }
         _ => Err(USAGE.to_owned()),

@@ -22,7 +22,11 @@ pub struct Catalog {
     retired: BTreeMap<String, String>,
     /// `@id` rows.
     ids: BTreeMap<String, String>,
+    /// Standalone comment lines (excluding the generated header).
+    comments: Vec<String>,
 }
+
+const HEADER: &str = "# context<TAB>English<TAB>translation. Delete a row's # once it is translated.";
 
 impl Catalog {
     fn parse(source: &str) -> Result<Catalog, String> {
@@ -33,9 +37,19 @@ impl Catalog {
             let (context, english, translation) = match fields[..] {
                 [context, english, translation] => (context, english, translation),
                 // A comment, or an empty line.
-                [only] if only.is_empty() || only.starts_with('#') => continue,
+                [only] if only.is_empty() || only.starts_with('#') => {
+                    if only.starts_with('#') && only != HEADER {
+                        catalog.comments.push(only.to_owned());
+                    }
+                    continue;
+                }
                 _ => return Err(at("a row is `context<TAB>English<TAB>translation`")),
             };
+            if context != "@id"
+                && (catalog.translated.contains_key(english) || catalog.untranslated.contains(english) || catalog.retired.contains_key(english))
+            {
+                return Err(at("this English text already has a row"));
+            }
             let new = match context {
                 "" if translation.is_empty() => return Err(at("an untranslated row starts with `#`")),
                 "" => catalog.translated.insert(english.to_owned(), translation.to_owned()).is_none(),
@@ -71,7 +85,13 @@ impl Catalog {
 
     /// The catalog for the units the book has now: translations are kept, new text is untranslated, old text retired.
     fn updated(&self, units: &[String]) -> String {
-        let mut rows = String::from("# context<TAB>English<TAB>translation. Delete a row's # once it is translated.\n");
+        let mut rows = format!("{HEADER}\n");
+        for comment in &self.comments {
+            rows.push_str(&format!("{comment}\n"));
+        }
+        for (id, value) in &self.ids {
+            rows.push_str(&format!("@id\t{id}\t{value}\n"));
+        }
         for unit in units {
             match self.translated.get(unit).or_else(|| self.retired.get(unit)) {
                 Some(translation) => rows.push_str(&format!("\t{unit}\t{translation}\n")),
@@ -118,9 +138,19 @@ pub fn chapter_catalog(chapter: &Chapter, locale: &str) -> PathBuf {
     chapter.folder.join("i18n").join(format!("{locale}.tsv"))
 }
 
+fn book_words(book: &Book) -> Vec<String> {
+    let config = &book.config;
+    [config.title.as_str(), &config.subtitle, &config.credit]
+        .into_iter()
+        .chain(edition::WORDS)
+        .map(str::to_owned)
+        .collect()
+}
+
 /// What is wrong with the catalogs of every language in `book.toml`.
 pub fn problems(book: &Book) -> Result<Vec<String>, String> {
     let mut problems = Vec::new();
+    let words = book_words(book);
     for locale in &book.config.translations {
         let path = book_catalog(book, locale);
         let catalog = Catalog::load(&path)?;
@@ -129,11 +159,7 @@ pub fn problems(book: &Book) -> Result<Vec<String>, String> {
                 problems.push(format!("{}: no `@id` row for `{id}`", path.display()));
             }
         }
-        let config = &book.config;
-        for word in [config.title.as_str(), &config.subtitle, &config.credit]
-            .into_iter()
-            .chain(edition::WORDS)
-        {
+        for word in &words {
             if !catalog.translated.contains_key(word) && !catalog.untranslated.contains(word) {
                 problems.push(format!("{}: no row for `{word}`", path.display()));
             }
@@ -153,7 +179,18 @@ pub fn problems(book: &Book) -> Result<Vec<String>, String> {
 }
 
 pub fn update(book: &Book) -> Result<(), String> {
+    let words = book_words(book);
     for locale in &book.config.translations {
+        let book_path = book_catalog(book, locale);
+        let book_cat = if book_path.exists() {
+            Catalog::load(&book_path)?
+        } else {
+            Catalog::default()
+        };
+        if let Some(parent) = book_path.parent() {
+            fs::create_dir_all(parent).map_err(|e| format!("{}: {e}", parent.display()))?;
+        }
+        fs::write(&book_path, book_cat.updated(&words)).map_err(|e| format!("{}: {e}", book_path.display()))?;
         for chapter in &book.chapters {
             let path = chapter_catalog(chapter, locale);
             let catalog = if path.exists() { Catalog::load(&path)? } else { Catalog::default() };
@@ -225,8 +262,25 @@ mod tests {
             bad.translated.insert("See [it](https://x.y) [@a].".to_owned(), wrong.to_owned());
             assert_eq!(bad.problems(&units).len(), 1, "{wrong}");
         }
-        for malformed in ["\tA\t\n", "\tA\tB\n\tA\tC\n", "\tA\n", "menu\tA\tB\n"] {
+        for malformed in [
+            "\tA\t\n",
+            "\tA\tB\n\tA\tC\n",
+            "\tA\tB\n#\tA\t\n",
+            "\tA\tB\n#~\tA\tC\n",
+            "\tA\n",
+            "menu\tA\tB\n",
+        ] {
             assert!(Catalog::parse(malformed).is_err(), "{malformed}");
         }
+    }
+
+    #[test]
+    fn update_preserves_ids_and_comments() {
+        let raw = "# note\n@id\tlanguage.tag\tpt-BR\n\tTitle\tTítulo\n";
+        let updated = Catalog::parse(raw).unwrap().updated(&["Title".to_owned()]);
+        assert!(
+            updated.contains("# note\n") && updated.contains("@id\tlanguage.tag\tpt-BR\n"),
+            "{updated}"
+        );
     }
 }

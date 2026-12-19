@@ -88,9 +88,9 @@ pub fn map_units(markdown: &str, mut change: impl FnMut(&str) -> String) -> Stri
                 .map(|c| if c.is_empty() { String::new() } else { change(c) })
                 .collect();
             out.push_str(&format!("| {} |", row.join(" | ")));
-        } else if let Some(Figure { caption, file, alt }) = figure(line) {
+        } else if let Some(figure @ Figure { caption, file, alt }) = figure(line) {
             // A missing illustration's alt text is an instruction to whoever makes it, not text for the reader.
-            let alt = if line.contains("](missing/") { alt.to_owned() } else { change(alt) };
+            let alt = if figure.is_missing() { alt.to_owned() } else { change(alt) };
             out.push_str(&format!("![{}]({file} \"{alt}\")", change(caption)));
         } else {
             let (mark, body) = split_mark(line);
