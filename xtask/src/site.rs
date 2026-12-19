@@ -8,8 +8,8 @@ use pulldown_cmark::{html, Event, Options, Parser, Tag, TagEnd};
 use std::{fs, path::Path};
 
 const STYLE: &str = "\
-:root{color-scheme:light dark;--ink:#1e242b;--soft:#596573;--paper:#fff;--surface:#f5f8fa;--line:#d5e1e7;--brand:#0f4761;--link:#156082;--accent:#e97132;--tip:#196b24;--note:#f2f6f8;--warn-bg:#fdf4ee;--tip-bg:#f1f8f2;--th-bg:#0f4761;--th-ink:#fff;--btn-bg:#156082;--btn-bg-hover:#0f4761;--btn-ink:#fff}
-@media(prefers-color-scheme:dark){:root{--ink:#e6ecf2;--soft:#9aa7b4;--paper:#131920;--surface:#1a222b;--line:#2c3844;--brand:#7cc4e2;--link:#5eb8de;--accent:#f08d57;--tip:#5bc269;--note:#19242e;--warn-bg:#291d16;--tip-bg:#152418;--th-bg:#154b66;--th-ink:#f2f7fa;--btn-bg:#1b6b90;--btn-bg-hover:#227da6;--btn-ink:#f4f9fc}}
+:root{color-scheme:light dark;--ink:#1e242b;--soft:#596573;--paper:#fff;--surface:#f5f8fa;--line:#d5e1e7;--brand:#0f4761;--link:#156082;--accent:#e97132;--tip:#196b24;--note:#f2f6f8;--code-bg:#eef3f7;--warn-bg:#fdf4ee;--tip-bg:#f1f8f2;--th-bg:#0f4761;--th-ink:#fff;--btn-bg:#156082;--btn-bg-hover:#0f4761;--btn-ink:#fff}
+@media(prefers-color-scheme:dark){:root{--ink:#e6ecf2;--soft:#9aa7b4;--paper:#131920;--surface:#1a222b;--line:#2c3844;--brand:#7cc4e2;--link:#5eb8de;--accent:#f08d57;--tip:#5bc269;--note:#19242e;--code-bg:#1c2732;--warn-bg:#291d16;--tip-bg:#152418;--th-bg:#154b66;--th-ink:#f2f7fa;--btn-bg:#1b6b90;--btn-bg-hover:#227da6;--btn-ink:#f4f9fc}}
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:46rem;padding:1.75rem 1.5rem 3rem;font:1.0625rem/1.75 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);overflow-wrap:break-word}
 a{color:var(--link);text-underline-offset:2px}a:hover{color:var(--brand)}
@@ -36,6 +36,9 @@ blockquote{margin:1.25rem 0;padding:.65rem 1.1rem;border-left:4px solid var(--li
 blockquote.callout-tip{border-left-color:var(--tip);background:var(--tip-bg)}
 blockquote.callout-warn{border-left-color:var(--accent);background:var(--warn-bg)}
 blockquote p{text-align:left;margin:.35rem 0}
+code{font:.88em/1.3 ui-monospace,SFMono-Regular,Consolas,'Courier New',monospace;color:var(--brand);background:var(--code-bg);border:1px solid var(--line);border-radius:4px;padding:.08em .35em}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.75rem 1rem;overflow-x:auto}
+pre code{background:none;border:none;padding:0;font-size:.9em}
 .wide{overflow-x:auto;margin:1.25rem 0}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
 th,td{border:1px solid var(--line);padding:.5rem .75rem;text-align:left;vertical-align:top}
@@ -71,8 +74,8 @@ figcaption{color:var(--soft);font-size:.9rem;font-style:italic;margin-top:.55rem
 .link-list{margin:.4rem 0 .85rem;padding-left:1.15rem;display:grid;gap:.25rem;font-size:.92rem}";
 
 const READ_STYLE: &str = "\
-:root{color-scheme:light dark;--ink:#1e242b;--soft:#596573;--paper:#fff;--desk:#e7edf1;--surface:#f5f8fa;--line:#d5e1e7;--brand:#0f4761;--link:#156082;--accent:#e97132;--tip:#196b24;--note:#f2f6f8;--warn-bg:#fdf4ee;--tip-bg:#f1f8f2;--th-bg:#0f4761;--th-ink:#fff}
-@media(prefers-color-scheme:dark){:root{--ink:#e6ecf2;--soft:#9aa7b4;--paper:#131920;--desk:#0a0e13;--surface:#1a222b;--line:#2c3844;--brand:#7cc4e2;--link:#5eb8de;--accent:#f08d57;--tip:#5bc269;--note:#19242e;--warn-bg:#291d16;--tip-bg:#152418;--th-bg:#154b66;--th-ink:#f2f7fa}}
+:root{color-scheme:light dark;--ink:#1e242b;--soft:#596573;--paper:#fff;--desk:#e7edf1;--surface:#f5f8fa;--line:#d5e1e7;--brand:#0f4761;--link:#156082;--accent:#e97132;--tip:#196b24;--note:#f2f6f8;--code-bg:#eef3f7;--warn-bg:#fdf4ee;--tip-bg:#f1f8f2;--th-bg:#0f4761;--th-ink:#fff}
+@media(prefers-color-scheme:dark){:root{--ink:#e6ecf2;--soft:#9aa7b4;--paper:#131920;--desk:#0a0e13;--surface:#1a222b;--line:#2c3844;--brand:#7cc4e2;--link:#5eb8de;--accent:#f08d57;--tip:#5bc269;--note:#19242e;--code-bg:#1c2732;--warn-bg:#291d16;--tip-bg:#152418;--th-bg:#154b66;--th-ink:#f2f7fa}}
 *{box-sizing:border-box}
 body{margin:0;height:100dvh;overflow:hidden;font:1.04rem/1.75 Georgia,'Times New Roman',serif;color:var(--ink);background:var(--desk)}
 a{color:var(--link)}
@@ -97,6 +100,9 @@ a.turn:hover{color:var(--brand);background:var(--paper)}
 .sheet-body blockquote.callout-tip{border-left-color:var(--tip);background:var(--tip-bg)}
 .sheet-body blockquote.callout-warn{border-left-color:var(--accent);background:var(--warn-bg)}
 .sheet-body blockquote p{text-align:left;margin:.3rem 0}
+.sheet-body code{font:.86em/1.3 ui-monospace,SFMono-Regular,Consolas,'Courier New',monospace;color:var(--brand);background:var(--code-bg);border:1px solid var(--line);border-radius:4px;padding:.06em .32em}
+.sheet-body pre{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:.65rem .9rem;overflow-x:auto}
+.sheet-body pre code{background:none;border:none;padding:0;font-size:.88em}
 .wide{overflow-x:auto;margin:1rem 0}
 table{width:100%;border-collapse:collapse;font:0.9rem/1.45 system-ui,sans-serif}
 th,td{border:1px solid var(--line);padding:.42rem .65rem;text-align:left;vertical-align:top}
@@ -843,6 +849,8 @@ mod tests {
         assert!(html.contains("<blockquote>\n<p><strong>Note:</strong>"), "{html}");
         assert!(STYLE.contains("--th-bg:#154b66;--th-ink:#f2f7fa;--btn-bg:#1b6b90"));
         assert!(READ_STYLE.contains("--th-bg:#154b66;--th-ink:#f2f7fa"));
+        assert!(STYLE.contains("--code-bg:#eef3f7") && STYLE.contains("code{font:"));
+        assert!(READ_STYLE.contains("--code-bg:#1c2732") && READ_STYLE.contains(".sheet-body code{font:"));
     }
 
     #[test]

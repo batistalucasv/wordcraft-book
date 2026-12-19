@@ -504,8 +504,9 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         markdown.push_str("MARKER-TOF\n\n");
     }
 
-    let (mut figures, mut tables, mut callouts) = (0, 0, 0);
+    let (mut figures, mut tables, mut callouts, mut code_spans) = (0, 0, 0, 0);
     let mut figure_bookmarks: Vec<(usize, String)> = Vec::new();
+    let mut code_commands: Vec<Value> = Vec::new();
     for (chapter_idx, chapter) in edition.chapters.iter().enumerate() {
         let chapter_num = chapter_idx + 1;
         let mut topic_num = 0;
@@ -532,7 +533,8 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             } else if let Some(callout_style) = callout_style_for(line) {
                 callouts += 1;
                 let marker = format!("MARKER-CALLOUT-{callouts}-END ");
-                markdown.push_str(&format!("> {marker}{}", &line[2..]));
+                let marked = mark_inline_code(&line[2..], &mut code_spans, &mut code_commands);
+                markdown.push_str(&format!("> {marker}{marked}"));
                 commands.extend([
                     select(&marker),
                     command("styles.apply", json!({"style": callout_style})),
@@ -559,21 +561,25 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             } else if line.starts_with('|') && !in_table {
                 tables += 1;
                 let marker = format!("MARKER-TABLE-{tables}-END ");
-                markdown.push_str(&format!("| {marker}{}", line[1..].trim_start()));
+                let marked = mark_inline_code(line[1..].trim_start(), &mut code_spans, &mut code_commands);
+                markdown.push_str(&format!("| {marker}{marked}"));
                 commands.extend([
                     select(&marker),
                     command("table.style", json!({"style": "GridTable4AccentBlue"})),
                     command("table.repeatHeader", json!({})),
                     command("text.delete", json!({})),
                 ]);
-            } else {
+            } else if text::is_table_rule(line) || line.starts_with('#') {
                 markdown.push_str(line);
+            } else {
+                markdown.push_str(&mark_inline_code(line, &mut code_spans, &mut code_commands));
             }
             in_table = line.starts_with('|');
             markdown.push('\n');
         }
         markdown.push('\n');
     }
+    commands.extend(code_commands);
     let highlights = edition.labels.back_highlights();
     let mut back_lines = Vec::new();
     if !edition.publication.organizer.is_empty() {
@@ -658,6 +664,56 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         ]);
     }
     (markdown, commands)
+}
+
+fn mark_inline_code(line: &str, counter: &mut usize, commands: &mut Vec<Value>) -> String {
+    if !line.contains('`') {
+        return line.to_owned();
+    }
+    let mut out = String::with_capacity(line.len() + 16);
+    let mut rest = line;
+    while let Some(start) = rest.find('`') {
+        out.push_str(&rest[..start]);
+        let after = &rest[start + 1..];
+        let Some(end) = after.find('`') else {
+            out.push('`');
+            out.push_str(after);
+            rest = "";
+            break;
+        };
+        let code = &after[..end];
+        if code.is_empty() {
+            out.push_str("``");
+        } else {
+            *counter += 1;
+            let marker = format!("MCODE{}Z", *counter);
+            out.push_str(&marker);
+            out.push('`');
+            out.push_str(code);
+            out.push('`');
+            commands.extend([
+                json!({"command": "select.text", "params": {"text": format!("{marker}{code}")}}),
+                json!({
+                    "command": "format.set",
+                    "params": {
+                        "props": {
+                            "font": "Courier New",
+                            "size": 9.5,
+                            "color": "#0F4761",
+                            "shading": "#EEF3F7",
+                            "border": {"style": "single", "width": 0.5, "color": "#D5E1E7"},
+                            "noProof": true
+                        }
+                    }
+                }),
+                json!({"command": "select.text", "params": {"text": marker}}),
+                json!({"command": "text.delete", "params": {}}),
+            ]);
+        }
+        rest = &after[end + 1..];
+    }
+    out.push_str(rest);
+    out
 }
 
 fn push_styled_blocks(markdown: &mut String, commands: &mut Vec<Value>, blocks: &[(&str, &str, &str)]) {
@@ -824,5 +880,35 @@ mod tests {
         assert!(commands
             .iter()
             .any(|c| c["command"] == "styles.apply" && c["params"]["style"] == "CoverArt"));
+    }
+
+    #[test]
+    fn mark_inline_code_preserves_backticks_and_styles_pills() {
+        let mut counter = 0;
+        let mut commands = Vec::new();
+        let line = "See `*logs/wordcraft.log*` and `` `Ctrl+S` in tools.";
+        let marked = mark_inline_code(line, &mut counter, &mut commands);
+        assert_eq!(marked, "See MCODE1Z`*logs/wordcraft.log*` and `` MCODE2Z`Ctrl+S` in tools.");
+        assert_eq!(counter, 2);
+        assert_eq!(commands.len(), 8);
+        assert_eq!(commands[0]["params"]["text"], "MCODE1Z*logs/wordcraft.log*");
+        assert_eq!(commands[1]["command"], "format.set");
+        assert_eq!(commands[1]["params"]["props"]["shading"], "#EEF3F7");
+        assert_eq!(commands[2]["params"]["text"], "MCODE1Z");
+        assert_eq!(commands[3]["command"], "text.delete");
+    }
+
+    #[test]
+    fn script_skips_code_fences_and_table_rules_for_inline_code() {
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixture");
+        let mut edition = Edition::english(&Book::load(&fixture).unwrap()).unwrap();
+        edition.chapters[0]
+            .text
+            .push_str("\n```\n`not-inline`\n```\n\n| Key | Action |\n| --- | --- |\n| `Ctrl+S` | Save |\n");
+        let (markdown, commands) = script(&edition);
+        assert!(markdown.contains("\n```\n`not-inline`\n```\n"));
+        assert!(!markdown.contains("not-inline`Z"));
+        assert!(markdown.contains("Z`Ctrl+S` | Save |"));
+        assert!(commands.iter().any(|c| c["command"] == "format.set"));
     }
 }
