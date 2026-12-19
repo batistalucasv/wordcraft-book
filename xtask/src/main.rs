@@ -4,12 +4,13 @@ mod book;
 mod check;
 mod docx;
 mod edition;
+mod regression;
 mod text;
 
 use book::Book;
 use edition::Edition;
 use std::{
-    path::Path,
+    path::{Path, PathBuf},
     process::{Command, ExitCode},
 };
 
@@ -17,7 +18,9 @@ const USAGE: &str = "cargo xtask <command>
 
   check   look for defects in the sources
   build   make the docx and the PDF in dist/ with WordCraft
-  ci      format, lints, tests, check and build: what CI runs";
+  regression [--update]
+          build, then compare with each chapter's regression.json, or write it
+  ci      format, lints, tests, check, build and regression: what CI runs";
 
 fn main() -> ExitCode {
     match run() {
@@ -34,13 +37,15 @@ fn run() -> Result<(), String> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.iter().map(String::as_str).collect::<Vec<_>>()[..] {
         ["check"] => check(root),
-        ["build"] => build(root),
+        ["build"] => build(root).map(|_| ()),
+        ["regression"] => regression(root, false),
+        ["regression", "--update"] => regression(root, true),
         ["ci"] => {
             cargo(&["fmt", "--all", "--check"])?;
             cargo(&["clippy", "--locked", "--all-targets", "--", "-D", "warnings"])?;
             cargo(&["test", "--locked", "--quiet"])?;
             check(root)?;
-            build(root)
+            regression(root, false)
         }
         _ => Err(USAGE.to_owned()),
     }
@@ -66,14 +71,43 @@ fn check(root: &Path) -> Result<(), String> {
     }
 }
 
-fn build(root: &Path) -> Result<(), String> {
+/// What a build made, for the checks that read it.
+struct Built {
+    book: Book,
+    wordcraft: docx::WordCraft,
+    docx: PathBuf,
+}
+
+fn build(root: &Path) -> Result<Option<Built>, String> {
     let book = Book::load(root)?;
     let wordcraft = docx::WordCraft::find(&book.config.wordcraft.version)?;
     if book.chapters.is_empty() {
         println!("build: the book has no chapters yet, so nothing was built");
-        return Ok(());
+        return Ok(None);
     }
     let docx = docx::build(&Edition::english(&book)?, &wordcraft, &root.join("dist"))?;
     println!("build: {}", docx.display());
-    Ok(())
+    Ok(Some(Built { book, wordcraft, docx }))
+}
+
+fn regression(root: &Path, update: bool) -> Result<(), String> {
+    let Some(Built { book, wordcraft, docx }) = build(root)? else {
+        return Ok(());
+    };
+    let measured = regression::measure(&book.chapters, &wordcraft, &docx)?;
+    if update {
+        regression::update(&book.chapters, &measured)?;
+        println!("regression: wrote {} chapter(s)", measured.len());
+        return Ok(());
+    }
+    let changes = regression::compare(&book.chapters, &measured)?;
+    if changes.is_empty() {
+        println!("regression: {} chapter(s) as recorded", measured.len());
+        Ok(())
+    } else {
+        Err(format!(
+            "{}\nregression: if this is intended, run `cargo xtask regression --update` and explain it in the pull request",
+            changes.join("\n")
+        ))
+    }
 }

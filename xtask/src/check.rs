@@ -129,7 +129,10 @@ mod tests {
         Chapter {
             name: "01-x".to_owned(),
             folder: "no-such-folder".into(),
-            config: ChapterConfig { title: "T".to_owned() },
+            config: ChapterConfig {
+                title: "T".to_owned(),
+                commands: Vec::new(),
+            },
             text: text.to_owned(),
             references: tags.iter().map(reference).collect(),
         }
