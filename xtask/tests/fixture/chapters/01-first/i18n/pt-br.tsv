@@ -1,0 +1,17 @@
+	First chapter	Primeiro capítulo
+	A paragraph with **bold**, *italic*, `code`, a [link](https://example.org) and a source [@source-b].	Um parágrafo com **negrito**, *itálico*, `código`, um [link](https://example.org) e uma fonte [@source-b].
+	Steps	Passos
+	First step.	Primeiro passo.
+#	Second step.	
+#	Another list starts again.	
+#	Only step [@source-a].	
+#	An item	
+#	Another item	
+#	**Note:** A note [@source-b].	
+	Name	Nome
+#	Value	
+#	One	
+#	**1**	
+	A square	Um quadrado
+#	A blue square	
+#	The text goes on after the figure.	

@@ -2,7 +2,7 @@
 
 use crate::{
     book::{self, Book, Chapter},
-    text,
+    i18n, text,
 };
 use std::collections::BTreeSet;
 
@@ -25,6 +25,7 @@ pub fn book(book: &Book) -> Result<Vec<String>, String> {
         found.extend(figures(chapter, &attribution)?);
         problems.extend(found.into_iter().map(|p| format!("chapters/{}: {p}", chapter.name)));
     }
+    problems.extend(i18n::problems(book)?);
     Ok(problems)
 }
 

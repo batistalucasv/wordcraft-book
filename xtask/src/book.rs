@@ -13,6 +13,9 @@ pub struct Config {
     pub subtitle: String,
     pub credit: String,
     pub banned_terms: Vec<String>,
+    /// Locales the book is built in besides English, such as `pt-br`.
+    #[serde(default)]
+    pub translations: Vec<String>,
     pub chapters: Vec<String>,
     pub wordcraft: WordCraft,
 }
