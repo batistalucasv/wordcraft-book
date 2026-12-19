@@ -1,0 +1,295 @@
+{
+  "headings": [
+    "1 Insert",
+    "2 Pages",
+    "3 Add a cover page",
+    "3 Add a blank page",
+    "3 Start a new page",
+    "2 Tables",
+    "3 Insert a table from the grid",
+    "3 Insert a table of an exact size",
+    "3 Draw a table",
+    "3 Turn text into a table",
+    "3 Start from a sample table",
+    "2 Illustrations",
+    "3 Place a picture from a file",
+    "3 Draw a shape",
+    "3 Add a small icon",
+    "3 Add a diagram",
+    "3 Add a chart",
+    "2 Links and bookmarks",
+    "3 Link to a web page or a place",
+    "3 Mark a place with a bookmark",
+    "3 Refer to another part of the document",
+    "2 Comments",
+    "3 Add a comment",
+    "2 Headers and footers",
+    "3 Add a header or a footer",
+    "3 Number the pages",
+    "2 Text",
+    "3 Add a text box",
+    "3 Add Decorative Text",
+    "3 Make a drop cap",
+    "3 Add a signature line",
+    "3 Insert the date or the time",
+    "3 Add a ready-made part or a field",
+    "3 Insert a whole file",
+    "2 Symbols",
+    "3 Write an equation",
+    "3 Insert a symbol",
+    "3 Type a special character with the keyboard",
+    "2 Summary"
+  ],
+  "tables": [
+    "9x2"
+  ],
+  "figures": [],
+  "list_items": 126,
+  "commands": {
+    "insert.blankPage": {
+      "label": "Blank Page",
+      "location": "Insert › Pages",
+      "shortcut": ""
+    },
+    "insert.bookmark": {
+      "label": "Bookmark",
+      "location": "Insert › Links",
+      "shortcut": "Mod+Shift+F5"
+    },
+    "insert.canvas": {
+      "label": "Drawing Canvas",
+      "location": "Insert › Illustrations",
+      "shortcut": ""
+    },
+    "insert.chart": {
+      "label": "Chart",
+      "location": "Insert › Illustrations",
+      "shortcut": ""
+    },
+    "insert.coverPage": {
+      "label": "Cover Page",
+      "location": "Insert › Pages",
+      "shortcut": ""
+    },
+    "insert.crossReference": {
+      "label": "Cross-reference",
+      "location": "Insert › Links",
+      "shortcut": ""
+    },
+    "insert.dateField": {
+      "label": "Insert Date Field",
+      "location": "Insert › Text › Quick Parts",
+      "shortcut": "Alt+Shift+D"
+    },
+    "insert.dateTime": {
+      "label": "Date & Time",
+      "location": "Insert › Text",
+      "shortcut": ""
+    },
+    "insert.deleteBookmark": {
+      "label": "Delete Bookmark",
+      "location": "Insert › Links",
+      "shortcut": ""
+    },
+    "insert.dropCap": {
+      "label": "Drop Cap",
+      "location": "Insert › Text",
+      "shortcut": ""
+    },
+    "insert.editFooter": {
+      "label": "Edit Footer",
+      "location": "Insert › Header & Footer › Footer",
+      "shortcut": ""
+    },
+    "insert.editHeader": {
+      "label": "Edit Header",
+      "location": "Insert › Header & Footer › Header",
+      "shortcut": ""
+    },
+    "insert.equation": {
+      "label": "Equation",
+      "location": "Insert › Symbols",
+      "shortcut": "Alt+="
+    },
+    "insert.field": {
+      "label": "Field",
+      "location": "Insert › Text › Quick Parts",
+      "shortcut": "Mod+F9"
+    },
+    "insert.footer": {
+      "label": "Footer",
+      "location": "Insert › Header & Footer",
+      "shortcut": ""
+    },
+    "insert.header": {
+      "label": "Header",
+      "location": "Insert › Header & Footer",
+      "shortcut": ""
+    },
+    "insert.icon": {
+      "label": "Icons",
+      "location": "Insert › Illustrations",
+      "shortcut": ""
+    },
+    "insert.link": {
+      "label": "Link",
+      "location": "Insert › Links",
+      "shortcut": "Mod+K"
+    },
+    "insert.object": {
+      "label": "Object",
+      "location": "Insert › Text",
+      "shortcut": ""
+    },
+    "insert.pageBreak": {
+      "label": "Page Break",
+      "location": "Insert › Pages",
+      "shortcut": ""
+    },
+    "insert.pageField": {
+      "label": "Insert Page Field",
+      "location": "Insert › Text › Quick Parts",
+      "shortcut": "Alt+Shift+P"
+    },
+    "insert.pageNumber": {
+      "label": "Page Number",
+      "location": "Insert › Header & Footer",
+      "shortcut": ""
+    },
+    "insert.picture": {
+      "label": "Pictures",
+      "location": "Insert › Illustrations",
+      "shortcut": ""
+    },
+    "insert.quickParts": {
+      "label": "Quick Parts",
+      "location": "Insert › Text",
+      "shortcut": ""
+    },
+    "insert.removeFooter": {
+      "label": "Remove Footer",
+      "location": "Insert › Header & Footer › Footer",
+      "shortcut": ""
+    },
+    "insert.removeHeader": {
+      "label": "Remove Header",
+      "location": "Insert › Header & Footer › Header",
+      "shortcut": ""
+    },
+    "insert.shape": {
+      "label": "Shapes",
+      "location": "Insert › Illustrations",
+      "shortcut": ""
+    },
+    "insert.signatureLine": {
+      "label": "Signature Line",
+      "location": "Insert › Text",
+      "shortcut": ""
+    },
+    "insert.smartArt": {
+      "label": "Diagram",
+      "location": "Insert › Illustrations",
+      "shortcut": ""
+    },
+    "insert.symbol": {
+      "label": "Symbol",
+      "location": "Insert › Symbols",
+      "shortcut": ""
+    },
+    "insert.table": {
+      "label": "Table",
+      "location": "Insert › Tables",
+      "shortcut": ""
+    },
+    "insert.textBox": {
+      "label": "Text Box",
+      "location": "Insert › Text",
+      "shortcut": ""
+    },
+    "insert.timeField": {
+      "label": "Insert Time Field",
+      "location": "Insert › Text › Quick Parts",
+      "shortcut": "Alt+Shift+T"
+    },
+    "insert.wordArt": {
+      "label": "Decorative Text",
+      "location": "Insert › Text",
+      "shortcut": ""
+    },
+    "layout.pageNumberFormat": {
+      "label": "Format Page Numbers",
+      "location": "Insert › Header & Footer › Page Number",
+      "shortcut": ""
+    },
+    "link.targets": {
+      "label": "Link",
+      "location": "Insert › Links",
+      "shortcut": ""
+    },
+    "review.newComment": {
+      "label": "New Comment",
+      "location": "Review › Comments",
+      "shortcut": "Mod+Alt+M"
+    },
+    "table.draw": {
+      "label": "Draw Table",
+      "location": "Insert › Tables",
+      "shortcut": ""
+    },
+    "table.fromText": {
+      "label": "Convert Text to Table",
+      "location": "Insert › Tables",
+      "shortcut": ""
+    },
+    "table.quick": {
+      "label": "Quick Tables",
+      "location": "Insert › Tables",
+      "shortcut": ""
+    },
+    "text.copyright": {
+      "label": "Copyright Sign",
+      "location": "Insert › Symbols",
+      "shortcut": "Mod+Alt+C"
+    },
+    "text.ellipsis": {
+      "label": "Ellipsis",
+      "location": "Insert › Symbols",
+      "shortcut": "Mod+Alt+."
+    },
+    "text.emDash": {
+      "label": "Em Dash",
+      "location": "Insert › Symbols",
+      "shortcut": "Mod+Alt+-"
+    },
+    "text.nbHyphen": {
+      "label": "Nonbreaking Hyphen",
+      "location": "Insert › Symbols",
+      "shortcut": "Mod+Shift+-"
+    },
+    "text.nbsp": {
+      "label": "Nonbreaking Space",
+      "location": "Insert › Symbols",
+      "shortcut": "Mod+Shift+Space"
+    },
+    "text.optionalHyphen": {
+      "label": "Optional Hyphen",
+      "location": "Insert › Symbols",
+      "shortcut": "Mod+-"
+    },
+    "text.pageBreak": {
+      "label": "Page Break",
+      "location": "Insert › Pages",
+      "shortcut": "Mod+Enter"
+    },
+    "text.registered": {
+      "label": "Registered Sign",
+      "location": "Insert › Symbols",
+      "shortcut": "Mod+Alt+R"
+    },
+    "text.trademark": {
+      "label": "Trademark Sign",
+      "location": "Insert › Symbols",
+      "shortcut": "Mod+Alt+T"
+    }
+  }
+}
