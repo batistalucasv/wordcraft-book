@@ -24,6 +24,7 @@ chapters = [
   "12-objects",
   "13-customize-and-agents",
   "14-wiki-guide",
+  "15-appendices",
 ]
 
 # The WordCraft that builds the book. Moving it is a pull request of its own.
