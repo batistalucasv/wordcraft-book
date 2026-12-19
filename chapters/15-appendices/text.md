@@ -2,7 +2,7 @@
 
 This chapter brings together three quick references for WordCraft: the full list of built-in keyboard shortcuts, a guide from plain task descriptions to the exact names in the app, and a glossary of document and open-source terms.
 
-> **Note:** In the shortcuts of this chapter, `Ctrl` is the Command key on macOS. On macOS, word and paragraph navigation uses Option instead of `Ctrl`, and Command+Left or Command+Right jumps to the start or end of a line.
+> **Note:** In the shortcuts of this chapter, `Ctrl` is the Command key and `Alt` is the Option key on macOS. On macOS, word and paragraph navigation uses Option instead of `Ctrl`, and Command+Left or Command+Right jumps to the start or end of a line.
 
 ## Keyboard shortcuts
 

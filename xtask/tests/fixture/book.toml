@@ -7,3 +7,16 @@ chapters = ["01-first", "02-second"]
 
 [wordcraft]
 version = "0.21.0"
+
+[publication]
+year = "2026"
+organizer = "batistalucasv"
+authors = "ArtCraft and all contributors to the WordCraft repository"
+disclaimer = "Independent community documentation project organized by batistalucasv; not an official ArtCraft publication."
+subjects = "1. WordCraft -- Handbooks, manuals, etc. 2. Word processing. 3. Open-source software. 4. Desktop publishing."
+identifier = "To be assigned"
+book_repo = "https://github.com/batistalucasv/wordcraft-book"
+book_site = "https://batistalucasv.github.io/wordcraft-book/"
+wordcraft_repo = "https://github.com/storytold/wordcraft"
+artcraft_site = "https://craft.wiki/"
+artcraft_org = "https://github.com/storytold"

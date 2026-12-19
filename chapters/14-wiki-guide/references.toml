@@ -1,0 +1,21 @@
+[[reference]]
+tag = "cc-by-sa-4"
+author = "Creative Commons"
+title = "Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)"
+url = "https://creativecommons.org/licenses/by-sa/4.0/"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "wiki-terms"
+author = "Craft Wiki"
+title = "Terms of use"
+year = "2026"
+url = "https://craft.wiki/terms/"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "wiki-wordcraft"
+author = "Craft Wiki"
+title = "WordCraft (commit 6079ca2)"
+url = "https://github.com/storytold/craft-wiki/tree/6079ca29046249a9ef6fba90c0df5ff151e5b6cb/src/content/docs/apps/wordcraft"
+accessed = "2026-12-19"

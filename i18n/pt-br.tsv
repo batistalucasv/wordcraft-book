@@ -14,3 +14,40 @@
 	Next	Próximo
 	Download	Baixar
 	Read like a book	Ler como livro
+	About This Edition	Sobre Esta Edição
+	Alpha Edition — written for WordCraft	Edição Alpha — escrita para o WordCraft
+	Book text is licensed under CC BY-SA 4.0. The xtask build tools are MIT-licensed. Craft documentation excerpts draw from the Craft Wiki (CC BY-SA 4.0).	O texto do livro é licenciado sob CC BY-SA 4.0. As ferramentas de compilação xtask usam a licença MIT. Referências à documentação do Craft têm origem na Craft Wiki (CC BY-SA 4.0).
+	Source repository	Repositório fonte
+	Colophon	Colofão
+	This book is written in Markdown and compiled directly into Word documents, PDFs, and web pages using WordCraft itself and the repository's xtask pipeline.	Este livro é escrito em Markdown e compilado diretamente em documentos Word, PDFs e páginas web usando o próprio WordCraft e o pipeline xtask do repositório.
+	How to Read This Book	Como Ler Este Livro
+	Each chapter maps to a tab or workflow area in WordCraft, moving from your first saved document on the Home tab to styling, collaboration, and document automation.	Cada capítulo corresponde a uma guia ou área de fluxo do WordCraft, avançando do seu primeiro documento salvo na guia Início até estilização, colaboração e automação.
+	Conventions	Convenções
+	Keyboard shortcuts show Windows and Linux keys first using Ctrl; on macOS, substitute Cmd for Ctrl unless noted otherwise.	Os atalhos de teclado mostram primeiro as teclas para Windows e Linux usando Ctrl; no macOS, substitua Ctrl por Cmd, salvo indicação em contrário.
+	Tip and Warning boxes highlight helpful workflows and important precautions when working with alpha builds.	Quadros de Dica e Aviso destacam fluxos úteis e cuidados importantes ao trabalhar com versões alpha.
+	List of Figures	Lista de Figuras
+	Write, format, review, and ship polished documents in WordCraft without guesswork. This hands-on guide walks through every ribbon tab, dialog, and keyboard shortcut—from clean typography and multi-column layouts to track changes, mail merge, equations, and scripting.	Escreva, formate, revise e entregue documentos bem acabados no WordCraft sem complicações. Este guia prático percorre cada guia da faixa de opções, caixa de diálogo e atalho de teclado — da tipografia limpa e layouts em colunas ao controle de alterações, mala direta, equações e scripts.
+	Inside This Guide	O Que Você Vai Aprender
+	• Document essentials: templates, fonts, styles, themes, and page layout	• Fundamentos do documento: modelos, fontes, estilos, temas e layout de página
+	• Rich elements: tables, images, headers, citations, footnotes, and equations	• Elementos ricos: tabelas, imagens, cabeçalhos, citações, notas de rodapé e equações
+	• Collaboration and review: comments, tracked changes, and document comparison	• Colaboração e revisão: comentários, alterações controladas e comparação de documentos
+	• Power workflows: mail merge, content controls, accessibility, and automation	• Fluxos avançados: mala direta, controles de conteúdo, acessibilidade e automação
+	ArtCraft and all contributors to the WordCraft repository	ArtCraft e todos os contribuidores do repositório do WordCraft
+	Independent community documentation project organized by batistalucasv; not an official ArtCraft publication.	Projeto independente de documentação comunitária organizado por batistalucasv; não é uma publicação oficial da ArtCraft.
+	1. WordCraft -- Handbooks, manuals, etc. 2. Word processing. 3. Open-source software. 4. Desktop publishing.	1. WordCraft -- Manuais, guias, etc. 2. Processamento de texto. 3. Software de código aberto. 4. Editoração eletrônica.
+	To be assigned	A definir
+	Authorship and Publishing	Autoria e Editoração
+	Organization and edition	Organização e edição
+	Authors	Autores
+	Year	Ano
+	Edition	Edição
+	Languages	Idiomas
+	Subjects	Assuntos
+	ISBN / Identifier	ISBN / Identificador
+	Cataloging-in-Publication (Template)	Ficha Catalográfica (Modelo)
+	Project and Ecosystem Links	Links do Projeto e Ecossistema
+	Online book edition	Edição online do livro
+	WordCraft repository	Repositório do WordCraft
+	ArtCraft & Craft Wiki	ArtCraft e Craft Wiki
+	ArtCraft organization	Organização ArtCraft
+	ArtCraft, WordCraft, and the names, logos, and icons of the Craft Apps are trademarks of ArtCraft.	ArtCraft, WordCraft e os nomes, logotipos e ícones dos Craft Apps são marcas registradas da ArtCraft.
