@@ -1,0 +1,23 @@
+[[reference]]
+tag = "wiki-recovery"
+author = "Craft Wiki"
+title = "Document recovery (Craft Wiki, commit 5e9169867a95)"
+year = "2026"
+url = "https://craft.wiki/apps/wordcraft/recovery/"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "wiki-file-location"
+author = "Craft Wiki"
+title = "Default folder for opening and saving (Craft Wiki, commit 5e9169867a95)"
+year = "2026"
+url = "https://craft.wiki/apps/wordcraft/default-file-location/"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "wiki-new-document"
+author = "Craft Wiki"
+title = "Set up your default new document (Craft Wiki, commit 5e9169867a95)"
+year = "2026"
+url = "https://craft.wiki/apps/wordcraft/default-new-document/"
+accessed = "2026-12-19"
