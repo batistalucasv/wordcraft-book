@@ -12,7 +12,6 @@ use std::path::PathBuf;
 pub struct Labels {
     pub contents: String,
     pub references: String,
-    pub accessed: String,
     pub figure: String,
     pub missing: String,
     pub previous: String,
@@ -67,10 +66,9 @@ impl Labels {
 }
 
 /// The English of `Labels`.
-pub const WORDS: [&str; 42] = [
+pub const WORDS: [&str; 41] = [
     "Contents",
     "References",
-    "Accessed",
     "Figure",
     "Illustration to come",
     "Previous",
@@ -231,7 +229,6 @@ impl Edition {
         let labels = Labels {
             contents: word("Contents"),
             references: word("References"),
-            accessed: word("Accessed"),
             figure: word("Figure"),
             missing: word("Illustration to come"),
             previous: word("Previous"),
@@ -330,6 +327,22 @@ fn chapter(chapter: &Chapter, source: &str, labels: &Labels) -> Result<EditionCh
     })
 }
 
+/// Shortens a reference URL for display while keeping the full link target intact.
+fn short_url(url: &str) -> String {
+    let bare = url.strip_prefix("https://").or_else(|| url.strip_prefix("http://")).unwrap_or(url);
+    let bare = bare.trim_end_matches('/');
+    for marker in ["/blob/", "/tree/"] {
+        if let Some((repo, rest)) = bare.split_once(marker) {
+            if let Some((sha, path)) = rest.split_once('/') {
+                if sha.len() == 40 && sha.bytes().all(|b| b.is_ascii_hexdigit()) {
+                    return format!("{repo} ({path})").replace(']', "%5D");
+                }
+            }
+        }
+    }
+    bare.replace(']', "%5D")
+}
+
 /// Numbers the citations in the order they first appear and adds the list they point to.
 fn number_citations(source: &str, references: &[Reference], labels: &Labels) -> Result<String, String> {
     let mut order: Vec<&str> = Vec::new();
@@ -349,15 +362,9 @@ fn number_citations(source: &str, references: &[Reference], labels: &Labels) -> 
             .iter()
             .find(|r| r.tag == *tag)
             .ok_or_else(|| format!("`{tag}` is cited but not in references.toml"))?;
-        let year = r.year.as_ref().map_or(String::new(), |y| format!(" {y}."));
-        numbered.push_str(&format!(
-            "\n\n[{n}] {}. *{}*.{year} [{url}]({url}). {} {}.",
-            r.author,
-            r.title,
-            labels.accessed,
-            r.accessed,
-            url = r.url
-        ));
+        let year = r.year.as_ref().map_or(String::new(), |y| format!(" ({y})"));
+        let display = short_url(&r.url);
+        numbered.push_str(&format!("\n\n[{n}] **{}** — {}{year}: [{display}]({})", r.title, r.author, r.url));
     }
     numbered.push('\n');
     Ok(numbered)
@@ -369,21 +376,43 @@ mod tests {
 
     #[test]
     fn a_source_keeps_its_first_number_and_the_list_follows_the_text() {
-        let reference = |tag: &str| Reference {
+        let reference = |tag: &str, url: &str| Reference {
             tag: tag.to_owned(),
             author: format!("Author {tag}"),
             title: "T".to_owned(),
             year: None,
-            url: "https://example.org".to_owned(),
+            url: url.to_owned(),
             accessed: "2026-12-19".to_owned(),
         };
         let labels = Labels {
             references: "R".into(),
-            accessed: "Seen".into(),
             ..Labels::default()
         };
-        let text = number_citations("B [@b]. A [@a]. B [@b].", &[reference("a"), reference("b")], &labels).unwrap();
-        assert!(text.starts_with("B [1]. A [2]. B [1].\n\n## R\n\n[1] Author b."), "{text}");
-        assert!(text.contains("\n\n[2] Author a."), "{text}");
+        let text = number_citations(
+            "B [@b]. A [@a]. B [@b].",
+            &[
+                reference(
+                    "a",
+                    "https://github.com/org/wiki/tree/0123456789abcdef0123456789abcdef01234567/docs/wordcraft",
+                ),
+                reference("b", "https://github.com/org/repo/blob/0123456789abcdef0123456789abcdef01234567/README.md"),
+            ],
+            &labels,
+        )
+        .unwrap();
+        assert!(text.starts_with("B [1]. A [2]. B [1].\n\n## R\n\n[1] **T** — Author b"), "{text}");
+        assert!(text.contains("[github.com/org/repo (README.md)]("), "{text}");
+        assert!(text.contains("\n\n[2] **T** — Author a"), "{text}");
+        assert!(text.contains("[github.com/org/wiki (docs/wordcraft)]("), "{text}");
+        assert!(
+            !text::visible(&text).contains("0123456789abcdef"),
+            "pinned sha must not appear in visible label: {text}"
+        );
+        assert!(!text.contains("2026-12-19"), "accessed date must not appear: {text}");
+    }
+
+    #[test]
+    fn short_url_escapes_closing_bracket_in_label() {
+        assert_eq!(short_url("https://example.org/a]b/"), "example.org/a%5Db");
     }
 }
