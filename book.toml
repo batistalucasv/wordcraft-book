@@ -1,6 +1,6 @@
 title = "The WordCraft Book"
 subtitle = "A guide to the alpha version, feature by feature"
-credit = "Text under the CC BY-SA 4.0 license. Made with WordCraft."
+credit = "Text under the CC BY-SA 4.0 license. Made with WordCraft, for WordCraft users."
 
 # Names AGENTS.md rule 22 keeps out of our feature names.
 banned_terms = ["SmartArt", "WordArt"]

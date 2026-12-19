@@ -10,19 +10,19 @@ use std::{fs, path::Path};
 const STYLE: &str = "\
 :root{color-scheme:light dark;--ink:#1c2430;--soft:#56606e;--paper:#fff;--line:#d5dae1;--link:#1f5fbf;--note:#f1f5fb}
 @media(prefers-color-scheme:dark){:root{--ink:#e6e9ee;--soft:#a8b1bd;--paper:#14181e;--line:#39424e;--link:#8ab4f8;--note:#1d242d}}
-body{margin:0 auto;max-width:44rem;padding:1.5rem;font:1.0625rem/1.65 system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-wrap:break-word}
-a{color:var(--link)}h1,h2,h3{line-height:1.25}h2{margin-top:2.2rem}
+body{margin:0 auto;max-width:44rem;padding:1.5rem;font:1.0625rem/1.7 system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-wrap:break-word}
+a{color:var(--link)}h1,h2,h3{line-height:1.25}h2{margin-top:2.75rem}h3{margin-top:1.9rem}p{text-wrap:pretty}
 nav,footer{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;color:var(--soft)}nav{border-bottom:1px solid var(--line);padding-bottom:.75rem}
 footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:.75rem}
 blockquote{margin:1rem 0;padding:.1rem 1rem;border-left:4px solid var(--link);background:var(--note)}
 .wide{overflow-x:auto}table{border-collapse:collapse}th,td{border:1px solid var(--line);padding:.4rem .6rem;text-align:left;vertical-align:top}
-figure{margin:1.5rem 0}img{max-width:100%;height:auto}figcaption{color:var(--soft)}";
+figure{margin:1.5rem 0}img{max-width:100%;height:auto}figcaption{color:var(--soft)}\n.toc,.toc ul{list-style:none;padding-left:0}.toc ul{padding-left:1.5rem}";
 
 const READ_STYLE: &str = "\
 :root{color-scheme:light dark;--ink:#1c2430;--soft:#56606e;--paper:#fff;--desk:#e9ecf1;--line:#d5dae1;--link:#1f5fbf;--note:#f1f5fb}
 @media(prefers-color-scheme:dark){:root{--ink:#e6e9ee;--soft:#a8b1bd;--paper:#14181e;--desk:#0c0f14;--line:#39424e;--link:#8ab4f8;--note:#1d242d}}
 *{box-sizing:border-box}
-body{margin:0;height:100dvh;overflow:hidden;font:1.0625rem/1.7 Georgia,'Times New Roman',serif;color:var(--ink);background:var(--desk)}
+body{margin:0;height:100dvh;overflow:hidden;font:1.0625rem/1.75 Georgia,'Times New Roman',serif;color:var(--ink);background:var(--desk)}
 a{color:var(--link)}
 .read-bar{position:fixed;top:.6rem;left:1rem;right:1rem;z-index:10;display:flex;flex-wrap:wrap;gap:.5rem 1rem;font:0.875rem/1.2 system-ui,sans-serif;pointer-events:none}
 .read-bar a{pointer-events:auto;color:var(--soft);text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;opacity:.85}
@@ -36,7 +36,10 @@ a{color:var(--link)}
 a.turn:hover{color:var(--link);background:var(--paper)}
 .sheet{width:100%;height:min(86dvh,54rem);overflow-y:auto;padding:2.5rem 3rem;background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:0 12px 32px rgba(0,0,0,.1);display:flex;flex-direction:column;justify-content:space-between;overflow-wrap:break-word}
 .sheet-body h1,.sheet-body h2,.sheet-body h3{line-height:1.25;margin-top:0}
-.sheet-body h2{margin-top:1.4rem}
+.sheet-body h2{margin-top:2.3rem}
+.sheet-body h3{margin-top:1.65rem}
+.sheet-body > :first-child{margin-top:0}
+.sheet-body p{text-wrap:pretty}
 .sheet-body blockquote{margin:1rem 0;padding:.1rem 1rem;border-left:4px solid var(--link);background:var(--note)}
 .wide{overflow-x:auto}table{border-collapse:collapse}th,td{border:1px solid var(--line);padding:.4rem .6rem;text-align:left;vertical-align:top}
 figure{margin:1.2rem 0}img{max-width:100%;height:auto}figcaption{color:var(--soft);font-size:.92rem}
@@ -138,25 +141,26 @@ fn contents(edition: &Edition, editions: &[Edition]) -> String {
     if !edition.chapters.is_empty() {
         let file = |extension: &str| format!("<a href=\"{0}.{extension}\">{extension}</a>", edition.file_name);
         body.push_str(&format!(
-            "<p><a href=\"read/index.html\">{}</a></p>\n<p>{}: {}, {}</p>\n<h2>{}</h2>\n<ol>\n",
+            "<p><a href=\"read/index.html\">{}</a></p>\n<p>{}: {}, {}</p>\n<h2>{}</h2>\n<ul class=\"toc\">\n",
             escape(&edition.labels.read_mode),
             escape(&edition.labels.download),
             file("docx"),
             file("pdf"),
             escape(&edition.labels.contents)
         ));
-        for chapter in &edition.chapters {
+        for (chapter_idx, chapter) in edition.chapters.iter().enumerate() {
+            let chapter_num = chapter_idx + 1;
             let address = format!("{}/index.html", chapter.name);
             let topics: String = topics(chapter)
                 .enumerate()
-                .map(|(i, t)| format!("<li><a href=\"{address}#t{}\">{}</a></li>", i + 1, escape(&t)))
+                .map(|(i, t)| format!("<li><a href=\"{address}#t{}\">{chapter_num}.{} {}</a></li>", i + 1, i + 1, escape(&t)))
                 .collect();
             body.push_str(&format!(
-                "<li><a href=\"{address}\">{}</a>\n<ul>{topics}</ul></li>\n",
+                "<li><a href=\"{address}\">{chapter_num}. {}</a>\n<ul>{topics}</ul></li>\n",
                 escape(&title(chapter))
             ));
         }
-        body.push_str("</ol>\n");
+        body.push_str("</ul>\n");
     }
     let up = if edition.locale.is_some() { "../" } else { "" };
     page(edition, &edition.title, &languages(edition, editions, up, ""), &body)
@@ -164,9 +168,16 @@ fn contents(edition: &Edition, editions: &[Edition]) -> String {
 
 fn chapter_page(edition: &Edition, editions: &[Edition], index: usize) -> String {
     let chapter = &edition.chapters[index];
+    let chapter_num = index + 1;
     let link = |i: usize, label: &str| {
         edition.chapters.get(i).map_or(String::new(), |c| {
-            format!("<a href=\"../{}/index.html\">{}: {}</a>", c.name, escape(label), escape(&title(c)))
+            format!(
+                "<a href=\"../{}/index.html\">{}: {}. {}</a>",
+                c.name,
+                escape(label),
+                i + 1,
+                escape(&title(c))
+            )
         })
     };
     let up = if edition.locale.is_some() { "../../" } else { "../" };
@@ -181,8 +192,8 @@ fn chapter_page(edition: &Edition, editions: &[Edition], index: usize) -> String
         index.checked_sub(1).map_or(String::new(), |i| link(i, &edition.labels.previous)),
         link(index + 1, &edition.labels.next)
     );
-    let body = format!("{}<nav>{around}</nav>\n", render(&chapter.text));
-    page(edition, &format!("{} - {}", title(chapter), edition.title), &nav, &body)
+    let body = format!("{}<nav>{around}</nav>\n", render(&chapter.text, chapter_num));
+    page(edition, &format!("{chapter_num}. {} - {}", title(chapter), edition.title), &nav, &body)
 }
 
 fn is_safe_link(dest: &str) -> bool {
@@ -215,16 +226,24 @@ fn push_markdown(out: &mut String, source: &str) {
 }
 
 /// The chapter as HTML. Topics get the ids `t1`, `t2`…, the same in every language.
-fn render(markdown: &str) -> String {
-    let mut topic = 0;
-    render_with_figure_prefix(markdown, "", &mut topic)
+fn render(markdown: &str, chapter_num: usize) -> String {
+    let (mut topic_id, mut chapter_topic) = (0, 0);
+    render_with_figure_prefix(markdown, "", chapter_num, &mut topic_id, &mut chapter_topic)
 }
 
-fn render_with_figure_prefix(markdown: &str, figure_prefix: &str, topic: &mut usize) -> String {
+fn render_with_figure_prefix(markdown: &str, figure_prefix: &str, chapter_num: usize, topic_id: &mut usize, chapter_topic: &mut usize) -> String {
     let mut source = String::new();
     let mut out = String::new();
+    let mut in_fence = false;
     for line in markdown.lines() {
-        if let Some(figure) = text::figure(line) {
+        if line.trim_start().starts_with("```") {
+            in_fence = !in_fence;
+            source.push_str(line);
+            source.push('\n');
+        } else if in_fence {
+            source.push_str(line);
+            source.push('\n');
+        } else if let Some(figure) = text::figure(line) {
             push_markdown(&mut out, &source);
             source.clear();
             let file = escape(&format!("{figure_prefix}{}", figure.file));
@@ -232,9 +251,12 @@ fn render_with_figure_prefix(markdown: &str, figure_prefix: &str, topic: &mut us
             out.push_str(&format!(
                 "<figure><img src=\"{file}\" alt=\"{alt}\"><figcaption>{caption}</figcaption></figure>\n"
             ));
-        } else if line.starts_with("## ") {
-            *topic += 1;
-            source.push_str(&format!("{line} {{#t{topic}}}\n"));
+        } else if let Some(rest) = line.strip_prefix("# ") {
+            source.push_str(&format!("# {chapter_num}. {rest}\n"));
+        } else if let Some(rest) = line.strip_prefix("## ") {
+            *topic_id += 1;
+            *chapter_topic += 1;
+            source.push_str(&format!("## {chapter_num}.{chapter_topic} {rest} {{#t{topic_id}}}\n"));
         } else {
             source.push_str(line);
             source.push('\n');
@@ -299,12 +321,18 @@ fn reading_mode(edition: &Edition, editions: &[Edition]) -> String {
         ),
         true,
     )];
-    let mut topic = 0;
-    for chapter in &edition.chapters {
-        let chapter_title = title(chapter);
+    let mut topic_id = 0;
+    for (chapter_idx, chapter) in edition.chapters.iter().enumerate() {
+        let chapter_num = chapter_idx + 1;
+        let mut chapter_topic = 0;
+        let chapter_title = format!("{chapter_num}. {}", title(chapter));
         let prefix = format!("../{}/", chapter.name);
         for chunk in paginate(&markdown_blocks(&chapter.text), 1400) {
-            pages.push((chapter_title.clone(), render_with_figure_prefix(&chunk, &prefix, &mut topic), false));
+            pages.push((
+                chapter_title.clone(),
+                render_with_figure_prefix(&chunk, &prefix, chapter_num, &mut topic_id, &mut chapter_topic),
+                false,
+            ));
         }
     }
     let total = pages.len();
@@ -422,10 +450,21 @@ mod tests {
             assert!(portuguese.contains(piece), "{piece}");
         }
         let book_mode = fs::read_to_string(site.join("pt-br/read/index.html")).unwrap();
-        for piece in ["Ler como livro", "id=\"p1\"", "id=\"p2\"", "href=\"index.html#p2\"", "<span>2 / "] {
+        for piece in [
+            "Ler como livro",
+            "id=\"p1\"",
+            "id=\"p2\"",
+            "href=\"index.html#p2\"",
+            "<span>2 / ",
+            "1. Primeiro capítulo",
+        ] {
             assert!(book_mode.contains(piece), "{piece}");
         }
         assert!(!book_mode.contains("<span>1 / "), "cover page must not show 1 / N footer");
+        let toc = fs::read_to_string(site.join("index.html")).unwrap();
+        assert!(toc.contains("1. First chapter") && toc.contains("2. Second chapter"), "{toc}");
+        let ch1 = fs::read_to_string(site.join("01-first/index.html")).unwrap();
+        assert!(ch1.contains("<h1>1. First chapter</h1>"), "{ch1}");
     }
 
     #[test]
@@ -443,7 +482,10 @@ mod tests {
 
     #[test]
     fn raw_html_and_unsafe_links_are_stripped() {
-        let html = render("# T\n\n<script>alert(1)</script>\n\nSee [bad](javascript:alert(1)) and [good](https://example.org).\n");
+        let html = render(
+            "# T\n\n<script>alert(1)</script>\n\nSee [bad](javascript:alert(1)) and [good](https://example.org).\n",
+            1,
+        );
         assert!(!html.contains("<script"), "{html}");
         assert!(!html.contains("javascript:"), "{html}");
         assert!(html.contains("bad") && html.contains("href=\"https://example.org\""), "{html}");
