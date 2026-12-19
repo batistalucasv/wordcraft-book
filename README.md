@@ -43,6 +43,10 @@ English is the source. Each chapter has one catalog per language, `chapters/<cha
 - `cargo xtask i18n` shows how much is done.
 - To add a language, add its locale to `translations` in `book.toml`, copy `i18n/pt-br.tsv` to `i18n/<locale>.tsv` and translate it, then run `cargo xtask i18n --update`.
 
+## Illustrations
+
+A figure is a line of its own: `![caption](figures/file.png "alt text")`. One that does not exist yet is `![caption](missing/file.png "what it must show")`. The book then shows "Illustration to come" in that place, and the chapter's `missing-figures.md` lists the file, the heading it goes under and what to capture. `cargo xtask figures` counts them for the whole book, and `--update` rewrites the lists.
+
 ## Licence
 
 Text and figures: [CC BY-SA 4.0](LICENSE). Tools: [MIT](LICENSE-MIT-tools). ArtCraft and WordCraft names, logos and icons are trademarks of ArtCraft and are not covered.
