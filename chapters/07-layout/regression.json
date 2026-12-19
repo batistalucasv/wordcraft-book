@@ -1,0 +1,192 @@
+{
+  "headings": [
+    "1 Page layout",
+    "2 Margins, orientation and size",
+    "3 Set the white space around the text",
+    "3 Turn the page",
+    "3 Choose the paper",
+    "3 The Page Setup dialog",
+    "3 Turn the text sideways",
+    "3 Make a document fit on one page",
+    "2 Columns and breaks",
+    "3 What a section is",
+    "3 Start a new page, column or line",
+    "3 Put one landscape page in a portrait document",
+    "3 Set the number of columns",
+    "3 Move text to the next column",
+    "3 Other section settings",
+    "2 Line numbers and hyphenation",
+    "3 Number the lines",
+    "3 Break long words with hyphens",
+    "2 Indents and spacing",
+    "3 Indent from the left and right",
+    "3 Add space before and after",
+    "2 Arrange objects",
+    "3 Place an object on the page",
+    "3 Wrap text around an object",
+    "3 Stack objects",
+    "3 Align, group and rotate"
+  ],
+  "tables": [
+    "7x3"
+  ],
+  "figures": [],
+  "list_items": 98,
+  "commands": {
+    "arrange.align": {
+      "label": "Align",
+      "location": "Layout › Arrange",
+      "shortcut": ""
+    },
+    "arrange.bringForward": {
+      "label": "Bring Forward",
+      "location": "Layout › Arrange",
+      "shortcut": ""
+    },
+    "arrange.group": {
+      "label": "Group",
+      "location": "Layout › Arrange",
+      "shortcut": ""
+    },
+    "arrange.moveWithText": {
+      "label": "Move with Text",
+      "location": "Layout › Arrange › Wrap Text",
+      "shortcut": ""
+    },
+    "arrange.position": {
+      "label": "Position",
+      "location": "Layout › Arrange",
+      "shortcut": ""
+    },
+    "arrange.rotate": {
+      "label": "Rotate",
+      "location": "Layout › Arrange",
+      "shortcut": ""
+    },
+    "arrange.rotation": {
+      "label": "Rotation",
+      "location": "Layout › Arrange",
+      "shortcut": ""
+    },
+    "arrange.selectionPane": {
+      "label": "Selection Pane",
+      "location": "Layout › Arrange",
+      "shortcut": ""
+    },
+    "arrange.sendBackward": {
+      "label": "Send Backward",
+      "location": "Layout › Arrange",
+      "shortcut": ""
+    },
+    "arrange.ungroup": {
+      "label": "Ungroup",
+      "location": "Layout › Arrange",
+      "shortcut": ""
+    },
+    "arrange.wrap": {
+      "label": "Wrap Text",
+      "location": "Layout › Arrange",
+      "shortcut": ""
+    },
+    "arrange.wrapText": {
+      "label": "Wrap Text Sides",
+      "location": "Layout › Arrange",
+      "shortcut": ""
+    },
+    "layout.break": {
+      "label": "Breaks",
+      "location": "Layout › Page Setup",
+      "shortcut": ""
+    },
+    "layout.columns": {
+      "label": "Columns",
+      "location": "Layout › Page Setup",
+      "shortcut": ""
+    },
+    "layout.differentFirstPage": {
+      "label": "Different First Page",
+      "location": "Header & Footer › Options",
+      "shortcut": ""
+    },
+    "layout.differentOddEven": {
+      "label": "Different Odd & Even Pages",
+      "location": "Header & Footer › Options",
+      "shortcut": ""
+    },
+    "layout.documentGrid": {
+      "label": "Document Grid",
+      "location": "Layout › Page Setup › Document Grid",
+      "shortcut": ""
+    },
+    "layout.fitOnePage": {
+      "label": "Fit One Page",
+      "location": "Layout › Page Setup",
+      "shortcut": ""
+    },
+    "layout.hyphenation": {
+      "label": "Hyphenation",
+      "location": "Layout › Page Setup",
+      "shortcut": ""
+    },
+    "layout.lineNumbers": {
+      "label": "Line Numbers",
+      "location": "Layout › Page Setup",
+      "shortcut": ""
+    },
+    "layout.manualHyphenation": {
+      "label": "Manual Hyphenation",
+      "location": "Layout › Page Setup › Hyphenation",
+      "shortcut": ""
+    },
+    "layout.margins": {
+      "label": "Margins",
+      "location": "Layout › Page Setup",
+      "shortcut": ""
+    },
+    "layout.orientation": {
+      "label": "Orientation",
+      "location": "Layout › Page Setup",
+      "shortcut": ""
+    },
+    "layout.pageSetup": {
+      "label": "Page Setup",
+      "location": "Layout › Page Setup",
+      "shortcut": ""
+    },
+    "layout.sectionRtl": {
+      "label": "Right-to-Left Section",
+      "location": "Layout › Page Setup",
+      "shortcut": ""
+    },
+    "layout.size": {
+      "label": "Size",
+      "location": "Layout › Page Setup",
+      "shortcut": ""
+    },
+    "layout.textDirection": {
+      "label": "Text Direction",
+      "location": "Layout › Page Setup",
+      "shortcut": ""
+    },
+    "layout.verticalAlign": {
+      "label": "Vertical Alignment",
+      "location": "Layout › Page Setup › Layout",
+      "shortcut": ""
+    },
+    "para.indents": {
+      "label": "Indents",
+      "location": "Layout › Paragraph",
+      "shortcut": ""
+    },
+    "para.spacing": {
+      "label": "Paragraph Spacing",
+      "location": "Layout › Paragraph",
+      "shortcut": ""
+    },
+    "text.columnBreak": {
+      "label": "Column Break",
+      "location": "Layout › Breaks",
+      "shortcut": "Mod+Shift+Enter"
+    }
+  }
+}
