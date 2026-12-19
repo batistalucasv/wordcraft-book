@@ -31,7 +31,7 @@ jobs:
           mkdir "$RUNNER_TEMP/wordcraft"
           tar xzf "$RUNNER_TEMP/wordcraft.tar.gz" -C "$RUNNER_TEMP/wordcraft" --strip-components 1
           echo "$RUNNER_TEMP/wordcraft/bin" >> "$GITHUB_PATH"
-      - name: Format, lints, tests, source check and build
+      - name: Format, lints, tests, source check, build and regression
         run: cargo xtask ci
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

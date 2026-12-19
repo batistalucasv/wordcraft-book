@@ -27,6 +27,9 @@ pub struct WordCraft {
 #[derive(Deserialize)]
 pub struct ChapterConfig {
     pub title: String,
+    /// Ids of the WordCraft commands the chapter explains.
+    #[serde(default)]
+    pub commands: Vec<String>,
 }
 
 /// An entry of a chapter's `references.toml`.
