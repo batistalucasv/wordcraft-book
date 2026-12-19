@@ -1,0 +1,219 @@
+# context<TAB>English<TAB>translation. Delete a row's # once it is translated.
+	Draw and Design	Desenhar e Design
+	This chapter covers two tabs of the ribbon. The **Draw** tab is for ink: you draw and write on the page with a pen, a pencil or a highlighter, you erase what you do not want, and you can turn rough sketches into clean shapes. The **Design** tab is for the look of the whole document: its fonts, its colors, the style of its headings, the space between paragraphs, and the page itself, with a color, a watermark and a border.	Este capítulo trata de duas guias da faixa de opções. A guia **Desenhar** serve para a tinta: você desenha e escreve na página com uma caneta, um lápis ou um marca-texto, apaga o que não quer e pode transformar rascunhos em formas limpas. A guia **Design** serve para o visual do documento inteiro: as fontes, as cores, o estilo dos títulos, o espaço entre os parágrafos e a própria página, com uma cor, uma marca-d'água e uma borda.
+	The two tabs work in different ways. Draw adds small objects to the page, one stroke at a time. Design changes the document as a whole, with one click. Keep that difference in mind as you read.	As duas guias funcionam de maneiras diferentes. Desenhar adiciona pequenos objetos à página, um traço de cada vez. Design muda o documento como um todo, com um clique. Tenha essa diferença em mente durante a leitura.
+	Before you start, one rule for the keyboard. In this book, `Ctrl` means the `Ctrl` key on Windows and Linux and the `Command` key on macOS. Most buttons in these two tabs have no keyboard shortcut. They work with the mouse, a pen or a finger on a touch screen.	Antes de começar, uma regra sobre o teclado. Neste livro, `Ctrl` significa a tecla `Ctrl` no Windows e no Linux e a tecla `Command` no macOS. A maioria dos botões destas duas guias não tem atalho de teclado. Eles funcionam com o mouse, com uma caneta ou com o dedo em uma tela sensível ao toque.
+	Pens and eraser	Canetas e borracha
+	The first group of the Draw tab is called **Drawing Tools**. It holds the tools that decide what happens when you drag across the page.	O primeiro grupo da guia Desenhar se chama **Ferramentas de desenho**. Ele reúne as ferramentas que decidem o que acontece quando você arrasta o ponteiro pela página.
+	Each stroke you draw is kept in the document as a shape that floats on the page. It is tied to the paragraph under the place where the stroke starts. If you add text above that paragraph, the ink moves down with it. A pen or pencil stroke lies in front of the text. A highlighter stroke lies behind the text, so the words stay easy to read.	Cada traço que você desenha fica guardado no documento como uma forma que flutua sobre a página. Ele fica preso ao parágrafo que está sob o ponto onde o traço começa. Se você adicionar texto acima desse parágrafo, a tinta desce junto com ele. Um traço de caneta ou de lápis fica na frente do texto. Um traço de marca-texto fica atrás do texto, para que as palavras continuem fáceis de ler.
+	The Draw tab with the Drawing Tools group, and a page with ink on it	A guia Desenhar com o grupo Ferramentas de desenho e uma página com tinta
+	Choose a pen	Escolha uma caneta
+	The three pens are *Pen*, *Pencil* and *Highlighter*. Each one remembers its own color and thickness.	As três canetas são *Caneta*, *Lápis* e *Marca-texto*. Cada uma lembra a própria cor e a própria espessura.
+	Pen	Caneta
+	Starts as	Começa como
+	Thickness	Espessura
+	Looks like	Aparência
+	Black, 1.5 pt	Preta, 1,5 pt
+	0.5, 1, 1.5, 2.5, 3.5 or 5 pt	0,5, 1, 1,5, 2,5, 3,5 ou 5 pt
+	Solid ink	Tinta sólida
+	Pencil	Lápis
+	Dark gray, 1 pt	Cinza-escuro, 1 pt
+	A little lighter than the pen	Um pouco mais clara que a caneta
+	Highlighter	Marca-texto
+	Yellow, 12 pt	Amarelo, 12 pt
+	4, 8, 12, 18 or 24 pt	4, 8, 12, 18 ou 24 pt
+	Half see-through, behind the text	Meio transparente, atrás do texto
+	To draw:	Para desenhar:
+	Click the **Draw** tab.	Clique na guia **Desenhar**.
+	In **Drawing Tools**, click **Pen**, **Pencil** or **Highlighter**. The button stays pressed to show which tool is active.	Em **Ferramentas de desenho**, clique em **Caneta**, **Lápis** ou **Marca-texto**. O botão fica pressionado para mostrar qual ferramenta está ativa.
+	Drag across the page. The stroke appears while you drag and becomes part of the document when you let go.	Arraste pela página. O traço aparece enquanto você arrasta e passa a fazer parte do documento quando você solta.
+	Click **Select** when you are done. You can also press `Esc`.	Clique em **Selecionar** quando terminar. Você também pode pressionar `Esc`.
+	Each stroke is one step in the undo list, so `Ctrl+Z` removes the last stroke.	Cada traço é uma etapa na lista de desfazer, então `Ctrl+Z` remove o último traço.
+	A page can hold up to 2,000 strokes.	Uma página pode ter até 2.000 traços.
+	Change the color and the thickness	Mude a cor e a espessura
+	Two small buttons sit beside the pens: *Color* and *Thickness*. They show only their icons.	Dois botões pequenos ficam ao lado das canetas: *Cor* e *Espessura*. Eles mostram apenas os ícones.
+	Pick up the pen you want to change.	Pegue a caneta que você quer mudar.
+	Click the **Color** button's menu arrow and choose a color from the menu. The small bar under the icon shows the color now in use.	Clique na seta do menu do botão **Cor** e escolha uma cor no menu. A barra pequena sob o ícone mostra a cor em uso.
+	Click **Thickness** and choose a size. The size now in use has a mark beside it.	Clique em **Espessura** e escolha um tamanho. O tamanho em uso tem uma marca ao lado.
+	The change applies to the pen in use, and to the strokes you draw from now on. Strokes already on the page keep their look. To recolor strokes that are already there, select them with the lasso, as described below.	A mudança vale para a caneta em uso e para os traços que você desenhar a partir daí. Os traços que já estão na página mantêm o visual. Para mudar a cor de traços que já estão lá, selecione-os com o laço, como descrito adiante.
+	**Tip:** A click on the main part of the **Color** button picks up the pen again without changing anything. Use it when you switched to the eraser and want to go back.	**Dica:** um clique na parte principal do botão **Cor** pega a caneta de novo sem mudar nada. Use esse clique quando você tiver trocado para a borracha e quiser voltar.
+	Keep your favorite pens	Guarde suas canetas favoritas
+	If you often use the same pen, such as a thin red pen for corrections, you can keep it on the ribbon. This is the *Add Pen* feature.	Se você usa sempre a mesma caneta, como uma caneta vermelha fina para correções, pode deixá-la na faixa de opções. Esse é o recurso *Adicionar caneta*.
+	Pick up a pen and set its color and thickness.	Pegue uma caneta e ajuste a cor e a espessura.
+	Click **Add Pen** in **Drawing Tools**, then choose **Pen**, **Pencil** or **Highlighter**. The new pen starts with the color and thickness that kind of pen has now.	Clique em **Adicionar caneta** em **Ferramentas de desenho** e escolha **Caneta**, **Lápis** ou **Marca-texto**. A nova caneta começa com a cor e a espessura que esse tipo de caneta tem agora.
+	The pen appears in the group, next to the three standard ones, with a small bar that shows its color and thickness. Click it at any time to pick it up. Point at it to see its kind, size and color.	A caneta aparece no grupo, ao lado das três padrão, com uma barra pequena que mostra a cor e a espessura. Clique nela a qualquer momento para pegá-la. Aponte para ela para ver o tipo, o tamanho e a cor.
+	To remove a pen you added, right-click it and choose **Remove Pen**. The gallery holds up to 24 pens. WordCraft keeps your pens between sessions. The three standard pens cannot be removed.	Para remover uma caneta que você adicionou, clique nela com o botão direito e escolha **Remover caneta**. A galeria guarda até 24 canetas. O WordCraft mantém suas canetas entre uma sessão e outra. As três canetas padrão não podem ser removidas.
+	When a pen from the gallery is in use, changing its color or thickness changes that pen in the gallery too.	Quando uma caneta da galeria está em uso, mudar a cor ou a espessura muda essa caneta também na galeria.
+	Erase ink	Apague a tinta
+	The *Eraser* removes whole strokes. It does not rub out part of a stroke.	A *Borracha* remove traços inteiros. Ela não apaga só uma parte de um traço.
+	In **Drawing Tools**, click **Eraser**.	Em **Ferramentas de desenho**, clique em **Borracha**.
+	Click a stroke, or drag across several strokes. Each stroke the pointer touches is deleted. The pointer does not need to be exactly on the line: a small distance to the side is enough.	Clique em um traço ou arraste por vários traços. Cada traço que o ponteiro tocar é excluído. O ponteiro não precisa estar exatamente sobre a linha: uma pequena distância ao lado já basta.
+	Click **Select** or press `Esc` to stop.	Clique em **Selecionar** ou pressione `Esc` para parar.
+	One drag is one step in the undo list, however many strokes it removed.	Um arrasto é uma etapa na lista de desfazer, não importa quantos traços ele removeu.
+	Two limits are worth knowing:	Dois limites são bons de conhecer:
+	The eraser only works on ink. A stroke that was turned into a shape (see the next topic) is no longer ink, so the eraser skips it. Select the shape and press `Delete`, or use the lasso.	A borracha só funciona com tinta. Um traço que virou forma (veja o próximo tópico) deixa de ser tinta, e a borracha o ignora. Selecione a forma e pressione `Delete`, ou use o laço.
+	While ink is hidden, you cannot erase it. Hide Ink is described at the end of this topic.	Enquanto a tinta está oculta, você não pode apagá-la. O botão Ocultar tinta é descrito no fim deste tópico.
+	The **Eraser** in the Table Layout tab is a different tool. It removes cell borders inside a table.	A **Borracha** da guia Layout de tabela é outra ferramenta. Ela remove bordas de células dentro de uma tabela.
+	Select ink with the lasso	Selecione tinta com o laço
+	The *Lasso* picks up ink and drawings by drawing a loop around them. You can then move, recolor or delete what you picked.	O *Laço* pega tinta e desenhos ao traçar uma volta ao redor deles. Depois você pode mover, mudar a cor ou excluir o que pegou.
+	In **Drawing Tools**, click **Lasso**.	Em **Ferramentas de desenho**, clique em **Laço**.
+	Drag a loop around the strokes. Let go to close the loop. A dashed outline shows what is selected.	Arraste uma volta ao redor dos traços. Solte para fechar a volta. Um contorno tracejado mostra o que está selecionado.
+	Drag the selection to move it, or press `Delete` to delete it. To recolor it, choose a color with the **Color** button. While something is selected, that button recolors the selection instead of changing the pen.	Arraste a seleção para movê-la ou pressione `Delete` para excluí-la. Para mudar a cor, escolha uma cor com o botão **Cor**. Enquanto algo está selecionado, esse botão muda a cor da seleção em vez de mudar a caneta.
+	Press `Esc`, or click without dragging, to let the selection go.	Pressione `Esc`, ou clique sem arrastar, para soltar a seleção.
+	A stroke is picked when most of it is inside the loop (about six tenths of its points). Other drawings, such as shapes, are picked when their center is inside the loop. The loop must have at least three points, and it works on one page at a time. Moving, recoloring and deleting are each one undo step.	Um traço é pego quando a maior parte dele está dentro da volta (cerca de seis décimos dos seus pontos). Outros desenhos, como formas, são pegos quando o centro deles está dentro da volta. A volta precisa ter pelo menos três pontos e vale para uma página de cada vez. Mover, mudar a cor e excluir são, cada um, uma etapa de desfazer.
+	**Tip:** The lasso is the quickest way to remove a shape that came from ink, and the only way to move many strokes together.	**Dica:** o laço é o jeito mais rápido de remover uma forma que veio de tinta e o único jeito de mover muitos traços juntos.
+	Hide and replay ink	Oculte e reproduza a tinta
+	Ink can get in the way when you read or edit text. Click **Review** > **Ink** > **Hide Ink** to hide all of it. Click the button again to show the ink. The strokes stay in the document. While ink is hidden, the eraser and the lasso do not see it.	A tinta pode atrapalhar quando você lê ou edita o texto. Clique em **Revisão** > **Tinta** > **Ocultar tinta** para ocultar toda ela. Clique no botão de novo para mostrar a tinta. Os traços continuam no documento. Enquanto a tinta está oculta, a borracha e o laço não a enxergam.
+	Ink also remembers the order in which you drew it. The **Replay** group has the *Ink Replay* button. It plays your strokes again on the page, one after the other, in the order you drew them. A bar at the bottom of the window has **Rewind**, **Play** or **Pause**, **Forward** and **Close** buttons. It also says which stroke is showing, as "Stroke 3 of 12". Press `Esc` or click **Close** to stop.	A tinta também lembra a ordem em que você a desenhou. O grupo **Reproduzir** tem o botão *Reproduzir tinta*. Ele mostra seus traços de novo na página, um depois do outro, na ordem em que você os desenhou. Uma barra na parte de baixo da janela tem os botões **Retroceder**, **Reproduzir** ou **Pausar**, **Avançar** e **Fechar**. Ela também diz qual traço está aparecendo, como "Traço 3 de 12". Pressione `Esc` ou clique em **Fechar** para parar.
+	If the document has no ink, Ink Replay says so and does not start. Ink that came from another program may have no recorded order. WordCraft plays that ink first, in document order.	Se o documento não tem tinta, o recurso Reproduzir tinta avisa e não começa. A tinta que veio de outro programa pode não ter ordem registrada. O WordCraft reproduz essa tinta primeiro, na ordem do documento.
+	Convert ink	Converter tinta
+	Hand-drawn lines are rarely straight, and hand-drawn circles are rarely round. The **Convert** group turns your ink into clean shapes that you can resize, fill and format like any other shape.	Linhas feitas à mão raramente são retas, e círculos feitos à mão raramente são redondos. O grupo **Converter** transforma sua tinta em formas limpas, que você pode redimensionar, preencher e formatar como qualquer outra forma.
+	Turn ink into shapes as you draw	Transforme tinta em formas enquanto desenha
+	*Ink to Shape* is a switch. When it is on, each pen or pencil stroke that looks like a shape becomes that shape the moment you lift the pen.	*Tinta para forma* é uma chave liga/desliga. Quando ela está ligada, cada traço de caneta ou de lápis que parece uma forma vira essa forma no instante em que você levanta a caneta.
+	In the **Convert** group, click **Ink to Shape**. The button stays pressed while the switch is on.	No grupo **Converter**, clique em **Tinta para forma**. O botão fica pressionado enquanto a chave está ligada.
+	Pick up a pen or a pencil and draw. Draw a rectangle, a circle or an arrow in one or two strokes.	Pegue uma caneta ou um lápis e desenhe. Desenhe um retângulo, um círculo ou uma seta em um ou dois traços.
+	Click **Ink to Shape** again to turn the switch off.	Clique em **Tinta para forma** de novo para desligar a chave.
+	WordCraft knows these shapes:	O WordCraft conhece estas formas:
+	A straight line.	Uma linha reta.
+	An arrow, with a head at the end.	Uma seta, com a ponta no fim.
+	A rectangle, or a square when the sides are nearly equal.	Um retângulo, ou um quadrado quando os lados são quase iguais.
+	An ellipse, or a circle when it is nearly round.	Uma elipse, ou um círculo quando ela é quase redonda.
+	A triangle, or another closed shape with up to eight corners.	Um triângulo, ou outra forma fechada com até oito cantos.
+	A line and an arrowhead that you draw as two strokes become one arrow. It does not matter which one you draw first, as long as the two strokes are close to each other.	Uma linha e uma ponta de seta que você desenha em dois traços viram uma única seta. Não importa qual dos dois você desenha primeiro, desde que os dois traços estejam próximos.
+	The new shape keeps the color and thickness of the stroke and the place where you drew it. A scribble, a curve, a letter or a very small mark stays as ink. The smallest stroke that can change is about 6 pt on its longer side.	A nova forma mantém a cor e a espessura do traço e o lugar onde você o desenhou. Um rabisco, uma curva, uma letra ou uma marca muito pequena continua como tinta. O menor traço que pode mudar tem cerca de 6 pt no lado maior.
+	The highlighter is never converted. Neither is a stroke that was turned or flipped after you drew it.	O marca-texto nunca é convertido. Um traço que foi girado ou invertido depois de desenhado também não.
+	**Tip:** The switch works while you draw, so it is a good way to sketch boxes and arrows quickly. If a stroke does not become a shape, it stays as ink. You can erase it and draw it again.	**Dica:** a chave funciona enquanto você desenha, então é um bom jeito de fazer esboços rápidos de caixas e setas. Se um traço não virar forma, ele continua como tinta. Você pode apagá-lo e desenhá-lo de novo.
+	Convert ink you already drew	Converta a tinta que você já desenhou
+	You do not have to decide in advance. The same button also works on ink that is already on the page.	Você não precisa decidir antes. O mesmo botão também funciona com a tinta que já está na página.
+	Click **Lasso** and drag a loop around the strokes you want to convert.	Clique em **Laço** e arraste uma volta ao redor dos traços que você quer converter.
+	Click **Ink to Shape**. The button turns the selected strokes into shapes. It does not turn the switch on or off in this case.	Clique em **Tinta para forma**. Nesse caso, o botão transforma os traços selecionados em formas. Ele não liga nem desliga a chave.
+	WordCraft changes each stroke that looks like a shape and leaves the others. If none of the selected strokes looks like a shape, it tells you so and changes nothing.	O WordCraft muda cada traço que parece uma forma e deixa os outros. Se nenhum dos traços selecionados parecer uma forma, ele avisa e não muda nada.
+	The whole conversion is one undo step. The converted shapes stay selected, so you can recolor or move them right away.	A conversão inteira é uma etapa de desfazer. As formas convertidas continuam selecionadas, então você pode mudar a cor ou movê-las em seguida.
+	What is not available: Ink to Math	O que não está disponível: Tinta para equação
+	The **Convert** group also has a button called **Ink to Math**. In WordCraft 0.21.0 this button is dimmed and does nothing. It needs a handwriting recognition service from the operating system, and the alpha does not have one.	O grupo **Converter** também tem um botão chamado **Tinta para equação**. No WordCraft 0.21.0, esse botão aparece esmaecido e não faz nada. Ele precisa de um serviço de reconhecimento de escrita à mão do sistema operacional, e a versão alfa não tem um.
+	Themes and style sets	Temas e conjuntos de estilos
+	The **Design** tab starts with the look of the whole document. Two groups do the work: **Themes** and **Document Formatting**.	A guia **Design** começa com o visual do documento inteiro. Dois grupos fazem o trabalho: **Temas** e **Formatação do documento**.
+	Here is the idea. A document has a **theme**: a set of fonts and colors. It also has a **style set**: the way the headings and the title are drawn, for example with a line under them. When you change either one, the change goes through the entire document at once. You do not select any text first.	A ideia é esta. Um documento tem um **tema**: um conjunto de fontes e cores. Ele também tem um **conjunto de estilos**: o jeito como os títulos são desenhados, por exemplo com uma linha embaixo. Quando você muda um dos dois, a mudança passa pelo documento inteiro de uma vez. Você não precisa selecionar nenhum texto antes.
+	There is one condition. These tools change *styles*, not individual words. A style is a named set of formatting, such as Heading 1 or Normal. Styles are the subject of chapter 4. If your headings use the heading styles, and your body text uses Normal, the whole document follows the theme. If you formatted headings by hand, for example by selecting a title and choosing a font and a color, that hand formatting wins. Those headings will not change.	Há uma condição. Essas ferramentas mudam *estilos*, não palavras individuais. Um estilo é um conjunto de formatação com nome, como Título 1 ou Normal. Os estilos são o assunto do capítulo 4. Se os seus títulos usam os estilos de título e o texto do corpo usa Normal, o documento inteiro acompanha o tema. Se você formatou os títulos à mão, por exemplo selecionando um título e escolhendo uma fonte e uma cor, essa formatação manual prevalece. Esses títulos não mudam.
+	You can see this in a short test. Take a document with a Heading 1 title, then select the title and give it the font Courier New and the color red. Now apply a theme. The Heading 2 and Heading 3 lines change at once. The title keeps its red Courier New, because that formatting was applied directly to the text and not to the style.	Dá para ver isso em um teste curto. Pegue um documento com um título em Título 1, selecione o título e dê a ele a fonte Courier New e a cor vermelha. Agora aplique um tema. As linhas de Título 2 e Título 3 mudam na hora. O título mantém o Courier New vermelho, porque essa formatação foi aplicada direto no texto e não no estilo.
+	So, before you use Design, apply styles to your text. If you want a heading to look different, change its style, not the heading.	Portanto, antes de usar o Design, aplique estilos ao seu texto. Se você quer que um título tenha outro visual, mude o estilo dele, não o título.
+	The Design tab with the Themes menu open	A guia Design com o menu Temas aberto
+	Change the whole look with a theme	Mude todo o visual com um tema
+	A *Theme* gives the document a pair of fonts and a set of colors in one click.	Um *Tema* dá ao documento um par de fontes e um conjunto de cores em um clique.
+	Click the **Design** tab.	Clique na guia **Design**.
+	Click **Themes** in the **Themes** group.	Clique em **Temas** no grupo **Temas**.
+	Choose a theme from the list.	Escolha um tema na lista.
+	WordCraft 0.21.0 has six themes:	O WordCraft 0.21.0 tem seis temas:
+	Theme	Tema
+	Heading font	Fonte dos títulos
+	Body font	Fonte do corpo
+	Craft	Craft
+	The WordCraft default	O padrão do WordCraft
+	Studio	Studio
+	Georgia	Georgia
+	Gallery	Gallery
+	Helvetica Neue	Helvetica Neue
+	Atelier	Atelier
+	Palatino	Palatino
+	Darkroom	Darkroom
+	Futura	Futura
+	Avenir Next	Avenir Next
+	Sketchbook	Sketchbook
+	Gill Sans	Gill Sans
+	A theme does three things:	Um tema faz três coisas:
+	It sets the heading font and the body font.	Define a fonte dos títulos e a fonte do corpo.
+	It colors the headings (Heading 1 to Heading 5) and the Intense Quote, Intense Emphasis and Intense Reference styles with the first color of the theme. The lines under or over those styles take that color too.	Pinta os títulos (Título 1 a Título 5) e os estilos Citação destacada, Ênfase intensa e Referência destacada com a primeira cor do tema. As linhas abaixo ou acima desses estilos também recebem essa cor.
+	It replaces the theme colors that the color menus offer, and it remembers its name.	Substitui as cores do tema que os menus de cores oferecem e guarda o próprio nome.
+	Fonts you set by hand on a run of text stay as they are. Font sizes are not changed by a theme.	Fontes que você definiu à mão em um trecho de texto continuam como estão. Os tamanhos de fonte não são mudados por um tema.
+	**Tip:** Applying a theme is safe to repeat. If you do not like the result, choose another theme, or press `Ctrl+Z`.	**Dica:** aplicar um tema pode ser repetido sem risco. Se você não gostar do resultado, escolha outro tema ou pressione `Ctrl+Z`.
+	Fonts and colors on their own	Fontes e cores separadas
+	Sometimes you like the colors of one theme and the fonts of another. The **Document Formatting** group has two menus for this.	Às vezes você gosta das cores de um tema e das fontes de outro. O grupo **Formatação do documento** tem dois menus para isso.
+	**Fonts** lists each theme with its two fonts, for example "Studio: Georgia / Georgia". Choosing one changes only the fonts. Heading styles get the heading font. Other styles get the body font.	**Fontes** lista cada tema com as suas duas fontes, por exemplo "Studio: Georgia / Georgia". Escolher um muda só as fontes. Os estilos de título recebem a fonte dos títulos. Os outros estilos recebem a fonte do corpo.
+	**Colors** lists the six theme names. Choosing one changes only the heading color, and the first of the theme colors. The fonts stay as they are.	**Cores** lista os nomes dos seis temas. Escolher um muda só a cor dos títulos e a primeira das cores do tema. As fontes continuam como estão.
+	The menus are called *Theme Fonts* and *Theme Colors* in their tooltips.	Nas dicas de ferramenta, os menus se chamam *Fontes do tema* e *Cores do tema*.
+	Change the style of the headings	Mude o estilo dos títulos
+	A *Style Set* changes how the title and the headings are drawn. The gallery of style sets is in the **Document Formatting** group, at the left of the Fonts and Colors buttons. Each tile is a small page that shows a title, a heading and a paragraph.	Um *Conjunto de estilos* muda o jeito como o título e os títulos de seção são desenhados. A galeria de conjuntos de estilos fica no grupo **Formatação do documento**, à esquerda dos botões Fontes e Cores. Cada bloco é uma página pequena que mostra um título, um cabeçalho e um parágrafo.
+	In the **Document Formatting** group, click a tile in the gallery.	No grupo **Formatação do documento**, clique em um bloco da galeria.
+	The gallery has seven sets:	A galeria tem sete conjuntos:
+	Style set	Conjunto de estilos
+	What it does to headings	O que ele faz com os títulos
+	Default	Default
+	The plain look	O visual simples
+	Basic	Basic
+	Bold headings and title	Títulos e título do documento em negrito
+	Lines	Lines
+	A thin line under Heading 1 and under the title	Uma linha fina sob o Título 1 e sob o título do documento
+	Shaded	Shaded
+	A colored band behind Heading 1	Uma faixa colorida atrás do Título 1
+	Casual	Casual
+	Italic headings and title	Títulos e título do documento em itálico
+	Centered	Centered
+	Centered headings and title	Títulos e título do documento centralizados
+	Minimalist	Minimalist
+	Capital letters with a little space between the letters	Letras maiúsculas com um pequeno espaço entre as letras
+	Choosing a style set first puts every built-in style back to WordCraft's own version, and then applies the set on top. The fonts of the current theme are kept, and the headings get the first color of the theme.	Escolher um conjunto de estilos primeiro devolve todos os estilos internos à versão original do WordCraft e depois aplica o conjunto por cima. As fontes do tema atual são mantidas, e os títulos recebem a primeira cor do tema.
+	This has a cost. If you changed a built-in style, for example the size of Normal or of Heading 2, the style set undoes that change. Styles that you created yourself keep their settings, and so does direct formatting on the text. A theme is gentler: it changes fonts and colors, and keeps the sizes you set. So change your styles after you choose the style set, not before.	Isso tem um custo. Se você mudou um estilo interno, por exemplo o tamanho de Normal ou de Título 2, o conjunto de estilos desfaz essa mudança. Os estilos que você mesmo criou mantêm suas configurações, e a formatação direta no texto também. Um tema é mais gentil: ele muda fontes e cores e mantém os tamanhos que você definiu. Por isso, mude seus estilos depois de escolher o conjunto de estilos, não antes.
+	**Tip:** Choose the theme first, then the style set, then change the styles to your taste. In this order, nothing you did is undone by a later step.	**Dica:** escolha primeiro o tema, depois o conjunto de estilos e só então ajuste os estilos ao seu gosto. Nessa ordem, nada do que você fez é desfeito por uma etapa posterior.
+	**A known problem in 0.21.0.** In the Shaded set, the heading text and the band behind it get the same color, so the text of Heading 1 cannot be seen. To fix it, open the Heading 1 style and change its font color to white. Chapter 4 explains how to modify a style. Do this after you choose the style set, because choosing a theme or a style set gives the headings their color again.	**Um problema conhecido na 0.21.0.** No conjunto Shaded, o texto do título e a faixa atrás dele ficam com a mesma cor, então o texto do Título 1 não pode ser visto. Para corrigir, abra o estilo Título 1 e mude a cor da fonte para branco. O capítulo 4 explica como modificar um estilo. Faça isso depois de escolher o conjunto de estilos, porque escolher um tema ou um conjunto de estilos devolve a cor aos títulos.
+	Space between paragraphs	Espaço entre parágrafos
+	*Paragraph Spacing* sets the space between paragraphs and between lines for the built-in styles in one click. Click **Paragraph Spacing** in the **Document Formatting** group and choose one:	*Espaçamento entre parágrafos* define, com um clique, o espaço entre parágrafos e entre linhas nos estilos internos. Clique em **Espaçamento entre parágrafos** no grupo **Formatação do documento** e escolha uma opção:
+	Choice	Opção
+	Space after a paragraph	Espaço depois do parágrafo
+	Line spacing	Espaçamento entre linhas
+	8 pt	8 pt
+	1.15	1,15
+	No Paragraph Space	Sem espaço entre parágrafos
+	0 pt	0 pt
+	1.0	1,0
+	Compact	Compacto
+	4 pt	4 pt
+	Tight	Estreito
+	6 pt	6 pt
+	Open	Aberto
+	10 pt	10 pt
+	Relaxed	Relaxado
+	1.5	1,5
+	Double	Dupla
+	2.0	2,0
+	Every choice also sets the space before paragraphs to 0 pt. This applies to the document defaults and to all built-in paragraph styles, headings included. Styles that you created yourself keep their own spacing.	Toda opção também define o espaço antes dos parágrafos como 0 pt. Isso vale para os padrões do documento e para todos os estilos de parágrafo internos, inclusive os títulos. Os estilos que você mesmo criou mantêm o próprio espaçamento.
+	Other buttons in Document Formatting	Outros botões em Formatação do documento
+	Two more buttons sit in the same group.	Mais dois botões ficam no mesmo grupo.
+	**Set as Default.** *Set as Default* saves the document's present style set, fonts, colors and paragraph spacing so that new documents start with them. A question comes first: "Use the current style set and theme for all new documents?". Confirm to save. The saved settings are kept in your *Normal template*, the file that new documents are based on. Documents that already exist do not change. To go back to WordCraft's built-in formatting, use **Reset Default Formatting** in **File** > **Options** > **Advanced**.	**Definir como padrão.** *Definir como padrão* salva o conjunto de estilos, as fontes, as cores e o espaçamento entre parágrafos atuais do documento para que os novos documentos comecem com eles. Primeiro vem uma pergunta: "Use the current style set and theme for all new documents?". Confirme para salvar. As configurações salvas ficam no seu *modelo Normal*, o arquivo em que os novos documentos se baseiam. Os documentos que já existem não mudam. Para voltar à formatação interna do WordCraft, use **Redefinir formatação padrão** em **Arquivo** > **Opções** > **Avançado**.
+	**Effects.** In 0.21.0, the **Effects** button does not change the look of the document. It only adds the word "(Subtle)" to the theme's name, which the document stores. You can leave it alone.	**Efeitos.** Na 0.21.0, o botão **Efeitos** não muda o visual do documento. Ele apenas acrescenta a palavra "(Subtle)" ao nome do tema, que o documento guarda. Você pode deixá-lo de lado.
+	**Scale Font Sizes.** The command *Scale Font Sizes* (`design.scaleFontSizes`) scales font sizes across the document; it has no ribbon button in 0.21.0 and is reached through command search.	**Dimensionar tamanhos de fonte.** O comando *Scale Font Sizes* (`design.scaleFontSizes`) dimensiona os tamanhos de fonte em todo o documento; ele não tem botão na faixa de opções na 0.21.0 e é acessado pela busca de comandos.
+	Page background	Plano de fundo da página
+	The last group of the Design tab, **Page Background**, changes the page itself and not the text on it. It has three buttons: **Watermark**, **Page Color** and **Page Borders**.	O último grupo da guia Design, **Plano de fundo da página**, muda a própria página e não o texto que está nela. Ele tem três botões: **Marca-d'água**, **Cor da página** e **Bordas da página**.
+	The Page Background group and a page with a color, a watermark and a border	O grupo Plano de fundo da página e uma página com cor, marca-d'água e borda
+	Add a watermark	Adicione uma marca-d'água
+	A *Watermark* is large, pale text behind the words of every page, such as DRAFT or CONFIDENTIAL.	Uma *Marca-d'água* é um texto grande e claro atrás das palavras de todas as páginas, como DRAFT ou CONFIDENTIAL.
+	In the **Page Background** group, click **Watermark**.	No grupo **Plano de fundo da página**, clique em **Marca-d'água**.
+	Choose one of the ready-made words: DRAFT, CONFIDENTIAL, DO NOT COPY, SAMPLE, ASAP or URGENT.	Escolha uma das palavras prontas: DRAFT, CONFIDENTIAL, DO NOT COPY, SAMPLE, ASAP ou URGENT.
+	To use your own words:	Para usar suas próprias palavras:
+	Click **Watermark**, then **Custom Watermark…**.	Clique em **Marca-d'água** e depois em **Marca-d'água personalizada…**.
+	In the **Custom Watermark** dialog, type the text. It can have up to 200 characters.	Na caixa de diálogo **Marca-d'água personalizada**, digite o texto. Ele pode ter até 200 caracteres.
+	Under **Layout**, choose **Diagonal** or **Horizontal**.	Em **Layout**, escolha **Diagonal** ou **Horizontal**.
+	Click **OK**. The dialog starts with the text CONFIDENTIAL and the diagonal layout.	Clique em **OK**. A caixa de diálogo começa com o texto CONFIDENTIAL e o layout diagonal.
+	To remove it, click **Watermark** and choose **Remove Watermark**.	Para remover a marca-d'água, clique em **Marca-d'água** e escolha **Remover marca-d'água**.
+	A document has one watermark, and it shows on every page. A new one replaces the old one. The color is a light gray, so that the text on top stays easy to read. The dialog does not offer a color.	Um documento tem uma única marca-d'água, e ela aparece em todas as páginas. Uma nova substitui a antiga. A cor é um cinza claro, para que o texto por cima continue fácil de ler. A caixa não oferece uma cor.
+	Color the page	Pinte a página
+	*Page Color* paints the background of every page.	*Cor da página* pinta o fundo de todas as páginas.
+	Click **Page Color** in the **Page Background** group.	Clique em **Cor da página** no grupo **Plano de fundo da página**.
+	Choose a color from the menu. The menu has the theme colors, the standard colors and more.	Escolha uma cor no menu. O menu tem as cores do tema, as cores padrão e mais opções.
+	To go back to white, click **Page Color** and choose **No Color**.	Para voltar ao branco, clique em **Cor da página** e escolha **Sem cor**.
+	The page color shows on screen. A printed page stays white unless you turn on **File** > **Options** > **Display** > **Print the page color**. That setting is off at first. It belongs to you, not to the document.	A cor da página aparece na tela. Uma página impressa continua branca, a menos que você ative **Arquivo** > **Opções** > **Exibição** > **Imprimir a cor da página**. Essa opção começa desligada. Ela é sua, não do documento.
+	Choose a pale color, so that the text stays easy to read.	Escolha uma cor clara, para que o texto continue fácil de ler.
+	**Note:** Page Color is different from **File** > **Options** > **General** > **Screen paper color**. That option only changes how blank paper looks on your screen, and it is not saved in the document. Page Color is saved in the document.	**Observação:** Cor da página é diferente de **Arquivo** > **Opções** > **Geral** > **Cor de papel na tela**. Essa opção só muda a aparência do papel em branco na sua tela e não é salva no documento. A Cor da página é salva no documento.
+	Draw a border around the page	Desenhe uma borda ao redor da página
+	*Page Borders* draws a line around the edge of every page, a little inside the paper.	*Bordas da página* desenha uma linha ao redor da margem de todas as páginas, um pouco para dentro do papel.
+	Click **Page Borders** in the **Page Background** group.	Clique em **Bordas da página** no grupo **Plano de fundo da página**.
+	The **Borders and Shading** dialog opens on its **Page Border** tab.	A caixa de diálogo **Bordas e sombreamento** abre na guia **Borda da página**.
+	Under **Setting**, choose **None**, **Box**, **Shadow**, **3-D** or **Custom**. With **Custom**, use the **Top**, **Bottom**, **Left** and **Right** check boxes to choose the sides.	Em **Tipo:**, escolha **Nenhuma**, **Caixa**, **Sombra**, **3D** ou **Personalizado**. Com **Personalizado**, use as caixas de seleção **Superior**, **Inferior**, **Esquerda** e **Direita** para escolher os lados.
+	Choose a **Style**: Single, Dotted, Dashed, Dot dash, Double, Triple, Thick or Wave.	Escolha um **Estilo:** Simples, Pontilhada, Tracejada, Traço e ponto, Dupla, Tripla, Grossa ou Ondulada.
+	Choose a **Color** and a **Width**, from 0.25 pt to 6 pt. You can watch the result in the **Preview**.	Escolha uma **Cor:** e uma **Largura:**, de 0,25 pt a 6 pt. Você pode ver o resultado em **Visualizar**.
+	Under **Apply to**, choose **This section** or **Whole document**.	Em **Aplicar a:**, escolha **Esta seção** ou **Documento inteiro**.
+	Click **OK**.	Clique em **OK**.
+	The border sits 24 pt from the edge of the paper. The dialog starts with **Whole document** chosen. To remove it, open the dialog again, choose **None** and click **OK**.	A borda fica a 24 pt da margem do papel. A caixa de diálogo começa com **Documento inteiro** escolhido. Para remover a borda, abra a caixa de diálogo de novo, escolha **Nenhuma** e clique em **OK**.
+	If the document has more than one section, **This section** changes only the section where the caret is.	Se o documento tem mais de uma seção, **Esta seção** muda só a seção onde está o cursor.
+	Summary	Resumo
+	The Draw tab puts ink on the page. You pick a pen, a pencil or a highlighter, set its color and thickness, and drag. The eraser deletes whole strokes, and the lasso selects strokes to move, recolor or delete. Ink to Shape turns neat-looking strokes into real shapes, either as you draw or afterward. Ink Replay plays the drawing back, and Hide Ink takes it off the screen.	A guia Desenhar coloca tinta na página. Você escolhe uma caneta, um lápis ou um marca-texto, ajusta a cor e a espessura e arrasta. A borracha exclui traços inteiros, e o laço seleciona traços para mover, mudar de cor ou excluir. Tinta para forma transforma traços bem feitos em formas de verdade, enquanto você desenha ou depois. Reproduzir tinta mostra o desenho de novo, e Ocultar tinta o tira da tela.
+	The Design tab changes the whole document. A theme sets the fonts and colors. A style set changes the look of the headings. Paragraph Spacing changes the space between paragraphs. All of them act on styles, so they work best when your text uses styles. Page Background adds a watermark, a page color and page borders.	A guia Design muda o documento inteiro. Um tema define as fontes e as cores. Um conjunto de estilos muda o visual dos títulos. Espaçamento entre parágrafos muda o espaço entre os parágrafos. Todos eles agem sobre estilos, então funcionam melhor quando o texto usa estilos. Plano de fundo da página adiciona uma marca-d'água, uma cor de página e bordas de página.
