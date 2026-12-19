@@ -1,0 +1,77 @@
+{
+  "headings": [
+    "1 13. Customization and AI agents",
+    "2 13.1 Quick Access Toolbar",
+    "3 Add, remove and reorder buttons",
+    "2 13.2 Customize the ribbon and keyboard",
+    "3 Rearrange tabs, create custom groups and reset",
+    "3 Customize keyboard shortcuts and options",
+    "2 13.3 AI agents",
+    "3 Connect an AI agent to WordCraft",
+    "3 Headless sandboxing and safety boundaries",
+    "2 13.4 Command line",
+    "3 Inspect, validate and convert files",
+    "3 Run scripted edits and check parity",
+    "2 13.5 Summary"
+  ],
+  "tables": [],
+  "figures": [],
+  "list_items": 24,
+  "commands": {
+    "defaults.reset": {
+      "label": "Reset Default Formatting",
+      "location": "File › Options › Advanced",
+      "shortcut": ""
+    },
+    "file.options": {
+      "label": "Options",
+      "location": "File",
+      "shortcut": ""
+    },
+    "file.privacy": {
+      "label": "Privacy Settings",
+      "location": "File › Options › Save",
+      "shortcut": ""
+    },
+    "file.privacyOptions": {
+      "label": "Privacy Options",
+      "location": "File › Options › Save",
+      "shortcut": ""
+    },
+    "file.setAuthor": {
+      "label": "User Name",
+      "location": "File › Options › General",
+      "shortcut": ""
+    },
+    "text.overtype": {
+      "label": "Overtype",
+      "location": "File › Options › Advanced",
+      "shortcut": ""
+    },
+    "tools.autocorrect": {
+      "label": "AutoCorrect Options",
+      "location": "File › Options › Proofing",
+      "shortcut": ""
+    },
+    "tools.customizeKeyboard": {
+      "label": "Customize Keyboard",
+      "location": "File › Options",
+      "shortcut": ""
+    },
+    "tools.customizeRibbon": {
+      "label": "Customize Ribbon",
+      "location": "File › Options",
+      "shortcut": ""
+    },
+    "tools.search": {
+      "label": "Search",
+      "location": "Title Bar",
+      "shortcut": "Alt+Q"
+    },
+    "view.numeral": {
+      "label": "Numerals",
+      "location": "File › Options › Advanced",
+      "shortcut": ""
+    }
+  }
+}

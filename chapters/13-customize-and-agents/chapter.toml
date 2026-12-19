@@ -1,0 +1,6 @@
+title = "Customization and AI agents"
+commands = [
+  "tools.customizeRibbon", "tools.customizeKeyboard", "tools.search",
+  "file.options", "file.setAuthor", "file.privacy", "file.privacyOptions",
+  "tools.autocorrect", "defaults.reset", "text.overtype", "view.numeral",
+]
