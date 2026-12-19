@@ -50,7 +50,17 @@ figcaption{color:var(--soft);font-size:.9rem;font-style:italic;margin-top:.55rem
 .toc > li > a:hover{text-decoration:underline}
 .toc ul{margin-top:.45rem;padding-left:1.1rem;display:grid;gap:.2rem}
 .toc ul a{text-decoration:none;font-size:.94rem;color:var(--ink)}
-.toc ul a:hover{color:var(--link);text-decoration:underline}";
+.toc ul a:hover{color:var(--link);text-decoration:underline}
+.editorial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem;margin:2rem 0 1.5rem}
+.book-card,.book-back{padding:1.25rem 1.4rem;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.book-card h3,.book-card h4,.book-back h2,.book-back h3{margin-top:0;text-align:left}
+.book-card h3{font-size:1.12rem;margin-bottom:.6rem;color:var(--brand)}
+.book-card h4{font-size:.98rem;margin:1rem 0 .4rem;color:var(--link)}
+.book-card p,.book-back p{text-align:left;margin:.45rem 0;font-size:.95rem}
+.book-back{margin:1.75rem 0 0;border-top:5px solid var(--link)}
+.book-back h2{border-bottom:none;padding-bottom:0;margin-bottom:.35rem;font-size:1.45rem;color:var(--brand)}
+.book-back h3{font-size:1.05rem;margin:1.1rem 0 .45rem;color:var(--link)}
+.book-back ul{margin:.4rem 0 0;padding-left:1.2rem;display:grid;gap:.35rem;font-size:.95rem}";
 
 const READ_STYLE: &str = "\
 :root{color-scheme:light dark;--ink:#1e242b;--soft:#596573;--paper:#fff;--desk:#e7edf1;--surface:#f5f8fa;--line:#d5e1e7;--brand:#0f4761;--link:#156082;--accent:#e97132;--tip:#196b24;--note:#f2f6f8;--warn-bg:#fdf4ee;--tip-bg:#f1f8f2;--th-bg:#0f4761;--th-ink:#fff}
@@ -94,6 +104,18 @@ figcaption{color:var(--soft);font:italic .88rem/1.4 system-ui,sans-serif;margin-
 .cover-sub{color:var(--soft);font-size:1.12rem;margin:0}
 .cover-art{display:block;width:min(100%,26rem);height:auto;margin:.6rem auto .2rem;border-radius:4px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(15,71,97,.12)}
 .cover-credit{color:var(--soft);font:0.86rem/1.4 system-ui,sans-serif;margin-top:1.1rem;padding-top:.75rem;border-top:1px solid var(--line)}
+.front-matter h2{font-size:1.35rem;margin-top:0;margin-bottom:.85rem}
+.front-matter h3{font-size:1.05rem;margin-top:1.35rem;margin-bottom:.35rem;color:var(--link)}
+.front-matter p{text-align:left}
+.front-meta-box{padding:.75rem 1rem;background:var(--note);border-left:3px solid var(--link);border-radius:0 5px 5px 0;font-size:.92rem;color:var(--ink);margin:.85rem 0}
+.back-cover{height:100%;justify-content:center;border-top:6px solid var(--link);padding-top:1.2rem}
+.back-cover h2{border:none;padding:0;margin:.2rem 0 .25rem;font-size:1.65rem;color:var(--brand)}
+.back-cover .cover-sub{font-size:1.02rem;margin-bottom:.75rem}
+.back-cover .cover-rule{margin:.35rem 0 .9rem}
+.back-cover h3{font-size:1rem;color:var(--link);margin:1rem 0 .45rem}
+.back-cover p{text-align:left}
+.back-highlights{margin:.25rem 0 1.25rem;padding-left:1.2rem;display:grid;gap:.35rem;font:.94rem/1.5 system-ui,sans-serif}
+.back-meta{padding:.75rem 1rem;background:var(--note);border-left:3px solid var(--link);border-radius:0 5px 5px 0;font:.84rem/1.45 system-ui,sans-serif;color:var(--soft)}
 .sheet-foot{display:flex;justify-content:space-between;gap:1rem;padding-top:.85rem;margin-top:1.5rem;border-top:1px solid var(--line);color:var(--soft);font:0.78rem/1.2 system-ui,sans-serif}
 @media(max-width:640px){.book-page{grid-template-columns:2rem 1fr 2rem;padding:2.4rem .25rem .75rem}.turn{width:1.8rem;font-size:1.5rem}.sheet{padding:1.5rem 1.25rem}}";
 
@@ -219,6 +241,54 @@ fn contents(edition: &Edition, editions: &[Edition]) -> String {
             ));
         }
         body.push_str("</ul>\n");
+        let highlights: String = edition
+            .labels
+            .back_highlights()
+            .into_iter()
+            .map(|item| format!("<li>{}</li>", escape(item.trim_start_matches("• "))))
+            .collect();
+        body.push_str(&format!(
+            "<div class=\"editorial-grid\">\n\
+             <section class=\"book-card\">\n\
+             <h3>{}</h3>\n\
+             <p>{}</p>\n\
+             <p>{}</p>\n\
+             <h4>{}</h4>\n\
+             <p>{}</p>\n\
+             <p><a href=\"https://github.com/batistalucasv/wordcraft-book\">{}</a></p>\n\
+             </section>\n\
+             <section class=\"book-card\">\n\
+             <h3>{}</h3>\n\
+             <p>{}</p>\n\
+             <h4>{}</h4>\n\
+             <p>{}</p>\n\
+             <p>{}</p>\n\
+             </section>\n\
+             </div>\n\
+             <section class=\"book-back\">\n\
+             <p class=\"book-eyebrow\">WordCraft</p>\n\
+             <h2>{}</h2>\n\
+             <p class=\"book-sub\">{}</p>\n\
+             <p>{}</p>\n\
+             <h3>{}</h3>\n\
+             <ul>{highlights}</ul>\n\
+             </section>\n",
+            escape(&edition.labels.about_edition),
+            escape(&edition.edition_line()),
+            escape(&edition.labels.license_notice),
+            escape(&edition.labels.colophon),
+            escape(&edition.labels.colophon_body),
+            escape(&edition.labels.source_repository),
+            escape(&edition.labels.how_to_read),
+            escape(&edition.labels.how_to_read_overview),
+            escape(&edition.labels.conventions),
+            escape(&edition.labels.conventions_shortcuts),
+            escape(&edition.labels.conventions_callouts),
+            escape(&edition.title),
+            escape(&edition.subtitle),
+            escape(&edition.labels.back_blurb),
+            escape(&edition.labels.inside_this_guide),
+        ));
     } else {
         body.push_str("</header>\n");
     }
@@ -380,21 +450,68 @@ fn paginate(blocks: &[String], limit: usize) -> Vec<String> {
     pages
 }
 
+#[derive(Clone, Copy)]
+enum SheetKind {
+    Cover,
+    Matter,
+    Body,
+    BackCover,
+}
+
 fn reading_mode(edition: &Edition, editions: &[Edition]) -> String {
     let cover_art = edition
         .cover
         .as_ref()
         .map_or("", |_| "<img class=\"cover-art\" src=\"../cover.png\" alt=\"\">\n");
-    let mut pages: Vec<(String, String, bool)> = vec![(
-        edition.title.clone(),
-        format!(
-            "<p class=\"cover-eyebrow\">WordCraft</p>\n<h1>{}</h1>\n<div class=\"cover-rule\"></div>\n<p class=\"cover-sub\">{}</p>\n{cover_art}<p class=\"cover-credit\">{}</p>\n",
-            escape(&edition.title),
-            escape(&edition.subtitle),
-            escape(&edition.credit)
+    let about_page = format!(
+        "<h2>{}</h2>\n<h3>{} — {}</h3>\n<p>{}</p>\n<div class=\"front-meta-box\">{}</div>\n<p>{}</p>\n<h3>{}</h3>\n<p>{}</p>\n",
+        escape(&edition.labels.about_edition),
+        escape(&edition.title),
+        escape(&edition.subtitle),
+        escape(&edition.edition_line()),
+        escape(&edition.labels.license_notice),
+        escape(&edition.source_line()),
+        escape(&edition.labels.colophon),
+        escape(&edition.labels.colophon_body),
+    );
+    let guide_page = format!(
+        "<h2>{}</h2>\n<p>{}</p>\n<h3>{}</h3>\n<p>{}</p>\n<p>{}</p>\n",
+        escape(&edition.labels.how_to_read),
+        escape(&edition.labels.how_to_read_overview),
+        escape(&edition.labels.conventions),
+        escape(&edition.labels.conventions_shortcuts),
+        escape(&edition.labels.conventions_callouts),
+    );
+    let highlights: String = edition
+        .labels
+        .back_highlights()
+        .into_iter()
+        .map(|item| format!("<li>{}</li>", escape(item.trim_start_matches("• "))))
+        .collect();
+    let back_page = format!(
+        "<p class=\"cover-eyebrow\">WordCraft</p>\n<h2>{}</h2>\n<p class=\"cover-sub\">{}</p>\n<div class=\"cover-rule\"></div>\n<p>{}</p>\n<h3>{}</h3>\n<ul class=\"back-highlights\">{highlights}</ul>\n<div class=\"back-meta\">{}<br>{}<br>{}</div>\n",
+        escape(&edition.title),
+        escape(&edition.subtitle),
+        escape(&edition.labels.back_blurb),
+        escape(&edition.labels.inside_this_guide),
+        escape(&edition.edition_line()),
+        escape(&edition.source_line()),
+        escape(&edition.credit),
+    );
+    let mut pages: Vec<(String, String, SheetKind)> = vec![
+        (
+            edition.title.clone(),
+            format!(
+                "<p class=\"cover-eyebrow\">WordCraft</p>\n<h1>{}</h1>\n<div class=\"cover-rule\"></div>\n<p class=\"cover-sub\">{}</p>\n{cover_art}<p class=\"cover-credit\">{}</p>\n",
+                escape(&edition.title),
+                escape(&edition.subtitle),
+                escape(&edition.credit)
+            ),
+            SheetKind::Cover,
         ),
-        true,
-    )];
+        (edition.labels.about_edition.clone(), about_page, SheetKind::Matter),
+        (edition.labels.how_to_read.clone(), guide_page, SheetKind::Matter),
+    ];
     let mut topic_id = 0;
     for (chapter_idx, chapter) in edition.chapters.iter().enumerate() {
         let chapter_num = chapter_idx + 1;
@@ -405,13 +522,14 @@ fn reading_mode(edition: &Edition, editions: &[Edition]) -> String {
             pages.push((
                 chapter_title.clone(),
                 render_with_figure_prefix(&chunk, &prefix, chapter_num, &mut topic_id, &mut chapter_topic),
-                false,
+                SheetKind::Body,
             ));
         }
     }
+    pages.push((edition.title.clone(), back_page, SheetKind::BackCover));
     let total = pages.len();
     let mut stage = String::new();
-    for (idx, (running_title, body, is_cover)) in pages.into_iter().enumerate() {
+    for (idx, (running_title, body, kind)) in pages.into_iter().enumerate() {
         let n = idx + 1;
         let prev = if idx > 0 {
             format!(
@@ -431,14 +549,18 @@ fn reading_mode(edition: &Edition, editions: &[Edition]) -> String {
         } else {
             "<span class=\"turn\"></span>".to_owned()
         };
-        let body_class = if is_cover { "sheet-body cover" } else { "sheet-body" };
-        let foot = if is_cover {
-            String::new()
-        } else {
-            format!(
+        let body_class = match kind {
+            SheetKind::Cover => "sheet-body cover",
+            SheetKind::Matter => "sheet-body front-matter",
+            SheetKind::Body => "sheet-body",
+            SheetKind::BackCover => "sheet-body back-cover",
+        };
+        let foot = match kind {
+            SheetKind::Cover | SheetKind::BackCover => String::new(),
+            SheetKind::Matter | SheetKind::Body => format!(
                 "\n<footer class=\"sheet-foot\"><span>{}</span><span>{n} / {total}</span></footer>",
                 escape(&running_title)
-            )
+            ),
         };
         stage.push_str(&format!(
             "<section class=\"book-page\" id=\"p{n}\">\n{prev}\n<article class=\"sheet\">\n<div class=\"{body_class}\">\n{body}</div>{foot}\n</article>\n{next}\n</section>\n"
@@ -526,6 +648,10 @@ mod tests {
         let book_mode = fs::read_to_string(site.join("pt-br/read/index.html")).unwrap();
         for piece in [
             "Ler como livro",
+            "Sobre Esta Edição",
+            "Como Ler Este Livro",
+            "O Que Você Vai Aprender",
+            "sheet-body back-cover",
             "id=\"p1\"",
             "id=\"p2\"",
             "href=\"index.html#p2\"",
@@ -535,8 +661,20 @@ mod tests {
             assert!(book_mode.contains(piece), "{piece}");
         }
         assert!(!book_mode.contains("<span>1 / "), "cover page must not show 1 / N footer");
+        let last_sheet = book_mode.rsplit("<section class=\"book-page\"").next().unwrap();
+        assert!(
+            last_sheet.contains("sheet-body back-cover") && !last_sheet.contains("sheet-foot"),
+            "back cover must not show a footer"
+        );
         let toc = fs::read_to_string(site.join("index.html")).unwrap();
-        assert!(toc.contains("1. First chapter") && toc.contains("2. Second chapter"), "{toc}");
+        assert!(
+            toc.contains("1. First chapter")
+                && toc.contains("2. Second chapter")
+                && toc.contains("About This Edition")
+                && toc.contains("How to Read This Book")
+                && toc.contains("Inside This Guide"),
+            "{toc}"
+        );
         let ch1 = fs::read_to_string(site.join("01-first/index.html")).unwrap();
         assert!(ch1.contains("<h1>1. First chapter</h1>"), "{ch1}");
     }
