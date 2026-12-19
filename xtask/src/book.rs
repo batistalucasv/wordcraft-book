@@ -1,0 +1,105 @@
+//! The book's sources as they are on disk.
+
+use serde::{de::DeserializeOwned, Deserialize};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+};
+
+/// `book.toml`.
+#[derive(Deserialize)]
+pub struct Config {
+    pub banned_terms: Vec<String>,
+    pub chapters: Vec<String>,
+}
+
+/// A chapter's `chapter.toml`.
+#[derive(Deserialize)]
+pub struct ChapterConfig {
+    pub title: String,
+}
+
+/// An entry of a chapter's `references.toml`.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Reference {
+    pub tag: String,
+    pub author: String,
+    pub title: String,
+    /// Left out when the source shows no date.
+    pub year: Option<String>,
+    pub url: String,
+    pub accessed: String,
+}
+
+#[derive(Deserialize, Default)]
+#[serde(deny_unknown_fields)]
+struct References {
+    #[serde(default)]
+    reference: Vec<Reference>,
+}
+
+pub struct Chapter {
+    /// The folder's name in `chapters/`.
+    pub name: String,
+    pub folder: PathBuf,
+    pub config: ChapterConfig,
+    pub text: String,
+    pub references: Vec<Reference>,
+}
+
+pub struct Book {
+    pub root: PathBuf,
+    pub config: Config,
+    pub chapters: Vec<Chapter>,
+}
+
+pub fn read(path: &Path) -> Result<String, String> {
+    fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+fn read_toml<T: DeserializeOwned>(path: &Path) -> Result<T, String> {
+    toml::from_str(&read(path)?).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+/// The names in a folder, sorted; none when there is no folder.
+pub fn names_in(folder: &Path) -> Result<Vec<String>, String> {
+    if !folder.exists() {
+        return Ok(Vec::new());
+    }
+    let entries = fs::read_dir(folder).map_err(|e| format!("{}: {e}", folder.display()))?;
+    let mut names = Vec::new();
+    for entry in entries {
+        let entry = entry.map_err(|e| format!("{}: {e}", folder.display()))?;
+        names.push(entry.file_name().to_string_lossy().into_owned());
+    }
+    names.sort();
+    Ok(names)
+}
+
+impl Book {
+    pub fn load(root: &Path) -> Result<Book, String> {
+        let config: Config = read_toml(&root.join("book.toml"))?;
+        let mut chapters = Vec::new();
+        for name in &config.chapters {
+            let folder = root.join("chapters").join(name);
+            let references = folder.join("references.toml");
+            chapters.push(Chapter {
+                name: name.clone(),
+                config: read_toml(&folder.join("chapter.toml"))?,
+                text: read(&folder.join("text.md"))?,
+                references: if references.exists() {
+                    read_toml::<References>(&references)?.reference
+                } else {
+                    Vec::new()
+                },
+                folder,
+            });
+        }
+        Ok(Book {
+            root: root.to_owned(),
+            config,
+            chapters,
+        })
+    }
+}

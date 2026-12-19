@@ -14,7 +14,12 @@ One step at a time. Each step is an issue and a pull request: first the rules, t
 |---|---|
 | `AGENTS.md` | The rules: ArtCraft's shared ones, then this book's |
 | `book.toml` | Title, chapter order and the pinned WordCraft version |
+| `xtask/` | The tool that checks the book |
 | `chapters/<chapter>/` | One folder per chapter, like a crate; each arrives with its own pull request |
+
+## Check
+
+You need Rust. `cargo xtask check` looks for defects in the sources, and `cargo xtask ci` runs everything CI runs.
 
 ## Licence
 
