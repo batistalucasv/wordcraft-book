@@ -1,0 +1,98 @@
+{
+  "headings": [
+    "1 13. The Craft Wiki guide",
+    "2 13.1 Overview",
+    "2 13.2 Getting started",
+    "2 13.3 Install and update",
+    "2 13.4 Workflows",
+    "2 13.5 Default formatting",
+    "2 13.6 Default new document",
+    "2 13.7 Default file location",
+    "2 13.8 Languages",
+    "2 13.9 Citations",
+    "2 13.10 Recovery",
+    "2 13.11 Keyboard shortcuts",
+    "2 13.12 AI agents",
+    "2 13.13 Troubleshooting",
+    "2 13.14 Summary",
+    "2 13.15 References"
+  ],
+  "tables": [
+    "4x2",
+    "10x3"
+  ],
+  "figures": [],
+  "list_items": 44,
+  "commands": {
+    "caret.pastCitation": {
+      "label": "Move Past Citation",
+      "location": "Citations › Citations",
+      "shortcut": ""
+    },
+    "defaults.reset": {
+      "label": "Reset Default Formatting",
+      "location": "File › Options › Advanced",
+      "shortcut": ""
+    },
+    "design.setDefault": {
+      "label": "Set as Default",
+      "location": "Design › Document Formatting",
+      "shortcut": ""
+    },
+    "file.options": {
+      "label": "Options",
+      "location": "File",
+      "shortcut": ""
+    },
+    "file.recover": {
+      "label": "Recover Unsaved Documents",
+      "location": "File › Info",
+      "shortcut": ""
+    },
+    "format.setDefault": {
+      "label": "Set As Default (Font)",
+      "location": "Home › Font › Font",
+      "shortcut": ""
+    },
+    "layout.setDefault": {
+      "label": "Set As Default (Page Setup)",
+      "location": "Layout › Page Setup",
+      "shortcut": ""
+    },
+    "para.setDefault": {
+      "label": "Set As Default (Paragraph)",
+      "location": "Home › Paragraph › Paragraph",
+      "shortcut": ""
+    },
+    "proof.installPack": {
+      "label": "Install Language Pack",
+      "location": "File › Options › Language",
+      "shortcut": ""
+    },
+    "proof.packs": {
+      "label": "Language Packs",
+      "location": "File › Options › Language",
+      "shortcut": ""
+    },
+    "proof.removePack": {
+      "label": "Remove Language Pack",
+      "location": "File › Options › Language",
+      "shortcut": ""
+    },
+    "review.language.preferred": {
+      "label": "Set as Default Language",
+      "location": "File › Options › Language",
+      "shortcut": ""
+    },
+    "styles.setDefault": {
+      "label": "New Documents Based on This Template",
+      "location": "Home › Styles › Modify Style",
+      "shortcut": ""
+    },
+    "tools.customizeKeyboard": {
+      "label": "Customize Keyboard",
+      "location": "File › Options",
+      "shortcut": ""
+    }
+  }
+}

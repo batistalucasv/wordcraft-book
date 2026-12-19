@@ -1,0 +1,13 @@
+title = "The Craft Wiki guide"
+commands = [
+  "format.setDefault", "para.setDefault", "layout.setDefault", "styles.setDefault", "design.setDefault",
+  "defaults.reset", "file.options", "file.recover",
+  "proof.packs", "proof.installPack", "proof.removePack", "review.language.preferred",
+  "tools.customizeKeyboard", "caret.pastCitation",
+]
+
+# Text adapted from Craft Wiki (CC BY-SA 4.0), at this commit.
+[wiki]
+repository = "https://github.com/storytold/craft-wiki"
+folder = "src/content/docs/apps/wordcraft"
+commit = "6079ca29046249a9ef6fba90c0df5ff151e5b6cb"
