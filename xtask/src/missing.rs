@@ -45,7 +45,13 @@ fn list(markdown: &str) -> Option<String> {
         }
         if let Some(figure) = text::figure(line).filter(Figure::is_missing) {
             let name = &figure.file[FOLDER.len()..];
-            rows.push_str(&format!("| `figures/{name}` | {heading} | {} | {} |\n", figure.caption, figure.alt));
+            let cell = |s: &str| s.replace('|', "\\|");
+            rows.push_str(&format!(
+                "| `figures/{name}` | {} | {} | {} |\n",
+                cell(heading),
+                cell(figure.caption),
+                cell(figure.alt)
+            ));
         }
     }
     let head = "# Missing illustrations\n\nWritten by `cargo xtask figures --update`. To add one, save it in `figures/`, change `missing/` to `figures/` in `text.md`, replace what it must show with its alt text, add a row to `ATTRIBUTION.md` and run the command again.\n\n| File to add | Under the heading | Caption | What it must show |\n|---|---|---|---|\n";
@@ -54,18 +60,29 @@ fn list(markdown: &str) -> Option<String> {
 
 pub fn problems(chapter: &Chapter) -> Vec<String> {
     let mut problems = Vec::new();
-    let mut names: Vec<&str> = chapter
-        .text
-        .lines()
-        .filter_map(text::figure)
-        .map(|f| f.file.trim_start_matches(FOLDER))
-        .collect();
-    names.retain(|n| !n.starts_with("figures/"));
-    let count = names.len();
-    names.sort_unstable();
-    names.dedup();
-    if names.len() != count {
+    let figures: Vec<_> = chapter.text.lines().filter_map(text::figure).collect();
+    let mut missing_names: Vec<&str> = Vec::new();
+    let mut made_names: Vec<&str> = Vec::new();
+    for figure in &figures {
+        if let Some(name) = figure.file.strip_prefix(FOLDER) {
+            if ![".png", ".jpg", ".jpeg"].iter().any(|e| name.ends_with(e)) {
+                problems.push(format!("{}: figures are PNG or JPEG", figure.file));
+            }
+            missing_names.push(name);
+        } else if let Some(name) = figure.file.strip_prefix("figures/") {
+            made_names.push(name);
+        }
+    }
+    let count = missing_names.len();
+    missing_names.sort_unstable();
+    missing_names.dedup();
+    if missing_names.len() != count {
         problems.push("text.md: two missing illustrations have the same file name".to_owned());
+    }
+    for name in &missing_names {
+        if made_names.contains(name) || chapter.folder.join("figures").join(name).exists() {
+            problems.push(format!("missing/{name}: a figure with this name already exists in figures/"));
+        }
     }
     if fs::read_to_string(file(chapter)).ok() != list(&chapter.text) {
         problems.push("missing-figures.md does not match the text: run `cargo xtask figures --update`".to_owned());
@@ -113,6 +130,30 @@ mod tests {
         assert!(
             shown.contains("\n> **Illustration to come:** The button\n") && shown.contains("figures/a.png"),
             "{shown}"
+        );
+    }
+
+    #[test]
+    fn missing_figures_reject_collisions_bad_extensions_and_escape_pipes() {
+        let mut chapter = Chapter {
+            name: "01-x".to_owned(),
+            folder: "no-such-folder".into(),
+            config: crate::book::ChapterConfig {
+                title: "T".to_owned(),
+                commands: Vec::new(),
+            },
+            text: "# T\n\n![A](figures/bold.png \"alt\")\n\n![B](missing/bold.png \"show\")\n\n![C](missing/diagram.gif \"show\")\n".to_owned(),
+            references: Vec::new(),
+        };
+        let found = problems(&chapter);
+        assert!(found.iter().any(|p| p.contains("already exists in figures/")), "{found:?}");
+        assert!(found.iter().any(|p| p.contains("figures are PNG or JPEG")), "{found:?}");
+
+        chapter.text = "# T\n\n![Save As](missing/save.png \"The File | Save As menu\")\n".to_owned();
+        let listed = list(&chapter.text).unwrap();
+        assert!(
+            listed.contains("| `figures/save.png` | T | Save As | The File \\| Save As menu |"),
+            "{listed}"
         );
     }
 }

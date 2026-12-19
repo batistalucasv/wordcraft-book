@@ -30,7 +30,7 @@ cargo xtask regression --update   # accept the change
 cargo xtask ci       # everything CI runs
 ```
 
-CI attaches the docx and the PDF to each run. After each merge to `main`, the website is published at <https://batistalucasv.github.io/wordcraft-book/>. It is public, even while this repository is private.
+CI attaches the docx and the PDF to each run. After each merge to `main`, the website is published at <https://batistalucasv.github.io/wordcraft-book/>.
 
 ## Translate
 
