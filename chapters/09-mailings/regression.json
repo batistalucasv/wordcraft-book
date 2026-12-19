@@ -1,0 +1,141 @@
+{
+  "headings": [
+    "1 9. Mailings",
+    "2 9.1 Mail merge",
+    "3 Choose the kind of document",
+    "2 9.2 Recipient lists",
+    "3 Connect a list of recipients",
+    "3 Edit, filter and sort recipients",
+    "2 9.3 Fields and rules",
+    "3 Insert individual fields, blocks and greetings",
+    "3 Match fields and highlight placeholders",
+    "3 Add rules for conditional text",
+    "2 9.4 Preview and finish",
+    "3 Preview records and find a recipient",
+    "3 Check for errors and finish the merge",
+    "2 9.5 Envelopes and labels",
+    "3 Print or add an envelope",
+    "3 Create a sheet of labels",
+    "2 9.6 Summary"
+  ],
+  "tables": [],
+  "figures": [],
+  "list_items": 44,
+  "commands": {
+    "mailings.addressBlock": {
+      "label": "Address Block",
+      "location": "Mailings › Write & Insert Fields",
+      "shortcut": ""
+    },
+    "mailings.checkErrors": {
+      "label": "Check for Errors",
+      "location": "Mailings › Finish",
+      "shortcut": ""
+    },
+    "mailings.editRecipients": {
+      "label": "Edit Recipient List",
+      "location": "Mailings › Start Mail Merge",
+      "shortcut": "Alt+Shift+E"
+    },
+    "mailings.envelopes": {
+      "label": "Envelopes",
+      "location": "Mailings › Create",
+      "shortcut": ""
+    },
+    "mailings.filterRecipients": {
+      "label": "Filter Recipients",
+      "location": "Mailings › Start Mail Merge › Edit Recipient List",
+      "shortcut": ""
+    },
+    "mailings.findRecipient": {
+      "label": "Find Recipient",
+      "location": "Mailings › Preview Results",
+      "shortcut": ""
+    },
+    "mailings.finish": {
+      "label": "Finish & Merge",
+      "location": "Mailings › Finish",
+      "shortcut": "Alt+Shift+N"
+    },
+    "mailings.first": {
+      "label": "First Record",
+      "location": "Mailings › Preview Results",
+      "shortcut": ""
+    },
+    "mailings.goToRecord": {
+      "label": "Go to Record",
+      "location": "Mailings › Preview Results",
+      "shortcut": ""
+    },
+    "mailings.greetingLine": {
+      "label": "Greeting Line",
+      "location": "Mailings › Write & Insert Fields",
+      "shortcut": ""
+    },
+    "mailings.highlightFields": {
+      "label": "Highlight Merge Fields",
+      "location": "Mailings › Write & Insert Fields",
+      "shortcut": ""
+    },
+    "mailings.insertField": {
+      "label": "Insert Merge Field",
+      "location": "Mailings › Write & Insert Fields",
+      "shortcut": "Alt+Shift+F"
+    },
+    "mailings.labels": {
+      "label": "Labels",
+      "location": "Mailings › Create",
+      "shortcut": ""
+    },
+    "mailings.last": {
+      "label": "Last Record",
+      "location": "Mailings › Preview Results",
+      "shortcut": ""
+    },
+    "mailings.matchFields": {
+      "label": "Match Fields",
+      "location": "Mailings › Write & Insert Fields",
+      "shortcut": ""
+    },
+    "mailings.next": {
+      "label": "Next Record",
+      "location": "Mailings › Preview Results",
+      "shortcut": ""
+    },
+    "mailings.preview": {
+      "label": "Preview Results",
+      "location": "Mailings › Preview Results",
+      "shortcut": "Alt+Shift+K"
+    },
+    "mailings.previous": {
+      "label": "Previous Record",
+      "location": "Mailings › Preview Results",
+      "shortcut": ""
+    },
+    "mailings.printDocuments": {
+      "label": "Print Documents",
+      "location": "Mailings › Finish › Finish & Merge",
+      "shortcut": "Alt+Shift+M"
+    },
+    "mailings.recipients": {
+      "label": "Select Recipients",
+      "location": "Mailings › Start Mail Merge",
+      "shortcut": ""
+    },
+    "mailings.rules": {
+      "label": "Rules",
+      "location": "Mailings › Write & Insert Fields",
+      "shortcut": ""
+    },
+    "mailings.sortRecipients": {
+      "label": "Sort Recipients",
+      "location": "Mailings › Start Mail Merge › Edit Recipient List",
+      "shortcut": ""
+    },
+    "mailings.start": {
+      "label": "Start Mail Merge",
+      "location": "Mailings › Start Mail Merge",
+      "shortcut": ""
+    }
+  }
+}
