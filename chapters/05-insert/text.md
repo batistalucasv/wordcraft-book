@@ -10,7 +10,7 @@ This chapter is only about putting things *in*. When a table, picture, shape, eq
 
 Two things are true for almost every button in this chapter. First, an insert goes where the caret is. If text is selected, some buttons replace it and some keep it. The sections say which. Second, every insert is one undo step, so **Ctrl+Z** takes it back at once.
 
-A note about shortcuts. This book writes them for Windows and Linux. On macOS, use the Command key where the book says Ctrl.
+A note about shortcuts. This book writes them for Windows and Linux. On macOS, use the Command key where the book gives a Windows/Linux Ctrl shortcut, unless a section names a macOS shortcut of its own.
 
 ## Pages
 
