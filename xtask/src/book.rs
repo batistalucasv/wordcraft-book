@@ -18,12 +18,31 @@ pub struct Config {
     pub translations: Vec<String>,
     pub chapters: Vec<String>,
     pub wordcraft: WordCraft,
+    #[serde(default)]
+    pub publication: Publication,
 }
 
 /// The WordCraft that builds the book. CI also reads `url` and `sha256`.
 #[derive(Deserialize)]
 pub struct WordCraft {
     pub version: String,
+}
+
+/// Bibliographic, authorship, and project metadata from `[publication]` in `book.toml`.
+#[derive(Clone, Default, Deserialize)]
+#[serde(default)]
+pub struct Publication {
+    pub year: String,
+    pub organizer: String,
+    pub authors: String,
+    pub disclaimer: String,
+    pub subjects: String,
+    pub identifier: String,
+    pub book_repo: String,
+    pub book_site: String,
+    pub wordcraft_repo: String,
+    pub artcraft_site: String,
+    pub artcraft_org: String,
 }
 
 /// A chapter's `chapter.toml`.

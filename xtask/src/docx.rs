@@ -318,8 +318,40 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "FrontBox",
-                "chr": {"size": 9.5, "color": "#3B4652"},
-                "para": {"align": "left", "spaceBefore": 10.0, "spaceAfter": 10.0}
+                "chr": {"size": 9.0, "color": "#3B4652"},
+                "para": {"align": "left", "spaceBefore": 6.0, "spaceAfter": 8.0, "lineSpacing": {"rule": "multiple", "value": 1.2}}
+            }),
+        ),
+        command("styles.create", json!({"name": "FrontCompact", "basedOn": "FrontBody"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "FrontCompact",
+                "chr": {"size": 9.5, "color": "#1E242B"},
+                "para": {"align": "left", "spaceBefore": 0.0, "spaceAfter": 2.5, "lineSpacing": {"rule": "multiple", "value": 1.2}}
+            }),
+        ),
+        command("styles.create", json!({"name": "CatalogBox", "basedOn": "Normal"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "CatalogBox",
+                "chr": {"size": 8.8, "color": "#1E242B"},
+                "para": {
+                    "align": "left",
+                    "indentLeft": 10.0,
+                    "indentRight": 10.0,
+                    "spaceBefore": 4.0,
+                    "spaceAfter": 8.0,
+                    "lineSpacing": {"rule": "multiple", "value": 1.25},
+                    "shading": "#F5F8FA",
+                    "borders": {
+                        "left": {"style": "single", "width": 1.0, "color": "#156082", "space": 8.0},
+                        "top": {"style": "single", "width": 1.0, "color": "#156082", "space": 6.0},
+                        "bottom": {"style": "single", "width": 1.0, "color": "#156082", "space": 6.0},
+                        "right": {"style": "single", "width": 1.0, "color": "#156082", "space": 8.0}
+                    }
+                }
             }),
         ),
         command("styles.create", json!({"name": "BackEyebrow", "basedOn": "CoverEyebrow"})),
@@ -421,28 +453,51 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
     }
     let has_figures = edition.chapters.iter().any(|c| c.text.lines().any(|l| text::figure(l).is_some()));
     let book_title_line = format!("{} — {}", edition.title, edition.subtitle);
-    let edition_line = edition.edition_line();
-    let source_line = edition.source_line();
+    let authorship_block: String = edition
+        .authorship_rows()
+        .into_iter()
+        .map(|(k, v)| format!("{k}: {v}"))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let cataloging_block = edition.cataloging_card();
+    let links_block: String = edition
+        .link_entries()
+        .into_iter()
+        .map(|(k, v)| format!("{k}: {v}"))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let legal_block = format!("{}\n{}", edition.labels.license_notice, edition.labels.trademark_notice);
 
-    push_styled_blocks(
-        &mut markdown,
-        &mut commands,
-        &[
-            ("MARKER-CREDIT", &edition.credit, "CoverCredit"),
-            ("MARKER-FM-ABOUT", &edition.labels.about_edition, "FrontHeading"),
-            ("MARKER-FM-BOOK", &book_title_line, "FrontSubheading"),
-            ("MARKER-FM-EDITION", &edition_line, "FrontBody"),
-            ("MARKER-FM-LICENSE", &edition.labels.license_notice, "FrontBox"),
-            ("MARKER-FM-SOURCE", &source_line, "FrontBody"),
-            ("MARKER-FM-COLOPHON-HEAD", &edition.labels.colophon, "FrontSubheading"),
-            ("MARKER-FM-COLOPHON-BODY", &edition.labels.colophon_body, "FrontBody"),
-            ("MARKER-FM-READ-HEAD", &edition.labels.how_to_read, "FrontHeading"),
-            ("MARKER-FM-READ-BODY", &edition.labels.how_to_read_overview, "FrontBody"),
-            ("MARKER-FM-CONV-HEAD", &edition.labels.conventions, "FrontSubheading"),
-            ("MARKER-FM-CONV-KEYS", &edition.labels.conventions_shortcuts, "FrontBody"),
-            ("MARKER-FM-CONV-BOXES", &edition.labels.conventions_callouts, "FrontBody"),
-        ],
-    );
+    let mut verso_blocks: Vec<(&str, &str, &str)> = vec![
+        ("MARKER-CREDIT", &edition.credit, "CoverCredit"),
+        ("MARKER-FM-ABOUT", &edition.labels.authorship_heading, "FrontHeading"),
+        ("MARKER-FM-BOOK", &book_title_line, "FrontSubheading"),
+    ];
+    if !authorship_block.is_empty() {
+        verso_blocks.push(("MARKER-FM-EDITION", &authorship_block, "FrontCompact"));
+    }
+    if !edition.publication.disclaimer.is_empty() {
+        verso_blocks.push(("MARKER-FM-DISCLAIMER", &edition.publication.disclaimer, "FrontBox"));
+    }
+    verso_blocks.extend([
+        ("MARKER-FM-CIP-HEAD", edition.labels.cataloging_heading.as_str(), "FrontSubheading"),
+        ("MARKER-FM-CIP-BODY", cataloging_block.as_str(), "CatalogBox"),
+    ]);
+    if !links_block.is_empty() {
+        verso_blocks.push(("MARKER-FM-LINKS-HEAD", &edition.labels.project_links_heading, "FrontSubheading"));
+        verso_blocks.push(("MARKER-FM-LINKS-BODY", &links_block, "FrontCompact"));
+    }
+    verso_blocks.extend([
+        ("MARKER-FM-COLOPHON-HEAD", edition.labels.colophon.as_str(), "FrontSubheading"),
+        ("MARKER-FM-COLOPHON-BODY", edition.labels.colophon_body.as_str(), "FrontCompact"),
+        ("MARKER-FM-LICENSE", legal_block.as_str(), "FrontBox"),
+        ("MARKER-FM-READ-HEAD", edition.labels.how_to_read.as_str(), "FrontHeading"),
+        ("MARKER-FM-READ-BODY", edition.labels.how_to_read_overview.as_str(), "FrontBody"),
+        ("MARKER-FM-CONV-HEAD", edition.labels.conventions.as_str(), "FrontSubheading"),
+        ("MARKER-FM-CONV-KEYS", edition.labels.conventions_shortcuts.as_str(), "FrontBody"),
+        ("MARKER-FM-CONV-BOXES", edition.labels.conventions_callouts.as_str(), "FrontBody"),
+    ]);
+    push_styled_blocks(&mut markdown, &mut commands, &verso_blocks);
     markdown.push_str("MARKER-CONTENTS\n\n");
     if has_figures {
         markdown.push_str("MARKER-FIGURES\n\n");
@@ -515,7 +570,16 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         markdown.push('\n');
     }
     let highlights = edition.labels.back_highlights();
-    let back_meta = format!("{edition_line}\n{source_line}\n{}MARKER-BC-TAIL", edition.credit);
+    let mut back_lines = Vec::new();
+    if !edition.publication.organizer.is_empty() {
+        back_lines.push(format!("{}: {}", edition.labels.organizer_label, edition.publication.organizer));
+    }
+    back_lines.push(edition.edition_line());
+    for (label, url) in edition.link_entries() {
+        back_lines.push(format!("{label}: {url}"));
+    }
+    back_lines.push(edition.credit.clone());
+    let back_meta = format!("{}MARKER-BC-TAIL", back_lines.join("\n"));
     markdown.push_str("MARKER-BACK-BREAK\n\n");
     commands.extend([
         select("MARKER-BACK-BREAK"),
@@ -650,6 +714,7 @@ mod tests {
         assert!(blocks.iter().any(|b| b["style"] == "CoverEyebrow"));
         assert!(blocks.iter().any(|b| b["style"] == "CoverCredit"));
         assert!(blocks.iter().any(|b| b["style"] == "FrontHeading"));
+        assert!(blocks.iter().any(|b| b["style"] == "CatalogBox"));
         assert!(blocks.iter().any(|b| b["style"] == "BackEyebrow"));
         assert!(blocks.iter().any(|b| b["style"] == "BackTitle"));
         assert!(blocks.iter().any(|b| b["style"] == "BackMeta"));
@@ -664,7 +729,11 @@ mod tests {
         let docx = build(&Edition::translated(&book, "pt-br").unwrap(), &wordcraft, &dist).unwrap();
         let text = wordcraft.run(&["text", &docx.to_string_lossy()]).unwrap();
         for piece in [
-            "Sobre Esta Edição",
+            "Autoria e Editoração",
+            "Ficha Catalográfica (Modelo)",
+            "batistalucasv",
+            "https://github.com/storytold/wordcraft",
+            "https://craft.wiki/",
             "Como Ler Este Livro",
             "Sumário",
             "Lista de Figuras",

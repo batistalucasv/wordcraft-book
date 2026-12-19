@@ -54,7 +54,17 @@
     "14x2",
     "9x2"
   ],
-  "figures": [],
+  "figures": [
+    "The WordCraft File page in the light theme, with the blue side menu listing Home, New, Open, Info, Recover, Save, Save As, Print, Export, Close and Options, and Info selected",
+    "The File page with New selected: search box, five built-in templates from Blank document to Report, and a Personal section showing Refresh and two templates",
+    "The File page with Open selected: Browse and Browse in WordCraft buttons above a Recent list of five documents",
+    "The File page with Save As selected, showing the Browse, Browse in WordCraft and Save as Word Template buttons",
+    "The File page with Recover selected: heading Recover documents, two unsaved draft rows with Restore and Discard buttons, Continue without restoring, and Refresh",
+    "The Info pane showing Properties fields on the left, Protect Document buttons below them, and Statistics on the right",
+    "The File page with Print selected: Print button, settings column with Copies, Pages and Pages per sheet, and the document preview on the right",
+    "The File page with Export selected, showing the list of export format buttons from PDF document to Page image",
+    "The File page with Options selected and the Save pane open, showing the AutoSave option, Privacy for this document settings and Default local file location box"
+  ],
   "list_items": 83,
   "commands": {
     "file.autosave": {

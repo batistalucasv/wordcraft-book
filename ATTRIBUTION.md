@@ -19,5 +19,14 @@ One row per figure and per text adapted from someone else.
 | `chapters/02-first-steps/figures/pt-br/search-results.png` | Portuguese screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
 | `chapters/02-first-steps/figures/first-document.png` | Screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
 | `chapters/02-first-steps/figures/pt-br/first-document.png` | Portuguese screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
+| `chapters/03-file/figures/file-page.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/03-file/figures/file-new.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/03-file/figures/file-open.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/03-file/figures/file-save-as.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/03-file/figures/file-recover.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/03-file/figures/file-info.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/03-file/figures/file-print.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/03-file/figures/file-export.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/03-file/figures/file-options.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 
 ArtCraft, WordCraft and the names, logos and icons of the Craft Apps are trademarks of ArtCraft and are not covered by this book's licence.

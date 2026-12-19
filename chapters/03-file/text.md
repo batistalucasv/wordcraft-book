@@ -18,7 +18,7 @@ From the keyboard, press **Alt**, then **F**, then the letter on the page's badg
 
 If no document is open, for example after you close the last one, only **Home**, **New**, **Open** and **Options** work. The other entries are grayed out.
 
-![The File page with the side menu at the left](missing/file-page.png "The File page in the light theme, with the side menu showing Home, New, Open, Info, Recover, Save, Save As, Print, Export, Close and Options, and the Info page selected")
+![The File page with the side menu at the left](figures/file-page.png "The WordCraft File page in the light theme, with the blue side menu listing Home, New, Open, Info, Recover, Save, Save As, Print, Export, Close and Options, and Info selected")
 
 ## New documents and templates
 
@@ -77,7 +77,7 @@ There are two limits to know.
 
 A blank document uses the built-in formatting unless you saved your own. You save new defaults from the font dialog and from the style dialogs, which later chapters explain. If you want to go back to the built-in formatting, open **File** > **Options** > **Advanced**. In the **Default formatting** group, click **Reset…**. This deletes the saved formatting for new documents and cannot be undone. Documents that are open do not change [@wiki-new-document].
 
-![The New page with the template gallery and a Personal section](missing/file-new.png "The File page with New selected: the search box, the gallery of five built-in templates and a Personal section with two templates and the Refresh button")
+![The New page with the template gallery and a Personal section](figures/file-new.png "The File page with New selected: search box, five built-in templates from Blank document to Report, and a Personal section showing Refresh and two templates")
 
 ## Open and recent files
 
@@ -123,7 +123,7 @@ When you have no recent documents, the **Open** page says: *Documents you open w
 
 To change how many documents the list shows, open **File** > **Options** > **Advanced** and change **Recent documents to show**. The default is 12. The highest value is 50. A value of 0 shows none.
 
-![The Open page with the Browse button and the recent list](missing/file-open.png "The File page with Open selected: the Browse… button and a list of five recent documents")
+![The Open page with the Browse button and the recent list](figures/file-open.png "The File page with Open selected: Browse and Browse in WordCraft buttons above a Recent list of five documents")
 
 ## Save and Save As
 
@@ -219,7 +219,7 @@ If the document has unsaved changes, WordCraft asks. The prompt has three choice
 
 Closing the last document does not close the window. The window stays, with no page, and **New** or **Open** goes on from there. When you close the window itself or quit the program, WordCraft asks the same question about each document with unsaved changes, one after the other.
 
-![The Save As page](missing/file-save-as.png "The File page with Save As selected, showing the Browse… and Save as Word Template… buttons")
+![The Save As page](figures/file-save-as.png "The File page with Save As selected, showing the Browse, Browse in WordCraft and Save as Word Template buttons")
 
 ## Recovery
 
@@ -268,7 +268,7 @@ Recovery keeps the document as WordCraft holds it in memory. It cannot bring bac
 
 WordCraft does not keep recovery copies of a document that has a password. A copy would not be protected. When you apply a password, WordCraft deletes the copies it already had for that document. If it cannot delete them, the password is refused. A document that you opened with a password keeps recovery off for that session. On the **Recover** page, a note says: *Recovery is disabled while this document has a password.* If you remove the password, recovery works again from then on. Save password-protected documents often [@wiki-recovery].
 
-![The Recover page with two copies](missing/file-recover.png "The File page with Recover selected: the heading Recover documents, two rows with Restore and Discard… buttons, and the buttons Continue without restoring and Refresh")
+![The Recover page with two copies](figures/file-recover.png "The File page with Recover selected: heading Recover documents, two unsaved draft rows with Restore and Discard buttons, Continue without restoring, and Refresh")
 
 ## Info and protection
 
@@ -320,7 +320,7 @@ Documents carry names and dates: the author in the properties, the authors of co
 
 These settings are saved with the document. They apply only to the saved file. The document you are editing keeps its real names and dates. The date and time that the file was last saved remain in its properties.
 
-![The Info page](missing/file-info.png "The File page with Info selected: the Properties fields on the left, the Protect Document group below them and the Statistics on the right")
+![The Info page](figures/file-info.png "The Info pane showing Properties fields on the left, Protect Document buttons below them, and Statistics on the right")
 
 ## Print
 
@@ -356,7 +356,7 @@ Click **Save these pages as PDF…** to write the chosen pages to a PDF file. Th
 
 *Print Markup* decides whether comments and tracked changes are in the output. When it is on, a PDF or an image shows tracked changes marked and each page scaled down beside a column with the comments in balloons. An HTML, Markdown or text copy gets a list of the comments at the end. When it is off, those outputs show the text without comments. The check box is off by default. It applies to prints, PDFs, page images and copies.
 
-![The Print page with settings and preview](missing/file-print.png "The File page with Print selected: the Print button, the settings column with Copies, Pages and Pages per sheet, and the page preview at the right")
+![The Print page with settings and preview](figures/file-print.png "The File page with Print selected: Print button, settings column with Copies, Pages and Pages per sheet, and the document preview on the right")
 
 ## Export
 
@@ -398,7 +398,7 @@ Everything said earlier about formats that lose content applies to export. Use a
 
 **PDF document** has selectable text, links and an outline from your headings. It has no PDF/A option. A PDF cannot be opened again in WordCraft, so keep the editable file. **Page image** saves the first page only.
 
-![The Export page with the list of formats](missing/file-export.png "The File page with Export selected, showing the list of export format buttons from PDF document to Page image")
+![The Export page with the list of formats](figures/file-export.png "The File page with Export selected, showing the list of export format buttons from PDF document to Page image")
 
 ## Options
 
@@ -476,7 +476,7 @@ The dialogs use the folder like this. A folder you picked in an earlier dialog o
 
 The **Customize…** buttons in **Advanced** open the dialogs for keyboard shortcuts and for the ribbon. The **Agents** pane holds the settings for AI agents. A later chapter covers all of these.
 
-![The Options page](missing/file-options.png "The File page with Options selected and the Save pane open, showing the AutoSave switch, the Privacy for this document group and the Default local file location box")
+![The Options page](figures/file-options.png "The File page with Options selected and the Save pane open, showing the AutoSave option, Privacy for this document settings and Default local file location box")
 
 ## Summary
 
