@@ -35,7 +35,7 @@ The presets are:
 
 The menu shows the sizes of Normal and Narrow in the measurement unit you chose in the options, for example inches or centimeters.
 
-**Mirrored** is for pages that are printed on both sides and bound like a book. The left and right margins swap on every second page, so the wider margin is always on the side of the binding. Choosing it also turns on the *Mirror margins* setting, which you can see in the Page Setup dialog.
+**Mirrored** is for pages that are printed on both sides and bound like a book. The left and right margins swap on every second page, so the wider margin is always on the side of the binding. Choosing it also turns on the *Mirror margins* setting, which you can see in the Page Setup dialog, and choosing any other preset turns it back off.
 
 For other values, choose **Custom Margins…** at the end of the menu. It opens the Page Setup dialog, described below.
 
@@ -104,7 +104,7 @@ When a document runs just a few lines over a page, *Fit One Page* can pull it ba
 
 Click it once. WordCraft tries small changes, from the gentlest to the strongest. It first makes the space between paragraphs a little smaller. Then it also makes the fonts smaller, by up to 2 points. It stops at the first change that removes a page. It never makes the text smaller than 8.5 points.
 
-If no safe change is enough, WordCraft tells you and leaves the document as it was. It also says so when the document already fits on one page. The button does not work while Track Changes is on, because the changes it makes cannot be recorded as tracked changes.
+If no safe change is enough, WordCraft tells you and leaves the document as it was. It also says so when the document already fits on one page. The button does not work while Track Changes is recording formatting changes, because the changes it makes cannot be recorded as tracked changes.
 
 > **Tip:** Fit One Page changes fonts and spacing for real. If you do not like the result, press `Ctrl+Z`.
 
