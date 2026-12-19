@@ -249,7 +249,7 @@ If you had several documents open, each one has its own copy, and the page lists
 
 ### When copies are made and deleted
 
-WordCraft makes a copy of a document at most once every 10 seconds, and only when the document changed since the last copy. The last seconds of typing before a crash can therefore be lost. 
+WordCraft makes a copy of a document at most once every 10 seconds, and only when the document changed since the last copy. The last seconds of typing before a crash can therefore be lost.
 
 What happens to a copy depends on what you do with the document:
 
@@ -474,7 +474,7 @@ The dialogs use the folder like this. A folder you picked in an earlier dialog o
 
 ### Customization and agents
 
-The **Customize…** buttons in **Advanced** open the dialogs for keyboard shortcuts and for the ribbon. The **Agents** pane holds the settings for AI agents. Chapter 13 covers all of these.
+The **Customize…** buttons in **Advanced** open the dialogs for keyboard shortcuts and for the ribbon. The **Agents** pane holds the settings for AI agents. A later chapter covers all of these.
 
 ![The Options page](missing/file-options.png "The File page with Options selected and the Save pane open, showing the AutoSave switch, the Privacy for this document group and the Default local file location box")
 
