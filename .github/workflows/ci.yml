@@ -22,15 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install the WordCraft pinned in book.toml
-        run: |
-          set -euo pipefail
-          field() { sed -n "s/^$1 = \"\(.*\)\"/\1/p" book.toml; }
-          curl -fsSL --retry 3 "$(field url)" -o "$RUNNER_TEMP/wordcraft.tar.gz"
-          echo "$(field sha256)  $RUNNER_TEMP/wordcraft.tar.gz" | sha256sum --check
-          mkdir "$RUNNER_TEMP/wordcraft"
-          tar xzf "$RUNNER_TEMP/wordcraft.tar.gz" -C "$RUNNER_TEMP/wordcraft" --strip-components 1
-          echo "$RUNNER_TEMP/wordcraft/bin" >> "$GITHUB_PATH"
+      - uses: ./.github/actions/wordcraft
       - name: Format, lints, tests, source check, build and regression
         run: cargo xtask ci
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
