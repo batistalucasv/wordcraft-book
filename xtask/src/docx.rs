@@ -78,16 +78,164 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
     let mut markdown = String::new();
     let mut commands = vec![
         command("file.properties", json!({"title": edition.title, "subject": edition.subtitle})),
-        command("styles.modify", json!({"style": "Normal", "para": {"align": "justify"}})),
-        command("styles.modify", json!({"style": "Heading1", "para": {"pageBreakBefore": true}})),
-        command("styles.modify", json!({"style": "Heading2", "para": {"spaceBefore": 24}})),
-        command("styles.modify", json!({"style": "Heading3", "para": {"spaceBefore": 16}})),
-        command("styles.modify", json!({"style": "Quote", "para": {"align": "left", "indentLeft": 18}})),
+        command("layout.margins", json!({"top": 64.0, "bottom": 64.0, "left": 68.0, "right": 64.0})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "Normal",
+                "chr": {"size": 10.5},
+                "para": {"align": "justify", "spaceAfter": 6.0, "lineSpacing": {"rule": "multiple", "value": 1.3}}
+            }),
+        ),
+        command("styles.modify", json!({"style": "GridTable4AccentBlue", "para": {"align": "left"}})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "Title",
+                "chr": {"size": 34.0, "bold": true, "color": "#0F4761", "spacing": -0.5},
+                "para": {"align": "left", "spaceBefore": 8.0, "spaceAfter": 10.0, "lineSpacing": {"rule": "multiple", "value": 1.08}}
+            }),
+        ),
+        command(
+            "styles.modify",
+            json!({
+                "style": "Subtitle",
+                "chr": {"size": 14.0, "color": "#595959", "spacing": 0.25},
+                "para": {
+                    "align": "left",
+                    "spaceBefore": 0.0,
+                    "spaceAfter": 24.0,
+                    "borders": {"bottom": {"style": "single", "width": 2.25, "color": "#E97132", "space": 14.0}}
+                }
+            }),
+        ),
+        command("styles.create", json!({"name": "CoverEyebrow", "basedOn": "Normal"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "CoverEyebrow",
+                "chr": {"size": 10.0, "bold": true, "caps": true, "spacing": 2.5, "color": "#E97132"},
+                "para": {
+                    "align": "left",
+                    "spaceBefore": 84.0,
+                    "spaceAfter": 10.0,
+                    "borders": {"top": {"style": "single", "width": 4.5, "color": "#156082", "space": 16.0}}
+                }
+            }),
+        ),
+        command("styles.create", json!({"name": "CoverCredit", "basedOn": "Normal"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "CoverCredit",
+                "chr": {"size": 9.5, "color": "#595959"},
+                "para": {
+                    "align": "left",
+                    "spaceBefore": 430.0,
+                    "spaceAfter": 0.0,
+                    "borders": {"top": {"style": "single", "width": 0.75, "color": "#D5E1E7", "space": 10.0}}
+                }
+            }),
+        ),
+        command(
+            "styles.modify",
+            json!({
+                "style": "Heading1",
+                "chr": {"size": 24.0, "bold": true, "color": "#0F4761", "spacing": -0.25},
+                "para": {
+                    "pageBreakBefore": true,
+                    "spaceBefore": 18.0,
+                    "spaceAfter": 14.0,
+                    "borders": {"bottom": {"style": "single", "width": 1.5, "color": "#156082", "space": 6.0}}
+                }
+            }),
+        ),
+        command(
+            "styles.modify",
+            json!({
+                "style": "Heading2",
+                "chr": {"size": 14.5, "bold": true, "color": "#156082"},
+                "para": {
+                    "spaceBefore": 22.0,
+                    "spaceAfter": 6.0,
+                    "borders": {"bottom": {"style": "single", "width": 0.5, "color": "#D5E1E7", "space": 3.0}}
+                }
+            }),
+        ),
+        command(
+            "styles.modify",
+            json!({
+                "style": "Heading3",
+                "chr": {"size": 11.5, "bold": true, "color": "#0F4761"},
+                "para": {"spaceBefore": 14.0, "spaceAfter": 4.0}
+            }),
+        ),
+        command(
+            "styles.modify",
+            json!({
+                "style": "Quote",
+                "chr": {"italic": false, "size": 10.0, "color": "#1E242B"},
+                "para": {
+                    "align": "left",
+                    "indentLeft": 14.0,
+                    "indentRight": 14.0,
+                    "spaceBefore": 10.0,
+                    "spaceAfter": 10.0,
+                    "lineSpacing": {"rule": "multiple", "value": 1.25},
+                    "shading": "#F2F6F8",
+                    "borders": {
+                        "left": {"style": "single", "width": 3.0, "color": "#156082", "space": 8.0},
+                        "top": {"style": "single", "width": 0.5, "color": "#E1EBF0", "space": 6.0},
+                        "bottom": {"style": "single", "width": 0.5, "color": "#E1EBF0", "space": 6.0},
+                        "right": {"style": "single", "width": 0.5, "color": "#E1EBF0", "space": 8.0}
+                    }
+                }
+            }),
+        ),
+        command(
+            "styles.modify",
+            json!({
+                "style": "TOCHeading",
+                "chr": {"size": 20.0, "bold": true, "color": "#0F4761"},
+                "para": {
+                    "pageBreakBefore": true,
+                    "spaceBefore": 12.0,
+                    "spaceAfter": 14.0,
+                    "borders": {"bottom": {"style": "single", "width": 1.5, "color": "#156082", "space": 6.0}}
+                }
+            }),
+        ),
+        command(
+            "styles.modify",
+            json!({"style": "TOC1", "chr": {"bold": true, "size": 10.5, "color": "#0F4761"}, "para": {"spaceBefore": 6.0, "spaceAfter": 3.0}}),
+        ),
+        command(
+            "styles.modify",
+            json!({"style": "TOC2", "chr": {"size": 9.5, "color": "#3B4652"}, "para": {"spaceAfter": 2.5, "indentLeft": 16.0}}),
+        ),
+        command(
+            "styles.modify",
+            json!({"style": "Caption", "chr": {"italic": true, "size": 9.0, "color": "#467886"}, "para": {"align": "center", "spaceBefore": 4.0, "spaceAfter": 12.0}}),
+        ),
+        command(
+            "styles.modify",
+            json!({
+                "style": "Header",
+                "chr": {"size": 8.5, "color": "#595959"},
+                "para": {
+                    "align": "right",
+                    "spaceAfter": 4.0,
+                    "borders": {"bottom": {"style": "single", "width": 0.5, "color": "#D5E1E7", "space": 4.0}}
+                }
+            }),
+        ),
+        command("styles.modify", json!({"style": "Footer", "chr": {"size": 9.0, "color": "#595959"}})),
     ];
     for (marker, text, style) in [
+        ("MARKER-EYEBROW", "WORDCRAFT", "CoverEyebrow"),
         ("MARKER-TITLE", &edition.title, "Title"),
         ("MARKER-SUBTITLE", &edition.subtitle, "Subtitle"),
-        ("MARKER-CREDIT", &edition.credit, "Normal"),
+        ("MARKER-CREDIT", &edition.credit, "CoverCredit"),
     ] {
         markdown.push_str(&format!("{marker}\n\n"));
         commands.extend([
@@ -95,9 +243,6 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             command("text.insert", json!({"text": text, "raw": true})),
             command("styles.apply", json!({"style": style})),
         ]);
-        if style == "Title" {
-            commands.push(command("para.set", json!({"props": {"spaceBefore": 200}})));
-        }
     }
     markdown.push_str("MARKER-CONTENTS\n\n");
 
@@ -139,7 +284,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 markdown.push_str(&format!("| {marker}{}", line[1..].trim_start()));
                 commands.extend([
                     select(&marker),
-                    command("table.style", json!({"style": "GridTable1Light"})),
+                    command("table.style", json!({"style": "GridTable4AccentBlue"})),
                     command("table.repeatHeader", json!({})),
                     command("text.delete", json!({})),
                 ]);
@@ -154,6 +299,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
     commands.extend([
         select("MARKER-CONTENTS"),
         command("references.toc", json!({"levels": 2, "title": edition.labels.contents})),
+        command("insert.header", json!({"text": edition.title})),
         command("insert.pageNumber", json!({"position": "bottom", "align": "center"})),
         command("layout.differentFirstPage", json!({"value": true})),
         command("review.language", json!({"lang": edition.language, "scope": "document"})),
