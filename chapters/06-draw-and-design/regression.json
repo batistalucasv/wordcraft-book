@@ -1,0 +1,182 @@
+{
+  "headings": [
+    "1 Draw and Design",
+    "2 Pens and eraser",
+    "3 Choose a pen",
+    "3 Change the color and the thickness",
+    "3 Keep your favorite pens",
+    "3 Erase ink",
+    "3 Select ink with the lasso",
+    "3 Hide and replay ink",
+    "2 Convert ink",
+    "3 Turn ink into shapes as you draw",
+    "3 Convert ink you already drew",
+    "3 What is not available: Ink to Math",
+    "2 Themes and style sets",
+    "3 Change the whole look with a theme",
+    "3 Fonts and colors on their own",
+    "3 Change the style of the headings",
+    "3 Space between paragraphs",
+    "3 Other buttons in Document Formatting",
+    "2 Page background",
+    "3 Add a watermark",
+    "3 Color the page",
+    "3 Draw a border around the page",
+    "2 Summary"
+  ],
+  "tables": [
+    "4x4",
+    "7x3",
+    "8x2",
+    "8x3"
+  ],
+  "figures": [],
+  "list_items": 58,
+  "commands": {
+    "design.effects": {
+      "label": "Effects",
+      "location": "Design › Document Formatting",
+      "shortcut": ""
+    },
+    "design.pageBorders": {
+      "label": "Page Borders",
+      "location": "Design › Page Background",
+      "shortcut": ""
+    },
+    "design.pageColor": {
+      "label": "Page Color",
+      "location": "Design › Page Background",
+      "shortcut": ""
+    },
+    "design.paragraphSpacing": {
+      "label": "Paragraph Spacing",
+      "location": "Design › Document Formatting",
+      "shortcut": ""
+    },
+    "design.scaleFontSizes": {
+      "label": "Scale Font Sizes",
+      "location": "Design › Document Formatting",
+      "shortcut": ""
+    },
+    "design.setDefault": {
+      "label": "Set as Default",
+      "location": "Design › Document Formatting",
+      "shortcut": ""
+    },
+    "design.styleSet": {
+      "label": "Style Set",
+      "location": "Design › Document Formatting",
+      "shortcut": ""
+    },
+    "design.theme": {
+      "label": "Themes",
+      "location": "Design › Document Formatting",
+      "shortcut": ""
+    },
+    "design.themeColors": {
+      "label": "Colors",
+      "location": "Design › Document Formatting",
+      "shortcut": ""
+    },
+    "design.themeFonts": {
+      "label": "Fonts",
+      "location": "Design › Document Formatting",
+      "shortcut": ""
+    },
+    "design.themes": {
+      "label": "Theme List",
+      "location": "Design › Document Formatting",
+      "shortcut": ""
+    },
+    "design.watermark": {
+      "label": "Watermark",
+      "location": "Design › Page Background",
+      "shortcut": ""
+    },
+    "draw.addPen": {
+      "label": "Add Pen",
+      "location": "Draw › Pens",
+      "shortcut": ""
+    },
+    "draw.convertInk": {
+      "label": "Convert to Shapes",
+      "location": "Draw › Convert",
+      "shortcut": ""
+    },
+    "draw.erase": {
+      "label": "Erase Ink",
+      "location": "Draw › Tools",
+      "shortcut": ""
+    },
+    "draw.eraser": {
+      "label": "Eraser",
+      "location": "Draw › Tools",
+      "shortcut": ""
+    },
+    "draw.highlighter": {
+      "label": "Highlighter",
+      "location": "Draw › Pens",
+      "shortcut": ""
+    },
+    "draw.inkToShape": {
+      "label": "Ink to Shape",
+      "location": "Draw › Convert",
+      "shortcut": ""
+    },
+    "draw.lasso": {
+      "label": "Lasso Select",
+      "location": "Draw › Tools",
+      "shortcut": ""
+    },
+    "draw.lassoColor": {
+      "label": "Recolor Selected Ink",
+      "location": "Draw › Tools",
+      "shortcut": ""
+    },
+    "draw.lassoDelete": {
+      "label": "Delete Selected Ink",
+      "location": "Draw › Tools",
+      "shortcut": ""
+    },
+    "draw.lassoMove": {
+      "label": "Move Selected Ink",
+      "location": "Draw › Tools",
+      "shortcut": ""
+    },
+    "draw.pen": {
+      "label": "Pen",
+      "location": "Draw › Pens",
+      "shortcut": ""
+    },
+    "draw.pencil": {
+      "label": "Pencil",
+      "location": "Draw › Pens",
+      "shortcut": ""
+    },
+    "draw.removePen": {
+      "label": "Remove Pen",
+      "location": "Draw › Pens",
+      "shortcut": ""
+    },
+    "draw.replay": {
+      "label": "Ink Replay",
+      "location": "Draw › Replay",
+      "shortcut": ""
+    },
+    "draw.select": {
+      "label": "Select",
+      "location": "Draw › Tools",
+      "shortcut": ""
+    },
+    "draw.stroke": {
+      "label": "Draw Ink",
+      "location": "Draw › Pens",
+      "shortcut": ""
+    },
+    "review.hideInk": {
+      "label": "Hide Ink",
+      "location": "Review › Ink",
+      "shortcut": ""
+    }
+  }
+}
