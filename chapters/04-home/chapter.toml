@@ -1,0 +1,20 @@
+title = "Home"
+commands = [
+  "edit.cut", "edit.copy", "edit.paste", "edit.pasteText", "edit.pasteMerge", "edit.pasteNestedTable", "edit.pasteSpecial",
+  "edit.clipboardPane", "edit.clipboardItems", "edit.pasteClipboardItem", "edit.pasteAllClipboard", "edit.deleteClipboardItem", "edit.clearClipboard",
+  "edit.formatPainter", "edit.copyFormat", "edit.pasteFormat",
+  "format.bold", "format.italic", "format.underline", "format.doubleUnderline", "format.wordUnderline", "format.underlineColor",
+  "format.strikethrough", "format.doubleStrikethrough", "format.subscript", "format.superscript", "format.border",
+  "format.allCaps", "format.smallCaps", "format.hidden", "format.outline", "format.shadow", "format.textEffects",
+  "format.font", "format.size", "format.growFont", "format.shrinkFont", "format.growFont1", "format.shrinkFont1",
+  "format.color", "format.highlight", "format.changeCase", "format.clear", "format.resetChar",
+  "format.enclose", "format.phonetic", "format.fontDialog", "format.setDefault", "font.add",
+  "para.alignLeft", "para.alignCenter", "para.alignRight", "para.justify", "para.distribute", "para.rtl", "para.ltr",
+  "para.indent", "para.outdent", "para.hangingIndent", "para.removeHanging",
+  "para.lineSpacing", "para.single", "para.double", "para.oneAndHalf", "para.addSpaceBefore", "para.removeSpaceAfter",
+  "para.reset", "para.sort", "para.shading", "para.borders", "insert.horizontalLine", "view.marks",
+  "para.dialog", "para.setDefault", "para.tabs", "para.keepNext", "para.keepLines", "para.pageBreakBefore", "para.widowControl",
+  "para.moveUp", "para.moveDown", "para.promote", "para.demote",
+  "para.convertBreaks", "para.blankBetween", "para.separateParagraphs", "para.removeBlank", "para.trimLeadingSpaces",
+  "para.removeExtraSpaces", "para.spacesToIndent", "para.indentToSpaces", "para.removeLineBreaks",
+]
