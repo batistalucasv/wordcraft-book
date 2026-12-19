@@ -353,8 +353,6 @@ This exercise takes you through one short document, from a blank page to a saved
 
 The finished document is a short garden note with a heading, a sentence, a list of three items and a closing line. It has three kinds of content, so that you see how a heading, ordinary text and a list differ.
 
-![The finished document](figures/first-document.png "The WordCraft 0.21.0 window showing the saved Garden notes document with a heading, a sentence, a three-item bulleted list, a closing line and Page 1 of 1, 20 words in the status bar")
-
 ### Start a blank document
 
 1. Start WordCraft. The start screen opens.
@@ -423,6 +421,8 @@ The PDF is a copy. Your document stays open under its own name, `Garden notes.do
 ### Check the result
 
 Open the two files with your computer's file manager. You should see `Garden notes.docx` and `Garden notes.pdf` in the folder that you chose. Open the PDF in any PDF viewer. It has one page with the heading, the sentence, the three bullets and the last line.
+
+![The finished document](figures/first-document.png "The WordCraft 0.21.0 window showing the saved Garden notes document with a heading, a sentence, a three-item bulleted list, a closing line and Page 1 of 1, 20 words in the status bar")
 
 ## Summary
 
