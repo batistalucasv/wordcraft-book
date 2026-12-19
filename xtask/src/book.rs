@@ -67,6 +67,7 @@ pub struct Chapter {
 pub struct Book {
     pub root: PathBuf,
     pub config: Config,
+    pub cover: Option<PathBuf>,
     pub chapters: Vec<Chapter>,
 }
 
@@ -112,9 +113,11 @@ impl Book {
                 folder,
             });
         }
+        let cover = root.join("assets/cover.png");
         Ok(Book {
             root: root.to_owned(),
             config,
+            cover: cover.exists().then_some(cover),
             chapters,
         })
     }
