@@ -426,6 +426,23 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 "para": {"align": "left", "spaceBefore": 24.0, "spaceAfter": 0.0}
             }),
         ),
+        command("styles.create", json!({"name": "ReferenceItem", "basedOn": "Normal"})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "ReferenceItem",
+                "chr": {"size": 9.0, "color": "#3B4652"},
+                "para": {
+                    "align": "left",
+                    "indentLeft": 14.0,
+                    "indentFirst": -14.0,
+                    "spaceBefore": 1.5,
+                    "spaceAfter": 3.0,
+                    "lineSpacing": {"rule": "multiple", "value": 1.15},
+                    "keepLines": true
+                }
+            }),
+        ),
     ];
     push_styled_blocks(
         &mut markdown,
@@ -504,7 +521,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         markdown.push_str("MARKER-TOF\n\n");
     }
 
-    let (mut figures, mut tables, mut callouts, mut code_spans) = (0, 0, 0, 0);
+    let (mut figures, mut tables, mut callouts, mut refs, mut code_spans) = (0, 0, 0, 0, 0);
     let mut figure_bookmarks: Vec<(usize, String)> = Vec::new();
     let mut code_commands: Vec<Value> = Vec::new();
     for (chapter_idx, chapter) in edition.chapters.iter().enumerate() {
@@ -512,6 +529,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         let mut topic_num = 0;
         let mut in_table = false;
         let mut in_fence = false;
+        let mut in_references = false;
         for line in chapter.text.lines() {
             if line.trim_start().starts_with("```") {
                 in_fence = !in_fence;
@@ -519,6 +537,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             } else if in_fence {
                 markdown.push_str(line);
             } else if let Some(rest) = line.strip_prefix("# ") {
+                in_references = false;
                 let marker = format!("MARKER-CH-{chapter_num}-END");
                 markdown.push_str(&format!("# {marker}{chapter_num}. {rest}"));
                 commands.extend([
@@ -528,8 +547,19 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                     command("text.delete", json!({})),
                 ]);
             } else if let Some(rest) = line.strip_prefix("## ") {
+                in_references = rest == edition.labels.references;
                 topic_num += 1;
                 markdown.push_str(&format!("## {chapter_num}.{topic_num} {rest}"));
+            } else if in_references && line.starts_with('[') {
+                refs += 1;
+                let marker = format!("MARKER-REF-{refs}-END ");
+                let marked = mark_inline_code(line, &mut code_spans, &mut code_commands);
+                markdown.push_str(&format!("{marker}{marked}"));
+                commands.extend([
+                    select(&marker),
+                    command("styles.apply", json!({"style": "ReferenceItem"})),
+                    command("text.delete", json!({})),
+                ]);
             } else if let Some(callout_style) = callout_style_for(line) {
                 callouts += 1;
                 let marker = format!("MARKER-CALLOUT-{callouts}-END ");
