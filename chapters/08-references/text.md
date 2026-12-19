@@ -141,7 +141,7 @@ When you add or edit citations later, click the bibliography and press `F9` (**U
 
 ### What is not available: Researcher
 
-The **Research** group has a button called **Researcher**. In WordCraft 0.21.0 this feature is not available and does nothing. It depends on an online research service that the alpha does not include.
+The **Research** group has a button called **Researcher**. In WordCraft 0.21.0 this feature is not available: clicking it shows a status message explaining that Researcher needs an online service and WordCraft keeps your documents offline.
 
 ## Captions
 
