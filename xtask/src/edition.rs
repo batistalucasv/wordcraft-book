@@ -17,10 +17,11 @@ pub struct Labels {
     pub previous: String,
     pub next: String,
     pub download: String,
+    pub read_mode: String,
 }
 
 /// The English of `Labels`.
-pub const WORDS: [&str; 8] = [
+pub const WORDS: [&str; 9] = [
     "Contents",
     "References",
     "Accessed",
@@ -29,6 +30,7 @@ pub const WORDS: [&str; 8] = [
     "Previous",
     "Next",
     "Download",
+    "Read like a book",
 ];
 
 pub struct Edition {
@@ -84,6 +86,7 @@ impl Edition {
             previous: word("Previous"),
             next: word("Next"),
             download: word("Download"),
+            read_mode: word("Read like a book"),
         };
         let mut chapters = Vec::new();
         for c in &book.chapters {
@@ -173,6 +176,7 @@ mod tests {
             previous: "P".into(),
             next: "N".into(),
             download: "D".into(),
+            read_mode: "B".into(),
         };
         let text = number_citations("B [@b]. A [@a]. B [@b].", &[reference("a"), reference("b")], &labels).unwrap();
         assert!(text.starts_with("B [1]. A [2]. B [1].\n\n## R\n\n[1] Author b."), "{text}");

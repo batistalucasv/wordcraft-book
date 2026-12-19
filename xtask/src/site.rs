@@ -18,6 +18,35 @@ blockquote{margin:1rem 0;padding:.1rem 1rem;border-left:4px solid var(--link);ba
 .wide{overflow-x:auto}table{border-collapse:collapse}th,td{border:1px solid var(--line);padding:.4rem .6rem;text-align:left;vertical-align:top}
 figure{margin:1.5rem 0}img{max-width:100%;height:auto}figcaption{color:var(--soft)}";
 
+const READ_STYLE: &str = "\
+:root{color-scheme:light dark;--ink:#1c2430;--soft:#56606e;--paper:#fff;--desk:#e9ecf1;--line:#d5dae1;--link:#1f5fbf;--note:#f1f5fb}
+@media(prefers-color-scheme:dark){:root{--ink:#e6e9ee;--soft:#a8b1bd;--paper:#14181e;--desk:#0c0f14;--line:#39424e;--link:#8ab4f8;--note:#1d242d}}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;overflow:hidden;font:1.0625rem/1.7 Georgia,'Times New Roman',serif;color:var(--ink);background:var(--desk)}
+a{color:var(--link)}
+.read-bar{position:fixed;top:.6rem;left:1rem;right:1rem;z-index:10;display:flex;flex-wrap:wrap;gap:.5rem 1rem;font:0.875rem/1.2 system-ui,sans-serif;pointer-events:none}
+.read-bar a{pointer-events:auto;color:var(--soft);text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;opacity:.85}
+.read-bar a:hover{opacity:1;color:var(--link)}
+.book-stage{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;height:100dvh;width:100vw;scrollbar-width:none}
+.book-stage:focus-visible{outline:2px solid var(--link);outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){.book-stage{scroll-behavior:auto}}
+.book-stage::-webkit-scrollbar{display:none}
+.book-page{flex:0 0 100vw;width:100vw;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(2.5rem,1fr) minmax(0,42rem) minmax(2.5rem,1fr);align-items:center;justify-items:center;padding:2.4rem .5rem 1rem}
+.turn{display:flex;align-items:center;justify-content:center;width:2.5rem;height:4.5rem;font:2rem/1 system-ui,sans-serif;color:var(--soft);text-decoration:none;border-radius:6px;user-select:none}
+a.turn:hover{color:var(--link);background:var(--paper)}
+.sheet{width:100%;height:min(86dvh,54rem);overflow-y:auto;padding:2.5rem 3rem;background:var(--paper);border:1px solid var(--line);border-radius:4px;box-shadow:0 12px 32px rgba(0,0,0,.1);display:flex;flex-direction:column;justify-content:space-between;overflow-wrap:break-word}
+.sheet-body h1,.sheet-body h2,.sheet-body h3{line-height:1.25;margin-top:0}
+.sheet-body h2{margin-top:1.4rem}
+.sheet-body blockquote{margin:1rem 0;padding:.1rem 1rem;border-left:4px solid var(--link);background:var(--note)}
+.wide{overflow-x:auto}table{border-collapse:collapse}th,td{border:1px solid var(--line);padding:.4rem .6rem;text-align:left;vertical-align:top}
+figure{margin:1.2rem 0}img{max-width:100%;height:auto}figcaption{color:var(--soft);font-size:.92rem}
+.cover{justify-content:center;text-align:center;gap:.75rem}
+.cover h1{font-size:2rem;margin:0}
+.cover-sub{color:var(--soft);font-size:1.15rem;margin:0}
+.cover-credit{color:var(--soft);font-size:.9rem;margin-top:1.5rem}
+.sheet-foot{display:flex;justify-content:space-between;gap:1rem;padding-top:1rem;margin-top:1.5rem;border-top:1px solid var(--line);color:var(--soft);font:0.8rem/1.2 system-ui,sans-serif}
+@media(max-width:640px){.book-page{grid-template-columns:2rem 1fr 2rem;padding:2.4rem .25rem .75rem}.turn{width:1.8rem;font-size:1.5rem}.sheet{padding:1.5rem 1.25rem}}";
+
 /// Writes every edition to `<dist>/site`: the first at its root, the others in a folder named after their locale.
 pub fn build(editions: &[Edition], dist: &Path) -> Result<(), String> {
     let site = dist.join("site");
@@ -27,6 +56,9 @@ pub fn build(editions: &[Edition], dist: &Path) -> Result<(), String> {
     for edition in editions {
         let root = site.join(folder(edition));
         write(&root.join("index.html"), &contents(edition, editions))?;
+        if !edition.chapters.is_empty() {
+            write(&root.join("read/index.html"), &reading_mode(edition, editions))?;
+        }
         for extension in ["docx", "pdf"] {
             let name = format!("{}.{extension}", edition.file_name);
             if !edition.chapters.is_empty() {
@@ -106,7 +138,8 @@ fn contents(edition: &Edition, editions: &[Edition]) -> String {
     if !edition.chapters.is_empty() {
         let file = |extension: &str| format!("<a href=\"{0}.{extension}\">{extension}</a>", edition.file_name);
         body.push_str(&format!(
-            "<p>{}: {}, {}</p>\n<h2>{}</h2>\n<ol>\n",
+            "<p><a href=\"read/index.html\">{}</a></p>\n<p>{}: {}, {}</p>\n<h2>{}</h2>\n<ol>\n",
+            escape(&edition.labels.read_mode),
             escape(&edition.labels.download),
             file("docx"),
             file("pdf"),
@@ -138,8 +171,9 @@ fn chapter_page(edition: &Edition, editions: &[Edition], index: usize) -> String
     };
     let up = if edition.locale.is_some() { "../../" } else { "../" };
     let nav = format!(
-        "<a href=\"../index.html\">{}</a>{}",
+        "<a href=\"../index.html\">{}</a><a href=\"../read/index.html\">{}</a>{}",
         escape(&edition.labels.contents),
+        escape(&edition.labels.read_mode),
         languages(edition, editions, up, &format!("{}/", chapter.name))
     );
     let around = format!(
@@ -182,19 +216,24 @@ fn push_markdown(out: &mut String, source: &str) {
 
 /// The chapter as HTML. Topics get the ids `t1`, `t2`…, the same in every language.
 fn render(markdown: &str) -> String {
+    let mut topic = 0;
+    render_with_figure_prefix(markdown, "", &mut topic)
+}
+
+fn render_with_figure_prefix(markdown: &str, figure_prefix: &str, topic: &mut usize) -> String {
     let mut source = String::new();
     let mut out = String::new();
-    let mut topic = 0;
     for line in markdown.lines() {
         if let Some(figure) = text::figure(line) {
             push_markdown(&mut out, &source);
             source.clear();
-            let (file, alt, caption) = (escape(figure.file), escape(figure.alt), escape(&text::visible(figure.caption)));
+            let file = escape(&format!("{figure_prefix}{}", figure.file));
+            let (alt, caption) = (escape(figure.alt), escape(&text::visible(figure.caption)));
             out.push_str(&format!(
                 "<figure><img src=\"{file}\" alt=\"{alt}\"><figcaption>{caption}</figcaption></figure>\n"
             ));
         } else if line.starts_with("## ") {
-            topic += 1;
+            *topic += 1;
             source.push_str(&format!("{line} {{#t{topic}}}\n"));
         } else {
             source.push_str(line);
@@ -203,6 +242,111 @@ fn render(markdown: &str) -> String {
     }
     push_markdown(&mut out, &source);
     out
+}
+
+fn markdown_blocks(markdown: &str) -> Vec<String> {
+    let mut blocks = Vec::new();
+    let mut current = String::new();
+    for line in markdown.lines() {
+        if line.is_empty() {
+            if !current.is_empty() {
+                blocks.push(std::mem::take(&mut current));
+            }
+        } else {
+            if !current.is_empty() {
+                current.push('\n');
+            }
+            current.push_str(line);
+        }
+    }
+    if !current.is_empty() {
+        blocks.push(current);
+    }
+    blocks
+}
+
+fn paginate(blocks: &[String], limit: usize) -> Vec<String> {
+    let mut pages = Vec::new();
+    let mut page = String::new();
+    let mut prev_is_heading = false;
+    for (i, block) in blocks.iter().enumerate() {
+        let is_heading = block.starts_with("# ") || block.starts_with("## ");
+        let next_len = blocks.get(i + 1).map_or(0, String::len);
+        let projected = page.len() + block.len() + usize::from(is_heading) * next_len;
+        if !page.is_empty() && !prev_is_heading && projected > limit {
+            pages.push(std::mem::take(&mut page));
+        }
+        if !page.is_empty() {
+            page.push_str("\n\n");
+        }
+        page.push_str(block);
+        prev_is_heading = is_heading;
+    }
+    if !page.is_empty() {
+        pages.push(page);
+    }
+    pages
+}
+
+fn reading_mode(edition: &Edition, editions: &[Edition]) -> String {
+    let mut pages: Vec<(String, String, bool)> = vec![(
+        edition.title.clone(),
+        format!(
+            "<h1>{}</h1>\n<p class=\"cover-sub\">{}</p>\n<p class=\"cover-credit\">{}</p>\n",
+            escape(&edition.title),
+            escape(&edition.subtitle),
+            escape(&edition.credit)
+        ),
+        true,
+    )];
+    let mut topic = 0;
+    for chapter in &edition.chapters {
+        let chapter_title = title(chapter);
+        let prefix = format!("../{}/", chapter.name);
+        for chunk in paginate(&markdown_blocks(&chapter.text), 1400) {
+            pages.push((chapter_title.clone(), render_with_figure_prefix(&chunk, &prefix, &mut topic), false));
+        }
+    }
+    let total = pages.len();
+    let mut stage = String::new();
+    for (idx, (running_title, body, is_cover)) in pages.into_iter().enumerate() {
+        let n = idx + 1;
+        let prev = if idx > 0 {
+            format!(
+                "<a class=\"turn\" href=\"index.html#p{}\" aria-label=\"{}\">&#8249;</a>",
+                idx,
+                escape(&edition.labels.previous)
+            )
+        } else {
+            "<span class=\"turn\"></span>".to_owned()
+        };
+        let next = if n < total {
+            format!(
+                "<a class=\"turn\" href=\"index.html#p{}\" aria-label=\"{}\">&#8250;</a>",
+                n + 1,
+                escape(&edition.labels.next)
+            )
+        } else {
+            "<span class=\"turn\"></span>".to_owned()
+        };
+        let body_class = if is_cover { "sheet-body cover" } else { "sheet-body" };
+        stage.push_str(&format!(
+            "<section class=\"book-page\" id=\"p{n}\">\n{prev}\n<article class=\"sheet\">\n<div class=\"{body_class}\">\n{body}</div>\n<footer class=\"sheet-foot\"><span>{}</span><span>{n} / {total}</span></footer>\n</article>\n{next}\n</section>\n",
+            escape(&running_title)
+        ));
+    }
+    let up = if edition.locale.is_some() { "../../" } else { "../" };
+    let bar = format!(
+        "<nav class=\"read-bar\"><a href=\"../index.html\">{}</a>{}</nav>",
+        escape(&edition.labels.contents),
+        languages(edition, editions, up, "read/")
+    );
+    format!(
+        "<!doctype html>\n<html lang=\"{}\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>{} — {}</title>\n<style>{READ_STYLE}</style>\n</head>\n<body>\n{bar}\n<main class=\"book-stage\" tabindex=\"0\">\n{stage}</main>\n</body>\n</html>\n",
+        escape(&edition.language),
+        escape(&edition.labels.read_mode),
+        escape(&edition.title)
+    )
 }
 
 #[cfg(test)]
@@ -224,10 +368,19 @@ mod tests {
         build(&editions, &dist).unwrap();
 
         let site = dist.join("site");
-        let pages: Vec<_> = ["", "01-first", "02-second", "pt-br", "pt-br/01-first", "pt-br/02-second"]
-            .iter()
-            .map(|p| site.join(p))
-            .collect();
+        let pages: Vec<_> = [
+            "",
+            "01-first",
+            "02-second",
+            "read",
+            "pt-br",
+            "pt-br/01-first",
+            "pt-br/02-second",
+            "pt-br/read",
+        ]
+        .iter()
+        .map(|p| site.join(p))
+        .collect();
         let mut checked = 0;
         for folder in &pages {
             let html = fs::read_to_string(folder.join("index.html")).unwrap();
@@ -261,6 +414,23 @@ mod tests {
         ] {
             assert!(portuguese.contains(piece), "{piece}");
         }
+        let book_mode = fs::read_to_string(site.join("pt-br/read/index.html")).unwrap();
+        for piece in ["Ler como livro", "id=\"p1\"", "id=\"p2\"", "href=\"index.html#p2\""] {
+            assert!(book_mode.contains(piece), "{piece}");
+        }
+    }
+
+    #[test]
+    fn reading_mode_keeps_topic_ids_unique_across_pages() {
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixture");
+        let mut editions = Edition::all(&Book::load(&fixture).unwrap()).unwrap();
+        let long_para = "word ".repeat(300);
+        editions[0].chapters[0].text = format!("# One\n\n## First\n\n{long_para}\n\n## Second\n\n{long_para}\n\n## Third\n\nShort.\n");
+        let html = reading_mode(&editions[0], &editions);
+        let ids: Vec<_> = html.split("id=\"").skip(1).map(|s| s.split('"').next().unwrap()).collect();
+        let unique: std::collections::BTreeSet<_> = ids.iter().copied().collect();
+        assert_eq!(ids.len(), unique.len(), "duplicate ids: {ids:?}");
+        assert!(unique.contains("t1") && unique.contains("t2") && unique.contains("t3"), "{unique:?}");
     }
 
     #[test]
