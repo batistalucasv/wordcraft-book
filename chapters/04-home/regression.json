@@ -1,0 +1,509 @@
+{
+  "headings": [
+    "1 Home",
+    "2 Clipboard",
+    "3 Cut and copy",
+    "3 Paste",
+    "3 Paste in another way",
+    "3 Choose the format of what you paste",
+    "3 Collect several copies in the Clipboard pane",
+    "3 Copy the look of some text",
+    "2 Font",
+    "3 Character formatting and paragraph formatting",
+    "3 Choose a font and a size",
+    "3 Make text larger or smaller",
+    "3 Bold, italic and underline",
+    "3 Strikethrough, subscript and superscript",
+    "3 Put a frame around letters",
+    "3 Change capital letters",
+    "3 Color the letters and highlight them",
+    "3 Text effects",
+    "3 Remove formatting",
+    "3 Enclose characters",
+    "3 Add a pronunciation guide",
+    "3 The Font window",
+    "2 Paragraph",
+    "3 Line up the text",
+    "3 Choose the direction of the text",
+    "3 Move text in from the margin",
+    "3 Set the space between lines and paragraphs",
+    "3 Space with settings, not with empty lines",
+    "3 See the hidden marks",
+    "3 Sort lines",
+    "3 Shade and frame paragraphs",
+    "3 The Paragraph window",
+    "3 Clean up empty lines and spaces",
+    "3 Reset the paragraph",
+    "3 Move paragraphs and change their level"
+  ],
+  "tables": [
+    "6x2",
+    "6x2",
+    "5x3",
+    "10x2"
+  ],
+  "figures": [],
+  "list_items": 88,
+  "commands": {
+    "edit.clearClipboard": {
+      "label": "Clear All",
+      "location": "Home › Clipboard › Clipboard Pane",
+      "shortcut": ""
+    },
+    "edit.clipboardItems": {
+      "label": "Clipboard Items",
+      "location": "Home › Clipboard › Clipboard Pane",
+      "shortcut": ""
+    },
+    "edit.clipboardPane": {
+      "label": "Clipboard Pane",
+      "location": "Home › Clipboard",
+      "shortcut": ""
+    },
+    "edit.copy": {
+      "label": "Copy",
+      "location": "Home › Clipboard",
+      "shortcut": "Mod+C / Mod+Insert"
+    },
+    "edit.copyFormat": {
+      "label": "Copy Formatting",
+      "location": "Home › Clipboard",
+      "shortcut": "Mod+Shift+C"
+    },
+    "edit.cut": {
+      "label": "Cut",
+      "location": "Home › Clipboard",
+      "shortcut": "Mod+X"
+    },
+    "edit.deleteClipboardItem": {
+      "label": "Delete Clipboard Item",
+      "location": "Home › Clipboard › Clipboard Pane",
+      "shortcut": ""
+    },
+    "edit.formatPainter": {
+      "label": "Format Painter",
+      "location": "Home › Clipboard",
+      "shortcut": ""
+    },
+    "edit.paste": {
+      "label": "Paste",
+      "location": "Home › Clipboard",
+      "shortcut": "Mod+V / Shift+Insert"
+    },
+    "edit.pasteAllClipboard": {
+      "label": "Paste All",
+      "location": "Home › Clipboard › Clipboard Pane",
+      "shortcut": ""
+    },
+    "edit.pasteClipboardItem": {
+      "label": "Paste Clipboard Item",
+      "location": "Home › Clipboard › Clipboard Pane",
+      "shortcut": ""
+    },
+    "edit.pasteFormat": {
+      "label": "Paste Formatting",
+      "location": "Home › Clipboard",
+      "shortcut": "Mod+Shift+V"
+    },
+    "edit.pasteMerge": {
+      "label": "Paste: Merge Formatting",
+      "location": "Home › Clipboard › Paste",
+      "shortcut": ""
+    },
+    "edit.pasteNestedTable": {
+      "label": "Paste as Nested Table",
+      "location": "Home › Clipboard › Paste",
+      "shortcut": ""
+    },
+    "edit.pasteSpecial": {
+      "label": "Paste Special",
+      "location": "Home › Clipboard › Paste",
+      "shortcut": "Mod+Alt+V"
+    },
+    "edit.pasteText": {
+      "label": "Paste: Keep Text Only",
+      "location": "Home › Clipboard › Paste",
+      "shortcut": "Mod+Shift+Alt+V"
+    },
+    "font.add": {
+      "label": "Add Font…",
+      "location": "Home › Font",
+      "shortcut": ""
+    },
+    "format.allCaps": {
+      "label": "All Caps",
+      "location": "Home › Font › Font",
+      "shortcut": "Mod+Shift+A"
+    },
+    "format.bold": {
+      "label": "Bold",
+      "location": "Home › Font",
+      "shortcut": "Mod+B"
+    },
+    "format.border": {
+      "label": "Character Border",
+      "location": "Home › Font",
+      "shortcut": ""
+    },
+    "format.changeCase": {
+      "label": "Change Case",
+      "location": "Home › Font",
+      "shortcut": "Shift+F3"
+    },
+    "format.clear": {
+      "label": "Clear All Formatting",
+      "location": "Home › Font",
+      "shortcut": ""
+    },
+    "format.color": {
+      "label": "Font Color",
+      "location": "Home › Font",
+      "shortcut": ""
+    },
+    "format.doubleStrikethrough": {
+      "label": "Double Strikethrough",
+      "location": "Home › Font › Font",
+      "shortcut": ""
+    },
+    "format.doubleUnderline": {
+      "label": "Double Underline",
+      "location": "Home › Font › Underline",
+      "shortcut": "Mod+Shift+D"
+    },
+    "format.enclose": {
+      "label": "Enclose Characters",
+      "location": "Home › Font",
+      "shortcut": ""
+    },
+    "format.font": {
+      "label": "Font",
+      "location": "Home › Font",
+      "shortcut": "Mod+Shift+F"
+    },
+    "format.fontDialog": {
+      "label": "Font Dialog",
+      "location": "Home › Font",
+      "shortcut": "Mod+D"
+    },
+    "format.growFont": {
+      "label": "Increase Font Size",
+      "location": "Home › Font",
+      "shortcut": "Mod+Shift+. / Mod+Shift+>"
+    },
+    "format.growFont1": {
+      "label": "Grow Font 1 Point",
+      "location": "Home › Font",
+      "shortcut": "Mod+]"
+    },
+    "format.hidden": {
+      "label": "Hidden",
+      "location": "Home › Font › Font",
+      "shortcut": "Mod+Shift+H"
+    },
+    "format.highlight": {
+      "label": "Text Highlight Color",
+      "location": "Home › Font",
+      "shortcut": "Mod+Alt+H"
+    },
+    "format.italic": {
+      "label": "Italic",
+      "location": "Home › Font",
+      "shortcut": "Mod+I"
+    },
+    "format.outline": {
+      "label": "Outline",
+      "location": "Home › Font › Text Effects",
+      "shortcut": ""
+    },
+    "format.phonetic": {
+      "label": "Phonetic Guide",
+      "location": "Home › Font",
+      "shortcut": ""
+    },
+    "format.resetChar": {
+      "label": "Reset Character Formatting",
+      "location": "Home › Font",
+      "shortcut": "Mod+Space"
+    },
+    "format.setDefault": {
+      "label": "Set As Default (Font)",
+      "location": "Home › Font › Font",
+      "shortcut": ""
+    },
+    "format.shadow": {
+      "label": "Shadow",
+      "location": "Home › Font › Text Effects",
+      "shortcut": ""
+    },
+    "format.shrinkFont": {
+      "label": "Decrease Font Size",
+      "location": "Home › Font",
+      "shortcut": "Mod+Shift+, / Mod+Shift+<"
+    },
+    "format.shrinkFont1": {
+      "label": "Shrink Font 1 Point",
+      "location": "Home › Font",
+      "shortcut": "Mod+["
+    },
+    "format.size": {
+      "label": "Font Size",
+      "location": "Home › Font",
+      "shortcut": "Mod+Shift+P"
+    },
+    "format.smallCaps": {
+      "label": "Small Caps",
+      "location": "Home › Font › Font",
+      "shortcut": "Mod+Shift+K"
+    },
+    "format.strikethrough": {
+      "label": "Strikethrough",
+      "location": "Home › Font",
+      "shortcut": "Mod+Shift+X"
+    },
+    "format.subscript": {
+      "label": "Subscript",
+      "location": "Home › Font",
+      "shortcut": "Mod+="
+    },
+    "format.superscript": {
+      "label": "Superscript",
+      "location": "Home › Font",
+      "shortcut": "Mod+Shift+="
+    },
+    "format.textEffects": {
+      "label": "Text Effects",
+      "location": "Home › Font",
+      "shortcut": ""
+    },
+    "format.underline": {
+      "label": "Underline",
+      "location": "Home › Font",
+      "shortcut": "Mod+U"
+    },
+    "format.underlineColor": {
+      "label": "Underline Color",
+      "location": "Home › Font › Underline",
+      "shortcut": ""
+    },
+    "format.wordUnderline": {
+      "label": "Underline Words Only",
+      "location": "Home › Font › Underline",
+      "shortcut": "Mod+Shift+W"
+    },
+    "insert.horizontalLine": {
+      "label": "Horizontal Line",
+      "location": "Home › Paragraph › Borders",
+      "shortcut": ""
+    },
+    "para.addSpaceBefore": {
+      "label": "Add Space Before Paragraph",
+      "location": "Home › Paragraph › Line Spacing",
+      "shortcut": "Mod+0"
+    },
+    "para.alignCenter": {
+      "label": "Center",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+E"
+    },
+    "para.alignLeft": {
+      "label": "Align Left",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+L"
+    },
+    "para.alignRight": {
+      "label": "Align Right",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+R"
+    },
+    "para.blankBetween": {
+      "label": "Insert Blank Paragraphs Between",
+      "location": "Home › Paragraph › Paragraph Tools",
+      "shortcut": ""
+    },
+    "para.borders": {
+      "label": "Borders",
+      "location": "Home › Paragraph",
+      "shortcut": ""
+    },
+    "para.convertBreaks": {
+      "label": "Convert Line Breaks to Paragraphs",
+      "location": "Home › Paragraph › Paragraph Tools",
+      "shortcut": ""
+    },
+    "para.demote": {
+      "label": "Demote",
+      "location": "Home › Paragraph",
+      "shortcut": "Alt+Shift+Right"
+    },
+    "para.dialog": {
+      "label": "Paragraph Settings",
+      "location": "Home › Paragraph",
+      "shortcut": ""
+    },
+    "para.distribute": {
+      "label": "Distributed",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+Shift+J"
+    },
+    "para.double": {
+      "label": "Double Spacing",
+      "location": "Home › Paragraph › Line Spacing",
+      "shortcut": "Mod+2"
+    },
+    "para.hangingIndent": {
+      "label": "Hanging Indent",
+      "location": "Home › Paragraph › Paragraph",
+      "shortcut": "Mod+T"
+    },
+    "para.indent": {
+      "label": "Increase Indent",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+M"
+    },
+    "para.indentToSpaces": {
+      "label": "Convert Indents to Spaces",
+      "location": "Home › Paragraph › Paragraph Tools",
+      "shortcut": ""
+    },
+    "para.justify": {
+      "label": "Justify",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+J"
+    },
+    "para.keepLines": {
+      "label": "Keep Lines Together",
+      "location": "Home › Paragraph › Line and Page Breaks",
+      "shortcut": ""
+    },
+    "para.keepNext": {
+      "label": "Keep with Next",
+      "location": "Home › Paragraph › Line and Page Breaks",
+      "shortcut": ""
+    },
+    "para.lineSpacing": {
+      "label": "Line and Paragraph Spacing",
+      "location": "Home › Paragraph",
+      "shortcut": ""
+    },
+    "para.ltr": {
+      "label": "Left-to-Right Text Direction",
+      "location": "Home › Paragraph",
+      "shortcut": ""
+    },
+    "para.moveDown": {
+      "label": "Move Paragraph Down",
+      "location": "Home › Paragraph",
+      "shortcut": "Alt+Shift+Down"
+    },
+    "para.moveUp": {
+      "label": "Move Paragraph Up",
+      "location": "Home › Paragraph",
+      "shortcut": "Alt+Shift+Up"
+    },
+    "para.oneAndHalf": {
+      "label": "1.5 Line Spacing",
+      "location": "Home › Paragraph › Line Spacing",
+      "shortcut": "Mod+5"
+    },
+    "para.outdent": {
+      "label": "Decrease Indent",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+Shift+M"
+    },
+    "para.pageBreakBefore": {
+      "label": "Page Break Before",
+      "location": "Home › Paragraph › Line and Page Breaks",
+      "shortcut": ""
+    },
+    "para.promote": {
+      "label": "Promote",
+      "location": "Home › Paragraph",
+      "shortcut": "Alt+Shift+Left"
+    },
+    "para.removeBlank": {
+      "label": "Delete Blank Paragraphs",
+      "location": "Home › Paragraph › Paragraph Tools",
+      "shortcut": ""
+    },
+    "para.removeExtraSpaces": {
+      "label": "Remove Extra Spaces",
+      "location": "Home › Paragraph › Paragraph Tools",
+      "shortcut": ""
+    },
+    "para.removeHanging": {
+      "label": "Reduce Hanging Indent",
+      "location": "Home › Paragraph › Paragraph",
+      "shortcut": "Mod+Shift+T"
+    },
+    "para.removeLineBreaks": {
+      "label": "Remove Line Breaks",
+      "location": "Home › Paragraph › Paragraph Tools",
+      "shortcut": ""
+    },
+    "para.removeSpaceAfter": {
+      "label": "Remove Space After Paragraph",
+      "location": "Home › Paragraph › Line Spacing",
+      "shortcut": ""
+    },
+    "para.reset": {
+      "label": "Reset Paragraph Formatting",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+Q"
+    },
+    "para.rtl": {
+      "label": "Right-to-Left Text Direction",
+      "location": "Home › Paragraph",
+      "shortcut": ""
+    },
+    "para.separateParagraphs": {
+      "label": "Separate Paragraphs",
+      "location": "Home › Paragraph › Paragraph Tools",
+      "shortcut": ""
+    },
+    "para.setDefault": {
+      "label": "Set As Default (Paragraph)",
+      "location": "Home › Paragraph › Paragraph",
+      "shortcut": ""
+    },
+    "para.shading": {
+      "label": "Shading",
+      "location": "Home › Paragraph",
+      "shortcut": ""
+    },
+    "para.single": {
+      "label": "Single Spacing",
+      "location": "Home › Paragraph › Line Spacing",
+      "shortcut": "Mod+1"
+    },
+    "para.sort": {
+      "label": "Sort",
+      "location": "Home › Paragraph",
+      "shortcut": ""
+    },
+    "para.spacesToIndent": {
+      "label": "Convert Spaces to Indentation",
+      "location": "Home › Paragraph › Paragraph Tools",
+      "shortcut": ""
+    },
+    "para.tabs": {
+      "label": "Tabs",
+      "location": "Home › Paragraph › Paragraph",
+      "shortcut": ""
+    },
+    "para.trimLeadingSpaces": {
+      "label": "Remove Leading Spaces",
+      "location": "Home › Paragraph › Paragraph Tools",
+      "shortcut": ""
+    },
+    "para.widowControl": {
+      "label": "Widow/Orphan Control",
+      "location": "Home › Paragraph › Line and Page Breaks",
+      "shortcut": ""
+    },
+    "view.marks": {
+      "label": "Show/Hide ¶",
+      "location": "Home › Paragraph",
+      "shortcut": "Mod+Shift+8 / Mod+8"
+    }
+  }
+}
