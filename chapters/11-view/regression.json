@@ -1,19 +1,24 @@
 {
   "headings": [
-    "1 10. View and Outlining",
-    "2 10.1 Views",
+    "1 11. View and Outlining",
+    "2 11.1 Views",
     "3 Choose a document view",
     "3 Focus, movement and dark mode",
-    "2 10.2 Zoom",
+    "2 11.2 Zoom",
     "3 Change magnification and page fit",
-    "2 10.3 Show",
+    "2 11.3 Show",
     "3 Toggle guides, panes and field codes",
-    "2 10.4 Windows",
-    "3 Split, arrange and compare windows"
+    "2 11.4 Windows",
+    "3 Split, arrange and compare windows",
+    "3 Record macros and manage templates",
+    "2 11.5 Outlining",
+    "3 Promote, demote and move sections",
+    "3 Collapse, expand and filter levels",
+    "2 11.6 Summary"
   ],
   "tables": [],
   "figures": [],
-  "list_items": 26,
+  "list_items": 39,
   "commands": {
     "outline.close": {
       "label": "Close Outline View",
