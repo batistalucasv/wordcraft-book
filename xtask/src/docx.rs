@@ -500,10 +500,12 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
     push_styled_blocks(&mut markdown, &mut commands, &verso_blocks);
     markdown.push_str("MARKER-CONTENTS\n\n");
     if has_figures {
-        markdown.push_str("MARKER-FIGURES\n\n");
+        markdown.push_str("MARKER-FIGURES-HEAD\n\n");
+        markdown.push_str("MARKER-TOF\n\n");
     }
 
     let (mut figures, mut tables, mut callouts) = (0, 0, 0);
+    let mut figure_bookmarks: Vec<(usize, String)> = Vec::new();
     for (chapter_idx, chapter) in edition.chapters.iter().enumerate() {
         let chapter_num = chapter_idx + 1;
         let mut topic_num = 0;
@@ -538,6 +540,8 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 ]);
             } else if let Some(Figure { caption, file, alt }) = text::figure(line) {
                 figures += 1;
+                let visible_caption = text::visible(caption);
+                figure_bookmarks.push((figures, visible_caption.clone()));
                 let marker = format!("MARKER-FIGURE-{figures}-END");
                 markdown.push_str(&marker);
                 commands.extend([
@@ -548,8 +552,9 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                     ),
                     command(
                         "references.caption",
-                        json!({"label": edition.labels.figure, "text": text::visible(caption), "position": "below"}),
+                        json!({"label": edition.labels.figure, "text": visible_caption, "position": "below"}),
                     ),
+                    command("insert.bookmark", json!({"name": format!("_Fig{figures}")})),
                 ]);
             } else if line.starts_with('|') && !in_table {
                 tables += 1;
@@ -605,9 +610,11 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
 
     if has_figures {
         commands.extend([
-            select("MARKER-FIGURES"),
+            select("MARKER-FIGURES-HEAD"),
             command("text.insert", json!({"text": edition.labels.list_of_figures, "raw": true})),
-            command("styles.apply", json!({"style": "FrontHeading"})),
+            command("styles.apply", json!({"style": "TOCHeading"})),
+            select("MARKER-TOF"),
+            command("text.delete", json!({})),
             command(
                 "references.tableOfFigures",
                 json!({
@@ -616,6 +623,14 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                     "pageNumbers": true,
                     "rightAlign": true,
                     "tabLeader": "dot"
+                }),
+            ),
+            command(
+                "styles.modify",
+                json!({
+                    "style": "ListEntry",
+                    "chr": {"size": 10.0, "color": "#0F4761"},
+                    "para": {"spaceBefore": 4.5, "spaceAfter": 3.0}
                 }),
             ),
         ]);
@@ -633,6 +648,15 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         command("review.language", json!({"lang": edition.language, "scope": "document"})),
         command("references.updateFields", json!({"all": true})),
     ]);
+    for (fig_num, visible_caption) in figure_bookmarks {
+        let entry = format!("{} {}: {}", edition.labels.figure, fig_num, visible_caption);
+        commands.extend([
+            select(&entry),
+            command("insert.link", json!({"bookmark": format!("_Fig{fig_num}")})),
+            command("format.underline", json!({"value": false})),
+            command("format.color", json!({"color": "0F4761"})),
+        ]);
+    }
     (markdown, commands)
 }
 
@@ -711,6 +735,16 @@ mod tests {
         assert!(blocks
             .iter()
             .any(|b| b["style"] == "TOC1" && b["text"].as_str().is_some_and(|t| t.starts_with("2. Second chapter"))));
+        assert!(blocks.iter().any(|b| b["style"] == "TOCHeading" && b["text"] == "List of Figures"));
+        assert!(blocks
+            .iter()
+            .any(|b| b["style"] == "ListEntry" && b["text"].as_str().is_some_and(|t| t.starts_with("Figure 1: "))));
+        assert!(
+            !blocks
+                .iter()
+                .any(|b| b["style"] == "TOCHeading" && b["text"].as_str().is_some_and(|t| t.is_empty())),
+            "List of Figures must not leave an empty TOCHeading paragraph"
+        );
         assert!(blocks.iter().any(|b| b["style"] == "CoverEyebrow"));
         assert!(blocks.iter().any(|b| b["style"] == "CoverCredit"));
         assert!(blocks.iter().any(|b| b["style"] == "FrontHeading"));
