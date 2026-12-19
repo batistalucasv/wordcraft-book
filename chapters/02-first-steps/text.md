@@ -2,7 +2,7 @@
 
 This chapter takes you from nothing to a saved document. You install WordCraft, look at the first screen it shows, learn the names of the parts of the window, and write a short document that you save as a .docx file and as a PDF. The chapter names each part and says what it is for. The details of each ribbon tab come in later chapters.
 
-> **Note:** Keyboard shortcuts in this book use the Windows and Linux keys. On macOS, use the Command key where a shortcut says `Ctrl`. For example, `Ctrl+S` is Command+S.
+> **Note:** Keyboard shortcuts in this book use the Windows and Linux keys. On macOS, use the Command key where a shortcut says `Ctrl`, unless the text says otherwise. For example, `Ctrl+S` is Command+S.
 
 ## Install and update
 
@@ -124,7 +124,7 @@ The built-in templates are these.
 | **Résumé** | A one-page résumé with sections for experience, education and skills. |
 | **Report** | A report with a title, a subtitle and sections called Summary, Background and Findings. |
 
-The start screen shows the first four cards. The link **More templates →** opens **File** > **New**, which lists all five. **New** also has a **Search for templates** box. If you save your own templates in your templates folder, they appear there under **Personal**. A later chapter explains how to make and save a template.
+The start screen shows the first four cards (**Blank document**, **Studio handbook**, **Letter** and **Résumé**). The link **More templates →** opens **File** > **New**, which lists all five, including **Report**. **New** also has a **Search for templates** box. If you save your own templates in your templates folder, they appear there under **Personal**. A later chapter explains how to make and save a template.
 
 After you choose a template, the start screen closes and the new document opens with the caret ready to type.
 
