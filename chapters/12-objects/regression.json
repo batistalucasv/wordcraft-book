@@ -1,20 +1,29 @@
 {
   "headings": [
-    "1 10. Tables, pictures, shapes, equations and charts",
-    "2 10.1 Table design and layout",
+    "1 12. Tables, pictures, shapes, equations and charts",
+    "2 12.1 Table design and layout",
     "3 Style a table, shade cells and draw borders",
     "3 Add, delete, merge and size cells",
     "3 Alignment, sorting, formulas and properties",
-    "2 10.2 Pictures",
+    "2 12.2 Pictures",
     "3 Adjust brightness, color, effects and background",
     "3 Frame, crop, resize and describe pictures",
-    "2 10.3 Shapes and text boxes",
+    "2 12.3 Shapes and text boxes",
     "3 Change shapes, style fills and connect objects",
-    "3 Format text inside boxes and link text boxes"
+    "3 Format text inside boxes and link text boxes",
+    "3 Work inside a drawing canvas",
+    "2 12.4 Diagrams and decorative text",
+    "3 Edit diagrams and change layouts",
+    "3 Style and warp decorative text",
+    "2 12.5 Equations",
+    "3 Build formulas with structures, symbols and LaTeX",
+    "2 12.6 Charts",
+    "3 Change chart type, data and labels",
+    "2 12.7 Summary"
   ],
   "tables": [],
   "figures": [],
-  "list_items": 24,
+  "list_items": 46,
   "commands": {
     "canvas.expand": {
       "label": "Expand",
