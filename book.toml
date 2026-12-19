@@ -1,0 +1,15 @@
+title = "The WordCraft Book"
+subtitle = "A guide to the alpha version, feature by feature"
+credit = "Text under the CC BY-SA 4.0 licence. Made with WordCraft."
+
+# Names AGENTS.md rule 22 keeps out of our feature names.
+banned_terms = ["SmartArt", "WordArt"]
+
+# Chapter order. Each name is a folder in chapters/, added by that chapter's pull request.
+chapters = []
+
+# The WordCraft that builds the book. Moving it is a pull request of its own.
+[wordcraft]
+version = "0.21.0"
+url = "https://github.com/storytold/wordcraft/releases/download/v0.21.0/wordcraft-0.21.0-linux-x86_64.tar.gz"
+sha256 = "c2528a92a18eed37bd19439323cf86fb67d05088b5c9ef925a5105c2e9b5dde7"
