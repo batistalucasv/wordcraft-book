@@ -1,0 +1,16 @@
+name: House rules
+
+on:
+  push:
+    branches: [main]
+    paths: [AGENTS.md, .github/workflows/house-rules.yml]
+  pull_request:
+    paths: [AGENTS.md, .github/workflows/house-rules.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  house-rules:
+    uses: storytold/craft-common-actions/.github/workflows/house-rules.yml@main
