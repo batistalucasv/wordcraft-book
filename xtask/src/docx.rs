@@ -302,7 +302,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 json!({
                     "path": cover,
                     "width": FIGURE_WIDTH,
-                    "alt": "Geometric layered-paper cover artwork for The WordCraft Book"
+                    "alt": "Stylized WordCraft cover illustration featuring a dog-eared cream document page, pen, layered sheets, and ruler marks on a cobalt-blue editorial frame"
                 }),
             ),
             command("styles.apply", json!({"style": "CoverArt"})),
