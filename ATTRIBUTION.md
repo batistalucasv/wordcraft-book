@@ -8,11 +8,17 @@ One row per figure and per text adapted from someone else.
 | `xtask/tests/fixture/` | Text and images generated for the tool's tests | MIT |
 | `assets/cover.png` | Original stylized WordCraft editorial cover illustration generated for The WordCraft Book | CC BY-SA 4.0 |
 | `chapters/01-open-source/figures/wordcraft-window.png` | Screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
+| `chapters/01-open-source/figures/pt-br/wordcraft-window.png` | Portuguese screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
 | `chapters/02-first-steps/figures/start-screen.png` | Screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
+| `chapters/02-first-steps/figures/pt-br/start-screen.png` | Portuguese screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
 | `chapters/02-first-steps/figures/window-parts.png` | Annotated screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
+| `chapters/02-first-steps/figures/pt-br/window-parts.png` | Portuguese annotated screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
 | `chapters/02-first-steps/figures/ribbon-home.png` | Screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
+| `chapters/02-first-steps/figures/pt-br/ribbon-home.png` | Portuguese screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
 | `chapters/02-first-steps/figures/search-results.png` | Screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
+| `chapters/02-first-steps/figures/pt-br/search-results.png` | Portuguese screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
 | `chapters/02-first-steps/figures/first-document.png` | Screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
+| `chapters/02-first-steps/figures/pt-br/first-document.png` | Portuguese screenshot of WordCraft 0.21.0 captured for The WordCraft Book | CC BY-SA 4.0 |
 | `chapters/03-file/figures/file-page.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 | `chapters/03-file/figures/file-new.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 | `chapters/03-file/figures/file-open.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |

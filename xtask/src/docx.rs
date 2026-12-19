@@ -544,7 +544,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                     select(&marker),
                     command(
                         "insert.picture",
-                        json!({"path": chapter.folder.join(file), "width": FIGURE_WIDTH, "alt": alt}),
+                        json!({"path": crate::book::figure_path(&chapter.folder, edition.locale.as_deref(), file), "width": FIGURE_WIDTH, "alt": alt}),
                     ),
                     command(
                         "references.caption",
