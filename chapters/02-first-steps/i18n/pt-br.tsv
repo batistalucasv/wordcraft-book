@@ -101,7 +101,7 @@
 	What you get	O que você recebe
 	**Blank document**	**Documento em branco**
 	An empty page. Use this to follow the exercise at the end of this chapter.	Uma página vazia. Use este para acompanhar o exercício no fim deste capítulo.
-	**Studio handbook**	**Studio handbook**
+	**Studio handbook**	**Manual do estúdio**
 	A sample document of two pages with a title, headings, a list and more. It is good for looking around before you write.	Um documento de exemplo de duas páginas, com título, títulos de seção, uma lista e mais. É bom para conhecer o programa antes de escrever.
 	**Letter**	**Carta**
 	A letter with places for the sender, the date, the recipient and the body.	Uma carta com lugares para o remetente, a data, o destinatário e o corpo.
@@ -189,7 +189,7 @@
 	The word count, for example **20 words**. Click it to open the **Word Count** window. Right-click it to count characters instead. When text is selected, it shows how many of the words are selected.	A contagem de palavras, por exemplo **Palavras: 20**. Clique nela para abrir a janela **Contagem de palavras**. Clique com o botão direito para contar caracteres. Quando há texto selecionado, ela mostra quantas das palavras estão selecionadas.
 	The language of the text at the caret. Click it to choose another language for spelling.	O idioma do texto no cursor. Clique nele para escolher outro idioma para a ortografia.
 	**Track Changes: On**, when change tracking is on.	**Controlar alterações: ativado**, quando o controle de alterações está ligado.
-	A notice such as **1 font not installed**, when the document uses a font that your computer does not have. Click it for details.	Um aviso como **1 font not installed**, quando o documento usa uma fonte que o seu computador não tem. Clique nele para ver detalhes.
+	A notice such as **1 font not installed**, when the document uses a font that your computer does not have. Click it for details.	Um aviso como **1 fonte não instalada**, quando o documento usa uma fonte que o seu computador não tem. Clique nele para ver detalhes.
 	At the right end are the view and zoom controls.	No extremo direito ficam os controles de exibição e de zoom.
 	**Focus** hides most of the window, so that you see mostly the page.	**Foco** oculta a maior parte da janela, para que você veja quase só a página.
 	Three icon buttons switch the view: **Read Mode**, **Print Layout** and **Web Layout**. Print Layout is the usual view.	Três botões de ícone trocam a exibição: **Modo de leitura**, **Layout de impressão** e **Layout da Web**. Layout de impressão é a exibição usual.
@@ -198,7 +198,7 @@
 	Other ways to see the page	Outras maneiras de ver a página
 	The **View** tab holds the views and the display options. Two of them are good to know now.	A guia **Exibir** reúne as exibições e as opções de tela. Duas delas valem a pena conhecer agora.
 	**Read Mode** replaces the ribbon with a reading bar. The bar offers **Column width**, **Text size**, **Line spacing** and **Page color**, and a **Navigation Pane** button. The **Edit Document** button returns you to Print Layout.	**Modo de leitura** troca a faixa de opções por uma barra de leitura. A barra oferece **Largura da coluna**, **Tamanho do texto**, **Espaçamento entre linhas** e **Cor da página**, além de um botão **Painel de navegação**. O botão **Editar documento** leva você de volta ao Layout de impressão.
-	**Focus** hides the title bar, the ribbon, the status bar, the panes and the ruler. A slim bar remains. Its first button, **Show the ribbon**, drops the ribbon down over the page. Its **Exit Focus** button, or the `Esc` key, leaves the mode. The **Full Screen View** button in **View** > **Immersive** also shows the pages alone, with a slim bar that holds the Search box.	**Foco** oculta a barra de título, a faixa de opções, a barra de status, os painéis e a régua. Uma barra fina permanece. O primeiro botão dela, **Mostrar a faixa de opções**, abre a faixa de opções sobre a página. O botão **Exit Focus** dela, ou a tecla `Esc`, sai do modo. O botão **Modo de tela inteira** em **Exibir** > **Imersivo** também mostra só as páginas, com uma barra fina que contém a caixa Pesquisar.
+	**Focus** hides the title bar, the ribbon, the status bar, the panes and the ruler. A slim bar remains. Its first button, **Show the ribbon**, drops the ribbon down over the page. Its **Exit Focus** button, or the `Esc` key, leaves the mode. The **Full Screen View** button in **View** > **Immersive** also shows the pages alone, with a slim bar that holds the Search box.	**Foco** oculta a barra de título, a faixa de opções, a barra de status, os painéis e a régua. Uma barra fina permanece. O primeiro botão dela, **Mostrar a faixa de opções**, abre a faixa de opções sobre a página. O botão **Sair do Foco** dela, ou a tecla `Esc`, sai do modo. O botão **Modo de tela inteira** em **Exibir** > **Imersivo** também mostra só as páginas, com uma barra fina que contém a caixa Pesquisar.
 	For the colors of the program itself, go to **File** > **Options** > **General** > **Interface**. There you can choose the **Interface theme** and the **Interface size**. `Ctrl+Shift+0` returns the interface size to automatic.	Para as cores do próprio programa, vá em **Arquivo** > **Opções** > **Geral** > **Interface**. Ali você pode escolher o **Tema da interface** e o **Tamanho da interface**. `Ctrl+Shift+0` volta o tamanho da interface para o automático.
 	The ribbon holds nearly all the commands of WordCraft. Its buttons are arranged in **groups**, and the groups are arranged in **tabs**. You open a tab by clicking its name. Each tab has one theme, so that you can guess where a button is.	A faixa de opções reúne quase todos os comandos do WordCraft. Os botões dela estão organizados em **grupos**, e os grupos estão organizados em **guias**. Você abre uma guia clicando no nome dela. Cada guia tem um tema, para que você possa adivinhar onde está um botão.
 	The Home tab of the ribbon	A guia Início da faixa de opções
@@ -244,7 +244,7 @@
 	Controls	Controles
 	**Citations**	**Citações**
 	Citations and a bibliography from a citation provider. Zotero is the one provider for now.	Citações e uma bibliografia a partir de um provedor de citações. O Zotero é o único provedor por enquanto.
-	Provider, Citations, Bibliography, Document	Provider, Citações, Bibliografia, Documento
+	Provider, Citations, Bibliography, Document	Provedor, Citações, Bibliografia, Documento
 	**Help**	**Ajuda**
 	About WordCraft, updates and the community.	Sobre o WordCraft, atualizações e a comunidade.
 	Help, Agents	Ajuda, Agentes
