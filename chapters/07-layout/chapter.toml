@@ -1,0 +1,11 @@
+title = "Page layout"
+commands = [
+  "layout.margins", "layout.orientation", "layout.size", "layout.pageSetup", "layout.textDirection",
+  "layout.fitOnePage", "layout.columns", "layout.break", "text.columnBreak", "layout.verticalAlign",
+  "layout.sectionRtl", "layout.documentGrid", "layout.differentFirstPage", "layout.differentOddEven",
+  "layout.lineNumbers", "layout.hyphenation", "layout.manualHyphenation",
+  "para.indents", "para.spacing",
+  "arrange.position", "arrange.wrap", "arrange.wrapText", "arrange.moveWithText", "arrange.bringForward",
+  "arrange.sendBackward", "arrange.selectionPane", "arrange.align", "arrange.group", "arrange.ungroup",
+  "arrange.rotate", "arrange.rotation",
+]
