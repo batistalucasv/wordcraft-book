@@ -1,0 +1,21 @@
+title = "View and Outlining"
+commands = [
+  "view.printLayout", "view.webLayout", "view.draft", "view.outline", "view.readMode",
+  "view.markdownSource", "view.markdownSourceText",
+  "view.readColumnWidth", "view.readTextSize", "view.readLineSpacing", "view.readPageColor",
+  "view.focus", "view.fullScreenView", "view.immersive",
+  "view.vertical", "view.sideToSide", "view.paperColor", "view.textSmoothing",
+  "view.darkMode", "view.interfaceTheme",
+  "view.ruler", "view.gridlines", "view.navigationPane", "view.hideWhiteSpace", "view.fieldCodes",
+  "view.zoom", "view.zoom100", "view.zoomIn", "view.zoomOut",
+  "view.onePage", "view.multiplePages", "view.pageWidth",
+  "view.newWindow", "view.switchWindows", "view.split", "view.arrangeAll",
+  "view.sideBySide", "view.syncScroll", "view.fullScreen",
+  "tools.recordMacro", "tools.macros",
+  "tools.templates", "tools.attachTemplate", "tools.detachTemplate", "tools.linkStyles", "tools.updateStyles",
+  "styles.organizer", "styles.copyFrom", "styles.rename",
+  "outline.promoteToHeading1", "outline.promote", "outline.demote", "outline.demoteToBody",
+  "outline.level", "outline.moveUp", "outline.moveDown",
+  "outline.expand", "outline.collapse", "outline.toggle", "outline.selectSubtree",
+  "outline.showLevel", "outline.showAll", "outline.firstLineOnly", "outline.showFormatting", "outline.close",
+]
