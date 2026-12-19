@@ -15,7 +15,10 @@ use std::{
 };
 
 /// Points: the text width of an A4 page with the default margins.
-const FIGURE_WIDTH: f64 = 450.0;
+const COVER_WIDTH: f64 = 450.0;
+/// Maximum chapter figure box (points) so wide screenshots stay inside margins and tall figures stay with text.
+const MAX_FIGURE_WIDTH: f64 = 400.0;
+const MAX_FIGURE_HEIGHT: f64 = 225.0;
 
 pub struct WordCraft {
     program: PathBuf,
@@ -88,6 +91,13 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             }),
         ),
         command("styles.modify", json!({"style": "GridTable4AccentBlue", "para": {"align": "left"}})),
+        command(
+            "styles.modify",
+            json!({
+                "style": "ListParagraph",
+                "para": {"align": "left", "keepLines": true, "spaceBefore": 2.0, "spaceAfter": 4.0}
+            }),
+        ),
         command(
             "styles.modify",
             json!({
@@ -444,7 +454,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 "insert.picture",
                 json!({
                     "path": cover,
-                    "width": FIGURE_WIDTH,
+                    "width": COVER_WIDTH,
                     "alt": "Stylized WordCraft cover illustration featuring a dog-eared cream document page, pen, layered sheets, and ruler marks on a cobalt-blue editorial frame"
                 }),
             ),
@@ -546,12 +556,11 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 figure_bookmarks.push((figures, visible_caption.clone()));
                 let marker = format!("MARKER-FIGURE-{figures}-END");
                 markdown.push_str(&marker);
+                let path = crate::book::figure_path(&chapter.folder, edition.locale.as_deref(), file);
                 commands.extend([
                     select(&marker),
-                    command(
-                        "insert.picture",
-                        json!({"path": crate::book::figure_path(&chapter.folder, edition.locale.as_deref(), file), "width": FIGURE_WIDTH, "alt": alt}),
-                    ),
+                    command("insert.picture", json!({"path": &path, "width": figure_width(&path), "alt": alt})),
+                    command("para.set", json!({"props": {"align": "center", "keepNext": true}})),
                     command(
                         "references.caption",
                         json!({"label": edition.labels.figure, "text": visible_caption, "position": "below"}),
@@ -664,6 +673,62 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         ]);
     }
     (markdown, commands)
+}
+
+fn figure_width(path: &Path) -> f64 {
+    let Ok(bytes) = fs::read(path) else {
+        return MAX_FIGURE_WIDTH;
+    };
+    let Some((w, h)) = image_size(&bytes) else {
+        return MAX_FIGURE_WIDTH;
+    };
+    if w == 0 || h == 0 {
+        return MAX_FIGURE_WIDTH;
+    }
+    (MAX_FIGURE_HEIGHT * f64::from(w) / f64::from(h)).min(MAX_FIGURE_WIDTH)
+}
+
+fn image_size(bytes: &[u8]) -> Option<(u32, u32)> {
+    const PNG_SIG: &[u8; 8] = b"\x89PNG\r\n\x1a\n";
+    if bytes.len() >= 24 && bytes.starts_with(PNG_SIG) && &bytes[12..16] == b"IHDR" {
+        let w = u32::from_be_bytes([bytes[16], bytes[17], bytes[18], bytes[19]]);
+        let h = u32::from_be_bytes([bytes[20], bytes[21], bytes[22], bytes[23]]);
+        return Some((w, h));
+    }
+    if bytes.len() < 4 || bytes[0] != 0xFF || bytes[1] != 0xD8 {
+        return None;
+    }
+    let mut i = 2;
+    while i + 1 < bytes.len() {
+        while i < bytes.len() && bytes[i] == 0xFF {
+            i += 1;
+        }
+        if i >= bytes.len() {
+            break;
+        }
+        let marker = bytes[i];
+        i += 1;
+        if marker == 0xD9 || marker == 0xDA {
+            break;
+        }
+        if matches!(marker, 0x00 | 0x01 | 0xD0..=0xD8) {
+            continue;
+        }
+        if i + 2 > bytes.len() {
+            break;
+        }
+        let len = u16::from_be_bytes([bytes[i], bytes[i + 1]]) as usize;
+        if len < 2 || i + len > bytes.len() {
+            break;
+        }
+        if matches!(marker, 0xC0..=0xC3 | 0xC5..=0xC7 | 0xC9..=0xCB | 0xCD..=0xCF) && len >= 7 {
+            let h = u32::from(u16::from_be_bytes([bytes[i + 3], bytes[i + 4]]));
+            let w = u32::from(u16::from_be_bytes([bytes[i + 5], bytes[i + 6]]));
+            return Some((w, h));
+        }
+        i += len;
+    }
+    None
 }
 
 fn mark_inline_code(line: &str, counter: &mut usize, commands: &mut Vec<Value>) -> String {
@@ -910,5 +975,36 @@ mod tests {
         assert!(!markdown.contains("not-inline`Z"));
         assert!(markdown.contains("Z`Ctrl+S` | Save |"));
         assert!(commands.iter().any(|c| c["command"] == "format.set"));
+    }
+
+    #[test]
+    fn image_size_reads_png_and_jpeg_headers_and_clamps_tall_figures() {
+        let mut png = Vec::from(*b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0DIHDR");
+        png.extend_from_slice(&1000u32.to_be_bytes());
+        png.extend_from_slice(&1000u32.to_be_bytes());
+        assert_eq!(image_size(&png), Some((1000, 1000)));
+
+        let jpeg = [
+            0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x04, 0x00, 0x00, 0xFF, 0xC0, 0x00, 0x07, 8, 0x03, 0xE8, 0x05, 0x00,
+        ];
+        assert_eq!(image_size(&jpeg), Some((1280, 1000)));
+
+        let tmp = env::temp_dir().join(format!("wc-book-img-{}.png", std::process::id()));
+        fs::write(&tmp, &png).unwrap();
+        assert!((figure_width(&tmp) - 225.0).abs() < 0.01);
+        let _ = fs::remove_file(&tmp);
+    }
+
+    #[test]
+    fn script_keeps_lists_left_and_figures_with_captions() {
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixture");
+        let edition = Edition::english(&Book::load(&fixture).unwrap()).unwrap();
+        let (_, commands) = script(&edition);
+        assert!(commands
+            .iter()
+            .any(|c| c["command"] == "styles.modify" && c["params"]["style"] == "ListParagraph" && c["params"]["para"]["keepLines"] == true));
+        assert!(commands
+            .iter()
+            .any(|c| c["command"] == "para.set" && c["params"]["props"]["keepNext"] == true));
     }
 }

@@ -116,10 +116,18 @@ Code is only one part of the work. The shared rules say that anyone can take par
 Here are other ways to help.
 
 - Test WordCraft with your own documents (copies, remember) and report what breaks, on the project's GitHub issues page or on Discord [@wiki-wordcraft].
-- Attach the app's log file, `logs/wordcraft.log`, to a report. It lives next to your preferences—on Linux in `$XDG_CONFIG_HOME/wordcraft/logs/` (usually `~/.config/wordcraft/logs/`), on macOS in `~/Library/Application Support/WordCraft/logs/`, and on Windows in `%APPDATA%\WordCraft\logs\`—and after a crash and relaunch, attach the rotated `wordcraft.1.log` instead [@wc-readme].
+- Attach the app's log file, `logs/wordcraft.log`, from the log folder next to your preferences [@wc-readme]. After a crash and relaunch, attach the rotated `wordcraft.1.log` instead [@wc-readme].
 - Fix typos, broken links and unclear wording. These can enter as ordinary requests [@cc-readme].
 - Suggest improvements to the Craft Wiki guides through GitHub. ArtCraft reviews each one before it goes live [@wiki-about].
 - Talk with the community on the ArtCraft Discord [@wc-readme].
+
+The log file sits in the following folder on each system [@wc-readme]:
+
+| System | Log folder |
+| --- | --- |
+| Linux | `$XDG_CONFIG_HOME/wordcraft/logs/` (usually `~/.config/wordcraft/logs/`) |
+| macOS | `~/Library/Application Support/WordCraft/logs/` |
+| Windows | `%APPDATA%\WordCraft\logs\` |
 
 A note about the Craft Wiki. Its text is, in general, under CC BY-SA 4.0. Anyone who contributes licenses the contribution under these terms and confirms the right to send it. You must be at least 13 years old to edit the wiki or send contributions [@wiki-terms].
 
