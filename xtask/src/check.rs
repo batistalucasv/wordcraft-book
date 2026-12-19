@@ -19,6 +19,9 @@ pub fn book(book: &Book) -> Result<Vec<String>, String> {
         }
     }
     let attribution = book::read(&book.root.join("ATTRIBUTION.md"))?;
+    if book.cover.is_some() && !attribution.contains("`assets/cover.png`") {
+        problems.push("assets/cover.png: no row in ATTRIBUTION.md".to_owned());
+    }
     for chapter in &book.chapters {
         let mut found = lines(&chapter.text, &chapter.config.title, &book.config.banned_terms);
         found.extend(references(chapter));
@@ -184,5 +187,14 @@ mod tests {
         let c = chapter("![C](figures/a.png \"alt\")", &[]);
         assert_eq!(figures(&c, "| `chapters/01-x/figures/a.png` |").unwrap().len(), 1);
         assert_eq!(figures(&c, "").unwrap().len(), 2);
+    }
+
+    #[test]
+    fn cover_artwork_requires_attribution() {
+        let fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixture");
+        let mut b = Book::load(&fixture).unwrap();
+        b.cover = Some(fixture.join("cover.png"));
+        let problems = book(&b).unwrap();
+        assert!(problems.iter().any(|p| p == "assets/cover.png: no row in ATTRIBUTION.md"), "{problems:?}");
     }
 }

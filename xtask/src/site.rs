@@ -19,6 +19,7 @@ h2{color:var(--link);font-size:1.4rem;margin-top:2.75rem;padding-bottom:.3rem;bo
 h3{font-size:1.12rem;margin-top:1.9rem}
 p{text-align:justify;hyphens:auto;text-wrap:pretty}
 .book-hero{padding:1.6rem 1.75rem;margin:1.5rem 0 2rem;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--link);border-radius:6px;box-shadow:0 6px 20px rgba(15,71,97,.06)}
+.hero-cover{display:block;width:100%;height:auto;margin:0 0 1.25rem;border-radius:4px;border:1px solid var(--line)}
 .book-eyebrow{margin:0 0 .45rem;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-align:left}
 .book-hero h1{margin:0 0 .45rem;padding:0;border:none;font-size:2.15rem}
 .book-sub{margin:0 0 1.25rem;color:var(--soft);font-size:1.1rem;text-align:left}
@@ -86,12 +87,13 @@ tbody tr:nth-child(even){background:var(--surface)}
 figure{margin:1.2rem 0;padding:.6rem;background:var(--surface);border:1px solid var(--line);border-radius:5px;text-align:center}
 img{max-width:100%;height:auto;border-radius:2px}
 figcaption{color:var(--soft);font:italic .88rem/1.4 system-ui,sans-serif;margin-top:.45rem}
-.cover{height:100%;justify-content:center;text-align:center;gap:.85rem;border-top:6px solid var(--link);padding-top:1.5rem}
+.cover{height:100%;justify-content:center;text-align:center;gap:.7rem;border-top:6px solid var(--link);padding-top:1.25rem}
 .cover-eyebrow{margin:0;font:700 .78rem/1.2 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-.cover h1{font-size:2.25rem;margin:.2rem 0 0;padding:0;border:none}
-.cover-rule{width:3.5rem;height:3px;background:var(--accent);margin:.35rem auto;border-radius:2px}
-.cover-sub{color:var(--soft);font-size:1.15rem;margin:0}
-.cover-credit{color:var(--soft);font:0.86rem/1.4 system-ui,sans-serif;margin-top:2.25rem;padding-top:.85rem;border-top:1px solid var(--line)}
+.cover h1{font-size:2.2rem;margin:.15rem 0 0;padding:0;border:none}
+.cover-rule{width:3.5rem;height:3px;background:var(--accent);margin:.25rem auto;border-radius:2px}
+.cover-sub{color:var(--soft);font-size:1.12rem;margin:0}
+.cover-art{display:block;width:min(100%,26rem);height:auto;margin:.6rem auto .2rem;border-radius:4px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(15,71,97,.12)}
+.cover-credit{color:var(--soft);font:0.86rem/1.4 system-ui,sans-serif;margin-top:1.1rem;padding-top:.75rem;border-top:1px solid var(--line)}
 .sheet-foot{display:flex;justify-content:space-between;gap:1rem;padding-top:.85rem;margin-top:1.5rem;border-top:1px solid var(--line);color:var(--soft);font:0.78rem/1.2 system-ui,sans-serif}
 @media(max-width:640px){.book-page{grid-template-columns:2rem 1fr 2rem;padding:2.4rem .25rem .75rem}.turn{width:1.8rem;font-size:1.5rem}.sheet{padding:1.5rem 1.25rem}}";
 
@@ -104,6 +106,9 @@ pub fn build(editions: &[Edition], dist: &Path) -> Result<(), String> {
     for edition in editions {
         let root = site.join(folder(edition));
         write(&root.join("index.html"), &contents(edition, editions))?;
+        if let Some(cover) = &edition.cover {
+            copy(cover, &root.join("cover.png"))?;
+        }
         if !edition.chapters.is_empty() {
             write(&root.join("read/index.html"), &reading_mode(edition, editions))?;
         }
@@ -182,8 +187,12 @@ fn topics(chapter: &EditionChapter) -> impl Iterator<Item = String> + '_ {
 }
 
 fn contents(edition: &Edition, editions: &[Edition]) -> String {
+    let cover = edition
+        .cover
+        .as_ref()
+        .map_or("", |_| "<img class=\"hero-cover\" src=\"cover.png\" alt=\"\">\n");
     let mut body = format!(
-        "<header class=\"book-hero\">\n<p class=\"book-eyebrow\">WordCraft</p>\n<h1>{}</h1>\n<p class=\"book-sub\">{}</p>\n",
+        "<header class=\"book-hero\">\n{cover}<p class=\"book-eyebrow\">WordCraft</p>\n<h1>{}</h1>\n<p class=\"book-sub\">{}</p>\n",
         escape(&edition.title),
         escape(&edition.subtitle)
     );
@@ -372,10 +381,14 @@ fn paginate(blocks: &[String], limit: usize) -> Vec<String> {
 }
 
 fn reading_mode(edition: &Edition, editions: &[Edition]) -> String {
+    let cover_art = edition
+        .cover
+        .as_ref()
+        .map_or("", |_| "<img class=\"cover-art\" src=\"../cover.png\" alt=\"\">\n");
     let mut pages: Vec<(String, String, bool)> = vec![(
         edition.title.clone(),
         format!(
-            "<p class=\"cover-eyebrow\">WordCraft</p>\n<h1>{}</h1>\n<div class=\"cover-rule\"></div>\n<p class=\"cover-sub\">{}</p>\n<p class=\"cover-credit\">{}</p>\n",
+            "<p class=\"cover-eyebrow\">WordCraft</p>\n<h1>{}</h1>\n<div class=\"cover-rule\"></div>\n<p class=\"cover-sub\">{}</p>\n{cover_art}<p class=\"cover-credit\">{}</p>\n",
             escape(&edition.title),
             escape(&edition.subtitle),
             escape(&edition.credit)
@@ -560,5 +573,26 @@ mod tests {
         assert!(html.contains("<blockquote>\n<p><strong>Note:</strong>"), "{html}");
         assert!(STYLE.contains("--th-bg:#154b66;--th-ink:#f2f7fa;--btn-bg:#1b6b90"));
         assert!(READ_STYLE.contains("--th-bg:#154b66;--th-ink:#f2f7fa"));
+    }
+
+    #[test]
+    fn site_copies_and_renders_cover_artwork_when_present() {
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixture");
+        let mut editions = Edition::all(&Book::load(&fixture).unwrap()).unwrap();
+        let cover_src = fixture.join("chapters/01-first/figures/square.png");
+        for e in &mut editions {
+            e.cover = Some(cover_src.clone());
+        }
+        let dist = std::env::temp_dir().join(format!("wordcraft-book-cover-site-{}", std::process::id()));
+        for edition in &editions {
+            for extension in ["docx", "pdf"] {
+                write(&dist.join(format!("{}.{extension}", edition.file_name)), "").unwrap();
+            }
+        }
+        build(&editions, &dist).unwrap();
+        let site = dist.join("site");
+        assert!(site.join("cover.png").is_file());
+        assert!(fs::read_to_string(site.join("index.html")).unwrap().contains("src=\"cover.png\""));
+        assert!(fs::read_to_string(site.join("read/index.html")).unwrap().contains("src=\"../cover.png\""));
     }
 }

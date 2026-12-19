@@ -45,6 +45,7 @@ pub struct Edition {
     pub locale: Option<String>,
     /// The name of the built files, without an extension.
     pub file_name: String,
+    pub cover: Option<PathBuf>,
     pub labels: Labels,
     pub chapters: Vec<EditionChapter>,
 }
@@ -104,6 +105,7 @@ impl Edition {
             language_name: catalog.id("language.name").unwrap_or("English").to_owned(),
             locale: locale.map(str::to_owned),
             file_name: locale.map_or_else(|| "wordcraft-book".to_owned(), |l| format!("wordcraft-book.{l}")),
+            cover: book.cover.clone(),
             labels,
             chapters,
         })
