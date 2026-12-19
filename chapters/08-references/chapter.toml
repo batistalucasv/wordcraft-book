@@ -1,0 +1,12 @@
+title = "References in your document"
+commands = [
+  "references.toc", "references.addText", "references.updateToc", "references.removeToc",
+  "references.footnote", "references.endnote", "references.nextFootnote", "references.notes",
+  "references.convertNotes", "references.noteOptions",
+  "references.researcher",
+  "references.sources", "references.citation", "references.citationStyle", "references.bibliography",
+  "references.caption", "references.tableOfFigures", "references.updateFigures",
+  "references.markEntry", "references.index", "references.updateIndex",
+  "references.markCitation", "references.tableOfAuthorities", "references.updateAuthorities",
+  "references.updateFields",
+]

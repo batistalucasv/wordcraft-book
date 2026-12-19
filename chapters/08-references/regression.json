@@ -1,0 +1,159 @@
+{
+  "headings": [
+    "1 8. References in your document",
+    "2 8.1 Table of contents",
+    "3 Insert a table of contents",
+    "3 Include or exclude a paragraph",
+    "3 Update or remove the table",
+    "2 8.2 Footnotes and endnotes",
+    "3 Insert a footnote or an endnote",
+    "3 Move between notes",
+    "3 Change note format, position and numbering",
+    "3 Convert footnotes and endnotes",
+    "2 8.3 Citations and bibliography",
+    "3 Manage your sources",
+    "3 Insert a citation and choose a style",
+    "3 Insert a bibliography",
+    "3 What is not available: Researcher",
+    "2 8.4 Captions",
+    "3 Add a caption to a figure, table or equation",
+    "3 Insert and update a table of figures",
+    "2 8.5 Index",
+    "3 Mark index entries",
+    "3 Build and update the index",
+    "2 8.6 Table of authorities",
+    "3 Mark legal citations",
+    "3 Build and update the table of authorities",
+    "2 8.7 Summary"
+  ],
+  "tables": [],
+  "figures": [],
+  "list_items": 67,
+  "commands": {
+    "references.addText": {
+      "label": "Add Text",
+      "location": "References › Table of Contents",
+      "shortcut": ""
+    },
+    "references.bibliography": {
+      "label": "Bibliography",
+      "location": "References › Citations & Bibliography",
+      "shortcut": ""
+    },
+    "references.caption": {
+      "label": "Insert Caption",
+      "location": "References › Captions",
+      "shortcut": ""
+    },
+    "references.citation": {
+      "label": "Insert Citation",
+      "location": "References › Citations & Bibliography",
+      "shortcut": ""
+    },
+    "references.citationStyle": {
+      "label": "Style",
+      "location": "References › Citations & Bibliography",
+      "shortcut": ""
+    },
+    "references.convertNotes": {
+      "label": "Convert Notes",
+      "location": "References › Footnotes",
+      "shortcut": ""
+    },
+    "references.endnote": {
+      "label": "Insert Endnote",
+      "location": "References › Footnotes",
+      "shortcut": "Mod+Alt+D"
+    },
+    "references.footnote": {
+      "label": "Insert Footnote",
+      "location": "References › Footnotes",
+      "shortcut": "Mod+Alt+F"
+    },
+    "references.index": {
+      "label": "Insert Index",
+      "location": "References › Index",
+      "shortcut": ""
+    },
+    "references.markCitation": {
+      "label": "Mark Citation",
+      "location": "References › Table of Authorities",
+      "shortcut": "Alt+Shift+I"
+    },
+    "references.markEntry": {
+      "label": "Mark Entry",
+      "location": "References › Index",
+      "shortcut": "Alt+Shift+X"
+    },
+    "references.nextFootnote": {
+      "label": "Next Footnote",
+      "location": "References › Footnotes",
+      "shortcut": "Alt+Shift+> / Alt+Shift+."
+    },
+    "references.noteOptions": {
+      "label": "Footnote and Endnote",
+      "location": "References › Footnotes",
+      "shortcut": ""
+    },
+    "references.notes": {
+      "label": "Show Notes",
+      "location": "References › Footnotes",
+      "shortcut": ""
+    },
+    "references.removeToc": {
+      "label": "Remove Table of Contents",
+      "location": "References › Table of Contents",
+      "shortcut": ""
+    },
+    "references.researcher": {
+      "label": "Researcher",
+      "location": "References › Research",
+      "shortcut": ""
+    },
+    "references.sources": {
+      "label": "Manage Sources",
+      "location": "References › Citations & Bibliography",
+      "shortcut": ""
+    },
+    "references.tableOfAuthorities": {
+      "label": "Insert Table of Authorities",
+      "location": "References › Table of Authorities",
+      "shortcut": ""
+    },
+    "references.tableOfFigures": {
+      "label": "Insert Table of Figures",
+      "location": "References › Captions",
+      "shortcut": ""
+    },
+    "references.toc": {
+      "label": "Table of Contents",
+      "location": "References › Table of Contents",
+      "shortcut": ""
+    },
+    "references.updateAuthorities": {
+      "label": "Update Table",
+      "location": "References › Table of Authorities",
+      "shortcut": ""
+    },
+    "references.updateFields": {
+      "label": "Update Field",
+      "location": "References",
+      "shortcut": "F9"
+    },
+    "references.updateFigures": {
+      "label": "Update Table",
+      "location": "References › Captions",
+      "shortcut": ""
+    },
+    "references.updateIndex": {
+      "label": "Update Index",
+      "location": "References › Index",
+      "shortcut": ""
+    },
+    "references.updateToc": {
+      "label": "Update Table",
+      "location": "References › Table of Contents",
+      "shortcut": ""
+    }
+  }
+}

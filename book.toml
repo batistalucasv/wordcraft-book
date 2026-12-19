@@ -17,6 +17,7 @@ chapters = [
   "05-insert",
   "06-draw-and-design",
   "07-layout",
+  "08-references",
 ]
 
 # The WordCraft that builds the book. Moving it is a pull request of its own.
