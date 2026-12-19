@@ -1,9 +1,12 @@
 title = "The WordCraft Book"
 subtitle = "A guide to the alpha version, feature by feature"
-credit = "Text under the CC BY-SA 4.0 licence. Made with WordCraft."
+credit = "Text under the CC BY-SA 4.0 license. Made with WordCraft."
 
 # Names AGENTS.md rule 22 keeps out of our feature names.
 banned_terms = ["SmartArt", "WordArt"]
+
+# Languages the book is built in besides English, the source.
+translations = ["pt-br"]
 
 # Chapter order. Each name is a folder in chapters/, added by that chapter's pull request.
 chapters = []

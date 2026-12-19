@@ -1,0 +1,10 @@
+# Strings of the book itself. One per line: context<TAB>English<TAB>translation.
+@id	language.name	Português (Brasil)
+@id	language.tag	pt-BR
+	The WordCraft Book	O Livro do WordCraft
+	A guide to the alpha version, feature by feature	Guia da versão alpha, função por função
+	Text under the CC BY-SA 4.0 license. Made with WordCraft.	Texto sob a licença CC BY-SA 4.0. Feito com o WordCraft.
+	Contents	Sumário
+	References	Referências
+	Accessed	Acesso em
+	Figure	Figura
