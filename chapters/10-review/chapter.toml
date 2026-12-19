@@ -1,0 +1,17 @@
+title = "Review"
+commands = [
+  "review.spelling", "review.issues", "review.suggestions", "review.applySuggestion",
+  "review.ignoreAll", "review.addToDictionary", "review.proofing", "review.thesaurus", "review.wordCount",
+  "review.readAloud", "readAloud.playPause", "readAloud.next", "readAloud.previous",
+  "readAloud.stop", "readAloud.speed", "readAloud.skipCitations", "readAloud.status",
+  "file.accessibility", "view.accessibilityPane", "view.altTextPane",
+  "review.language", "review.language.preferred", "proof.packs", "proof.installPack", "proof.removePack",
+  "review.newComment", "review.reply", "review.editComment", "review.resolveComment",
+  "review.deleteComment", "review.nextComment", "review.previousComment", "review.comments", "view.commentsPane",
+  "review.trackChanges", "review.markup", "review.showMarkup", "review.changes", "review.trackingOptions",
+  "review.accept", "review.acceptAndNext", "review.acceptAll",
+  "review.reject", "review.rejectAndNext", "review.rejectAll",
+  "review.nextChange", "review.previousChange",
+  "review.compare", "review.combine",
+  "review.restrict", "review.hideInk",
+]
