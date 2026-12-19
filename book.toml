@@ -21,6 +21,7 @@ chapters = [
   "09-mailings",
   "10-review",
   "11-view",
+  "12-objects",
 ]
 
 # The WordCraft that builds the book. Moving it is a pull request of its own.
