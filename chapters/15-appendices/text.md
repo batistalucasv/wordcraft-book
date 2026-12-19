@@ -8,7 +8,7 @@ This chapter brings together three quick references for WordCraft: the full list
 
 WordCraft binds default shortcuts to 164 editing, formatting, navigation and command actions. You can inspect or change any binding in **File** > **Options** > **Advanced** > **Customize…** next to keyboard shortcuts.
 
-In addition to command shortcuts, four window keys work across the interface: press `Alt` or `F10` to show **KeyTips** badges over tabs and buttons, press `F6` to move keyboard focus out of the page to the ribbon or side panes, press `Shift+F10` to open the context menu at the caret, and press `Esc` to close menus, KeyTips, **Focus**, **Full Screen** or **Read Mode**.
+In addition to command shortcuts, four window keys work across the interface: press `Alt` or `F10` to show **KeyTips** badges over tabs and buttons, press `F6` to move keyboard focus out of the page to the ribbon or side panes, press `Shift+F10` to open the context menu at the caret, and press `Esc` to close menus, KeyTips, **Focus** or **Full Screen** (or collapse a selection).
 
 ### Files, window and search
 
