@@ -1,0 +1,130 @@
+[[reference]]
+tag = "osi-osd"
+author = "Open Source Initiative"
+title = "The Open Source Definition"
+year = "2007"
+url = "https://opensource.org/osd"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "gnu-free-sw"
+author = "Free Software Foundation"
+title = "What is free software? The Free Software Definition"
+year = "2026"
+url = "https://www.gnu.org/philosophy/free-sw.html"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "osi-mit"
+author = "Open Source Initiative"
+title = "The MIT License"
+url = "https://opensource.org/license/mit"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "apache-2"
+author = "The Apache Software Foundation"
+title = "Apache License, Version 2.0"
+year = "2004"
+url = "https://www.apache.org/licenses/LICENSE-2.0"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "cc-by-sa-4"
+author = "Creative Commons"
+title = "Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)"
+url = "https://creativecommons.org/licenses/by-sa/4.0/"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "wc-readme"
+author = "ArtCraft Team"
+title = "WordCraft: README"
+url = "https://github.com/storytold/wordcraft/blob/main/README.md"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "wc-license-mit"
+author = "ArtCraft Team and the WordCraft contributors"
+title = "WordCraft: LICENSE-MIT"
+year = "2026"
+url = "https://github.com/storytold/wordcraft/blob/main/LICENSE-MIT"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "wc-license-apache"
+author = "ArtCraft Team and the WordCraft contributors"
+title = "WordCraft: LICENSE-APACHE"
+url = "https://github.com/storytold/wordcraft/blob/main/LICENSE-APACHE"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "wc-agents"
+author = "ArtCraft Team"
+title = "WordCraft: AGENTS.md (rules for agents in Craft repositories)"
+url = "https://github.com/storytold/wordcraft/blob/main/AGENTS.md"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "wiki-about"
+author = "Craft Wiki"
+title = "About Craft Wiki"
+url = "https://craft.wiki/about/"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "wiki-terms"
+author = "Craft Wiki"
+title = "Terms of use"
+year = "2026"
+url = "https://craft.wiki/terms/"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "wiki-index"
+author = "Craft Wiki"
+title = "Craft Wiki: Guides for ArtCraft and the Craft Apps"
+url = "https://craft.wiki/"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "wiki-wordcraft"
+author = "Craft Wiki"
+title = "WordCraft"
+url = "https://craft.wiki/apps/wordcraft/overview/"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "wiki-studio"
+author = "Craft Wiki"
+title = "ArtCraft Studio"
+url = "https://craft.wiki/apps/artcraft-studio/overview/"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "cc-readme"
+author = "ArtCraft Team"
+title = "craft-contrib: README"
+url = "https://github.com/storytold/craft-contrib/blob/main/README.md"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "cc-cleanroom"
+author = "ArtCraft Team"
+title = "craft-contrib: Clean room, assets and fixtures"
+url = "https://github.com/storytold/craft-contrib/blob/main/standards/clean-room.md"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "cc-pr"
+author = "ArtCraft Team"
+title = "craft-contrib: Pull requests"
+url = "https://github.com/storytold/craft-contrib/blob/main/standards/pull-requests.md"
+accessed = "2026-12-19"
+
+[[reference]]
+tag = "cc-rfc0"
+author = "ArtCraft Team"
+title = "RFC-0000: How we make decisions"
+url = "https://github.com/storytold/craft-contrib/blob/main/rfcs/0000-decision-process.md"
+accessed = "2026-12-19"
