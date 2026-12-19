@@ -7,6 +7,7 @@ mod edition;
 mod i18n;
 mod missing;
 mod regression;
+mod site;
 mod text;
 
 use book::Book;
@@ -19,7 +20,7 @@ use std::{
 const USAGE: &str = "cargo xtask <command>
 
   check   look for defects in the sources
-  build   make the docx and the PDF in dist/ with WordCraft, in every language
+  build   make the docx, the PDF and the website in dist/, in every language
   i18n [--update]
           show translation progress, or bring the catalogs up to date with the English text
   figures [--update]
@@ -97,20 +98,22 @@ struct Built {
 fn build(root: &Path) -> Result<Option<Built>, String> {
     let book = Book::load(root)?;
     let wordcraft = docx::WordCraft::find(&book.config.wordcraft.version)?;
-    if book.chapters.is_empty() {
-        println!("build: the book has no chapters yet, so nothing was built");
-        return Ok(None);
-    }
     let dist = root.join("dist");
-    // Regression reads the English book: a translation has the same shape.
-    let docx = docx::build(&Edition::english(&book)?, &wordcraft, &dist)?;
-    println!("build: {}", docx.display());
-    for locale in &book.config.translations {
-        println!(
-            "build: {}",
-            docx::build(&Edition::translated(&book, locale)?, &wordcraft, &dist)?.display()
-        );
+    let editions = Edition::all(&book)?;
+    let mut built = Vec::new();
+    if book.chapters.is_empty() {
+        println!("build: the book has no chapters yet, so there is no docx");
+    } else {
+        for edition in &editions {
+            built.push(docx::build(edition, &wordcraft, &dist)?);
+        }
     }
+    site::build(&editions, &dist)?;
+    for path in built.iter().chain([&dist.join("site/index.html")]) {
+        println!("build: {}", path.display());
+    }
+    // Regression reads the English book: a translation has the same shape.
+    let Some(docx) = built.into_iter().next() else { return Ok(None) };
     Ok(Some(Built { book, wordcraft, docx }))
 }
 
