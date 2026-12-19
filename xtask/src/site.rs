@@ -60,7 +60,15 @@ figcaption{color:var(--soft);font-size:.9rem;font-style:italic;margin-top:.55rem
 .book-back{margin:1.75rem 0 0;border-top:5px solid var(--link)}
 .book-back h2{border-bottom:none;padding-bottom:0;margin-bottom:.35rem;font-size:1.45rem;color:var(--brand)}
 .book-back h3{font-size:1.05rem;margin:1.1rem 0 .45rem;color:var(--link)}
-.book-back ul{margin:.4rem 0 0;padding-left:1.2rem;display:grid;gap:.35rem;font-size:.95rem}";
+.book-back ul{margin:.4rem 0 0;padding-left:1.2rem;display:grid;gap:.35rem;font-size:.95rem}
+.meta-list{margin:.5rem 0 .85rem;display:grid;gap:.35rem;font-size:.93rem}
+.meta-list div{display:flex;flex-wrap:wrap;gap:.35rem}
+.meta-list dt{font-weight:700;color:var(--brand)}
+.meta-list dd{margin:0;color:var(--ink)}
+.catalog-box{margin:.85rem 0;padding:.85rem 1rem;background:var(--paper);border:1px solid var(--link);border-radius:5px;font-size:.88rem;line-height:1.55}
+.catalog-title{margin:0 0 .45rem;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--link)}
+.catalog-box p{margin:.35rem 0;text-align:left}
+.link-list{margin:.4rem 0 .85rem;padding-left:1.15rem;display:grid;gap:.25rem;font-size:.92rem}";
 
 const READ_STYLE: &str = "\
 :root{color-scheme:light dark;--ink:#1e242b;--soft:#596573;--paper:#fff;--desk:#e7edf1;--surface:#f5f8fa;--line:#d5e1e7;--brand:#0f4761;--link:#156082;--accent:#e97132;--tip:#196b24;--note:#f2f6f8;--warn-bg:#fdf4ee;--tip-bg:#f1f8f2;--th-bg:#0f4761;--th-ink:#fff}
@@ -116,6 +124,14 @@ figcaption{color:var(--soft);font:italic .88rem/1.4 system-ui,sans-serif;margin-
 .back-cover p{text-align:left}
 .back-highlights{margin:.25rem 0 1.25rem;padding-left:1.2rem;display:grid;gap:.35rem;font:.94rem/1.5 system-ui,sans-serif}
 .back-meta{padding:.75rem 1rem;background:var(--note);border-left:3px solid var(--link);border-radius:0 5px 5px 0;font:.84rem/1.45 system-ui,sans-serif;color:var(--soft)}
+.meta-list{margin:.4rem 0 .75rem;display:grid;gap:.28rem;font:.88rem/1.45 system-ui,sans-serif}
+.meta-list div{display:flex;flex-wrap:wrap;gap:.3rem}
+.meta-list dt{font-weight:700;color:var(--brand)}
+.meta-list dd{margin:0}
+.catalog-box{margin:.75rem 0;padding:.75rem .95rem;background:var(--surface);border:1px solid var(--link);border-radius:4px;font:.84rem/1.5 system-ui,sans-serif}
+.catalog-title{margin:0 0 .35rem;font:700 .72rem/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--link)}
+.catalog-box p{margin:.25rem 0;text-align:left}
+.link-list{margin:.35rem 0 .75rem;padding-left:1.15rem;display:grid;gap:.2rem;font:.86rem/1.45 system-ui,sans-serif}
 .sheet-foot{display:flex;justify-content:space-between;gap:1rem;padding-top:.85rem;margin-top:1.5rem;border-top:1px solid var(--line);color:var(--soft);font:0.78rem/1.2 system-ui,sans-serif}
 @media(max-width:640px){.book-page{grid-template-columns:2rem 1fr 2rem;padding:2.4rem .25rem .75rem}.turn{width:1.8rem;font-size:1.5rem}.sheet{padding:1.5rem 1.25rem}}";
 
@@ -241,21 +257,18 @@ fn contents(edition: &Edition, editions: &[Edition]) -> String {
             ));
         }
         body.push_str("</ul>\n");
-        let highlights: String = edition
-            .labels
-            .back_highlights()
-            .into_iter()
-            .map(|item| format!("<li>{}</li>", escape(item.trim_start_matches("• "))))
-            .collect();
+        let highlights = back_highlights_html(edition);
+        let links = links_html(edition);
         body.push_str(&format!(
             "<div class=\"editorial-grid\">\n\
              <section class=\"book-card\">\n\
              <h3>{}</h3>\n\
-             <p>{}</p>\n\
-             <p>{}</p>\n\
+             {}\n\
+             {}\n\
              <h4>{}</h4>\n\
              <p>{}</p>\n\
-             <p><a href=\"https://github.com/batistalucasv/wordcraft-book\">{}</a></p>\n\
+             <p>{}</p>\n\
+             <p>{}</p>\n\
              </section>\n\
              <section class=\"book-card\">\n\
              <h3>{}</h3>\n\
@@ -263,6 +276,8 @@ fn contents(edition: &Edition, editions: &[Edition]) -> String {
              <h4>{}</h4>\n\
              <p>{}</p>\n\
              <p>{}</p>\n\
+             <h4>{}</h4>\n\
+             {}\n\
              </section>\n\
              </div>\n\
              <section class=\"book-back\">\n\
@@ -272,22 +287,28 @@ fn contents(edition: &Edition, editions: &[Edition]) -> String {
              <p>{}</p>\n\
              <h3>{}</h3>\n\
              <ul>{highlights}</ul>\n\
+             <h3>{}</h3>\n\
+             {links}\n\
              </section>\n",
-            escape(&edition.labels.about_edition),
-            escape(&edition.edition_line()),
-            escape(&edition.labels.license_notice),
+            escape(&edition.labels.authorship_heading),
+            authorship_html(edition),
+            catalog_html(edition),
             escape(&edition.labels.colophon),
             escape(&edition.labels.colophon_body),
-            escape(&edition.labels.source_repository),
+            escape(&edition.labels.license_notice),
+            escape(&edition.labels.trademark_notice),
             escape(&edition.labels.how_to_read),
             escape(&edition.labels.how_to_read_overview),
             escape(&edition.labels.conventions),
             escape(&edition.labels.conventions_shortcuts),
             escape(&edition.labels.conventions_callouts),
+            escape(&edition.labels.project_links_heading),
+            links,
             escape(&edition.title),
             escape(&edition.subtitle),
             escape(&edition.labels.back_blurb),
             escape(&edition.labels.inside_this_guide),
+            escape(&edition.labels.project_links_heading),
         ));
     } else {
         body.push_str("</header>\n");
@@ -458,21 +479,65 @@ enum SheetKind {
     BackCover,
 }
 
+fn authorship_html(edition: &Edition) -> String {
+    let rows: String = edition
+        .authorship_rows()
+        .into_iter()
+        .map(|(label, value)| format!("<div><dt>{}:</dt><dd>{}</dd></div>", escape(&label), escape(&value)))
+        .collect();
+    let disclaimer = if edition.publication.disclaimer.is_empty() {
+        String::new()
+    } else {
+        format!("<div class=\"front-meta-box\">{}</div>", escape(&edition.publication.disclaimer))
+    };
+    format!("<dl class=\"meta-list\">{rows}</dl>{disclaimer}")
+}
+
+fn catalog_html(edition: &Edition) -> String {
+    let paragraphs: String = edition.cataloging_card().lines().map(|line| format!("<p>{}</p>", escape(line))).collect();
+    format!(
+        "<div class=\"catalog-box\"><p class=\"catalog-title\">{}</p>{paragraphs}</div>",
+        escape(&edition.labels.cataloging_heading),
+    )
+}
+
+fn links_html(edition: &Edition) -> String {
+    let items: String = edition
+        .link_entries()
+        .into_iter()
+        .filter(|(_, url)| is_safe_link(url))
+        .map(|(label, url)| format!("<li>{}: <a href=\"{1}\">{1}</a></li>", escape(label), escape(url)))
+        .collect();
+    format!("<ul class=\"link-list\">{items}</ul>")
+}
+
+fn back_highlights_html(edition: &Edition) -> String {
+    edition
+        .labels
+        .back_highlights()
+        .into_iter()
+        .map(|item| format!("<li>{}</li>", escape(item.trim_start_matches("• "))))
+        .collect()
+}
+
 fn reading_mode(edition: &Edition, editions: &[Edition]) -> String {
     let cover_art = edition
         .cover
         .as_ref()
         .map_or("", |_| "<img class=\"cover-art\" src=\"../cover.png\" alt=\"\">\n");
     let about_page = format!(
-        "<h2>{}</h2>\n<h3>{} — {}</h3>\n<p>{}</p>\n<div class=\"front-meta-box\">{}</div>\n<p>{}</p>\n<h3>{}</h3>\n<p>{}</p>\n",
-        escape(&edition.labels.about_edition),
+        "<h2>{}</h2>\n<h3>{} — {}</h3>\n{}\n{}\n<h3>{}</h3>\n{}\n<h3>{}</h3>\n<p>{}</p>\n<div class=\"front-meta-box\">{}<br>{}</div>\n",
+        escape(&edition.labels.authorship_heading),
         escape(&edition.title),
         escape(&edition.subtitle),
-        escape(&edition.edition_line()),
-        escape(&edition.labels.license_notice),
-        escape(&edition.source_line()),
+        authorship_html(edition),
+        catalog_html(edition),
+        escape(&edition.labels.project_links_heading),
+        links_html(edition),
         escape(&edition.labels.colophon),
         escape(&edition.labels.colophon_body),
+        escape(&edition.labels.license_notice),
+        escape(&edition.labels.trademark_notice),
     );
     let guide_page = format!(
         "<h2>{}</h2>\n<p>{}</p>\n<h3>{}</h3>\n<p>{}</p>\n<p>{}</p>\n",
@@ -482,20 +547,30 @@ fn reading_mode(edition: &Edition, editions: &[Edition]) -> String {
         escape(&edition.labels.conventions_shortcuts),
         escape(&edition.labels.conventions_callouts),
     );
-    let highlights: String = edition
-        .labels
-        .back_highlights()
+    let highlights = back_highlights_html(edition);
+    let back_links: String = edition
+        .link_entries()
         .into_iter()
-        .map(|item| format!("<li>{}</li>", escape(item.trim_start_matches("• "))))
-        .collect();
+        .filter(|(_, url)| is_safe_link(url))
+        .map(|(label, url)| format!("{}: <a href=\"{1}\">{1}</a>", escape(label), escape(url)))
+        .collect::<Vec<_>>()
+        .join("<br>");
+    let organizer = if edition.publication.organizer.is_empty() {
+        String::new()
+    } else {
+        format!(
+            "{}: {}<br>",
+            escape(&edition.labels.organizer_label),
+            escape(&edition.publication.organizer)
+        )
+    };
     let back_page = format!(
-        "<p class=\"cover-eyebrow\">WordCraft</p>\n<h2>{}</h2>\n<p class=\"cover-sub\">{}</p>\n<div class=\"cover-rule\"></div>\n<p>{}</p>\n<h3>{}</h3>\n<ul class=\"back-highlights\">{highlights}</ul>\n<div class=\"back-meta\">{}<br>{}<br>{}</div>\n",
+        "<p class=\"cover-eyebrow\">WordCraft</p>\n<h2>{}</h2>\n<p class=\"cover-sub\">{}</p>\n<div class=\"cover-rule\"></div>\n<p>{}</p>\n<h3>{}</h3>\n<ul class=\"back-highlights\">{highlights}</ul>\n<div class=\"back-meta\">{organizer}{}<br>{back_links}<br>{}</div>\n",
         escape(&edition.title),
         escape(&edition.subtitle),
         escape(&edition.labels.back_blurb),
         escape(&edition.labels.inside_this_guide),
         escape(&edition.edition_line()),
-        escape(&edition.source_line()),
         escape(&edition.credit),
     );
     let mut pages: Vec<(String, String, SheetKind)> = vec![
@@ -648,7 +723,9 @@ mod tests {
         let book_mode = fs::read_to_string(site.join("pt-br/read/index.html")).unwrap();
         for piece in [
             "Ler como livro",
-            "Sobre Esta Edição",
+            "Autoria e Editoração",
+            "Ficha Catalográfica (Modelo)",
+            "Links do Projeto e Ecossistema",
             "Como Ler Este Livro",
             "O Que Você Vai Aprender",
             "sheet-body back-cover",
@@ -670,7 +747,11 @@ mod tests {
         assert!(
             toc.contains("1. First chapter")
                 && toc.contains("2. Second chapter")
-                && toc.contains("About This Edition")
+                && toc.contains("Authorship and Publishing")
+                && toc.contains("Cataloging-in-Publication (Template)")
+                && toc.contains("https://github.com/storytold/wordcraft")
+                && toc.contains("https://craft.wiki/")
+                && toc.contains("batistalucasv")
                 && toc.contains("How to Read This Book")
                 && toc.contains("Inside This Guide"),
             "{toc}"

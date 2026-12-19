@@ -1,7 +1,7 @@
 //! The book ready to build: citations numbered, reference lists written.
 
 use crate::{
-    book::{Book, Chapter, Reference},
+    book::{Book, Chapter, Publication, Reference},
     i18n::{self, Catalog},
     missing, text,
 };
@@ -37,6 +37,21 @@ pub struct Labels {
     pub back_highlight_2: String,
     pub back_highlight_3: String,
     pub back_highlight_4: String,
+    pub authorship_heading: String,
+    pub organizer_label: String,
+    pub authors_label: String,
+    pub year_label: String,
+    pub edition_label: String,
+    pub languages_label: String,
+    pub subjects_label: String,
+    pub identifier_label: String,
+    pub cataloging_heading: String,
+    pub project_links_heading: String,
+    pub book_site_label: String,
+    pub wordcraft_repo_label: String,
+    pub artcraft_label: String,
+    pub artcraft_org_label: String,
+    pub trademark_notice: String,
 }
 
 impl Labels {
@@ -52,7 +67,7 @@ impl Labels {
 }
 
 /// The English of `Labels`.
-pub const WORDS: [&str; 27] = [
+pub const WORDS: [&str; 42] = [
     "Contents",
     "References",
     "Accessed",
@@ -80,6 +95,21 @@ pub const WORDS: [&str; 27] = [
     "• Rich elements: tables, images, headers, citations, footnotes, and equations",
     "• Collaboration and review: comments, tracked changes, and document comparison",
     "• Power workflows: mail merge, content controls, accessibility, and automation",
+    "Authorship and Publishing",
+    "Organization and edition",
+    "Authors",
+    "Year",
+    "Edition",
+    "Languages",
+    "Subjects",
+    "ISBN / Identifier",
+    "Cataloging-in-Publication (Template)",
+    "Project and Ecosystem Links",
+    "Online book edition",
+    "WordCraft repository",
+    "ArtCraft & Craft Wiki",
+    "ArtCraft organization",
+    "ArtCraft, WordCraft, and the names, logos, and icons of the Craft Apps are trademarks of ArtCraft.",
 ];
 
 pub struct Edition {
@@ -87,6 +117,8 @@ pub struct Edition {
     pub subtitle: String,
     pub credit: String,
     pub wordcraft_version: String,
+    pub publication: Publication,
+    pub all_languages: String,
     /// The language tag, such as `en-US`.
     pub language: String,
     /// The language's own name for itself.
@@ -106,9 +138,65 @@ impl Edition {
         format!("{} {}.", self.labels.edition_for_wordcraft, self.wordcraft_version)
     }
 
-    /// Repository URL line formatted with the localized label.
-    pub fn source_line(&self) -> String {
-        format!("{}: https://github.com/batistalucasv/wordcraft-book", self.labels.source_repository)
+    /// Key-value bibliographic rows for authorship and publishing blocks.
+    pub fn authorship_rows(&self) -> Vec<(String, String)> {
+        let edition_value = if self.publication.year.is_empty() {
+            self.edition_line()
+        } else {
+            format!("{} ({})", self.edition_line().trim_end_matches('.'), self.publication.year)
+        };
+        [
+            (&self.labels.organizer_label, self.publication.organizer.as_str()),
+            (&self.labels.authors_label, self.publication.authors.as_str()),
+            (&self.labels.year_label, self.publication.year.as_str()),
+            (&self.labels.edition_label, edition_value.as_str()),
+            (&self.labels.languages_label, self.all_languages.as_str()),
+            (&self.labels.identifier_label, self.publication.identifier.as_str()),
+        ]
+        .into_iter()
+        .filter(|(_, val)| !val.is_empty())
+        .map(|(k, v)| (k.clone(), v.to_owned()))
+        .collect()
+    }
+
+    /// Non-empty external links for project and ecosystem navigation.
+    pub fn link_entries(&self) -> Vec<(&str, &str)> {
+        [
+            (self.labels.source_repository.as_str(), self.publication.book_repo.as_str()),
+            (self.labels.book_site_label.as_str(), self.publication.book_site.as_str()),
+            (self.labels.wordcraft_repo_label.as_str(), self.publication.wordcraft_repo.as_str()),
+            (self.labels.artcraft_label.as_str(), self.publication.artcraft_site.as_str()),
+            (self.labels.artcraft_org_label.as_str(), self.publication.artcraft_org.as_str()),
+        ]
+        .into_iter()
+        .filter(|(_, url)| !url.is_empty())
+        .collect()
+    }
+
+    /// Library-style Cataloging-in-Publication (CIP) template card text.
+    pub fn cataloging_card(&self) -> String {
+        let mut lines = vec![format!(
+            "{}: {} / {}: {}; {}: {}. — {} ({}). — {}.",
+            self.title,
+            self.subtitle,
+            self.labels.organizer_label.to_lowercase(),
+            self.publication.organizer,
+            self.labels.authors_label.to_lowercase(),
+            self.publication.authors,
+            self.labels.edition_for_wordcraft,
+            self.wordcraft_version,
+            self.publication.year,
+        )];
+        if !self.all_languages.is_empty() {
+            lines.push(format!("{}: {}.", self.labels.languages_label, self.all_languages));
+        }
+        if !self.publication.identifier.is_empty() {
+            lines.push(format!("{}: {}.", self.labels.identifier_label, self.publication.identifier));
+        }
+        if !self.publication.subjects.is_empty() {
+            lines.push(format!("{}: {}", self.labels.subjects_label, self.publication.subjects));
+        }
+        lines.join("\n")
     }
 }
 
@@ -168,7 +256,44 @@ impl Edition {
             back_highlight_2: word("• Rich elements: tables, images, headers, citations, footnotes, and equations"),
             back_highlight_3: word("• Collaboration and review: comments, tracked changes, and document comparison"),
             back_highlight_4: word("• Power workflows: mail merge, content controls, accessibility, and automation"),
+            authorship_heading: word("Authorship and Publishing"),
+            organizer_label: word("Organization and edition"),
+            authors_label: word("Authors"),
+            year_label: word("Year"),
+            edition_label: word("Edition"),
+            languages_label: word("Languages"),
+            subjects_label: word("Subjects"),
+            identifier_label: word("ISBN / Identifier"),
+            cataloging_heading: word("Cataloging-in-Publication (Template)"),
+            project_links_heading: word("Project and Ecosystem Links"),
+            book_site_label: word("Online book edition"),
+            wordcraft_repo_label: word("WordCraft repository"),
+            artcraft_label: word("ArtCraft & Craft Wiki"),
+            artcraft_org_label: word("ArtCraft organization"),
+            trademark_notice: word("ArtCraft, WordCraft, and the names, logos, and icons of the Craft Apps are trademarks of ArtCraft."),
         };
+        let translate_field = |value: &str| {
+            if value.is_empty() {
+                String::new()
+            } else {
+                word(value)
+            }
+        };
+        let mut publication = book.config.publication.clone();
+        publication.authors = translate_field(&publication.authors);
+        publication.disclaimer = translate_field(&publication.disclaimer);
+        publication.subjects = translate_field(&publication.subjects);
+        publication.identifier = translate_field(&publication.identifier);
+
+        let mut language_names = vec!["English".to_owned()];
+        for l in &book.config.translations {
+            let cat = Catalog::load(&i18n::book_catalog(book, l))?;
+            if let Some(name) = cat.id("language.name") {
+                language_names.push(name.to_owned());
+            }
+        }
+        let all_languages = language_names.join(", ");
+
         let mut chapters = Vec::new();
         for c in &book.chapters {
             let source = match locale.map(|l| i18n::chapter_catalog(c, l)).filter(|path| path.exists()) {
@@ -182,6 +307,8 @@ impl Edition {
             subtitle: word(&book.config.subtitle),
             credit: word(&book.config.credit),
             wordcraft_version: book.config.wordcraft.version.clone(),
+            publication,
+            all_languages,
             language: catalog.id("language.tag").unwrap_or("en-US").to_owned(),
             language_name: catalog.id("language.name").unwrap_or("English").to_owned(),
             locale: locale.map(str::to_owned),
