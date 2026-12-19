@@ -17,7 +17,9 @@
   "tables": [
     "4x3"
   ],
-  "figures": [],
+  "figures": [
+    "The WordCraft 0.21.0 window in the light theme, with the Home tab open over The Open Studio Handbook sample document"
+  ],
   "list_items": 16,
   "commands": {}
 }

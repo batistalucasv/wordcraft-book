@@ -102,7 +102,7 @@ Your settings are kept outside the folder of the program, so an update does not 
 
 When WordCraft opens without a document to show, it opens on the start screen. It is the **Home** page of the **File** tab. No document is open yet. You choose how to begin.
 
-![The start screen, with a greeting, four template cards and the list of recent documents](missing/start-screen.png "The WordCraft window right after it starts: the File pages on the left, the greeting at the top, the Blank document card and the three template cards, the More templates link and the Recent list")
+![The start screen, with a greeting, four template cards and the list of recent documents](figures/start-screen.png "The WordCraft 0.21.0 File Home start screen with the navigation rail on the left, the greeting, the Blank document and three template cards, the More templates link and the empty Recent list")
 
 ### Read the start screen
 
@@ -176,7 +176,7 @@ Some people prefer to start on an empty page. To do this, go to **File** > **Opt
 
 Once a document is open, the WordCraft window has the same parts from top to bottom. This section names them. Later chapters use these names.
 
-![The WordCraft window with its parts marked](missing/window-parts.png "A WordCraft window with a document open, with labels on the title bar, the Quick Access Toolbar, the Search box, the tab strip with Comments, Editing and Share, the ribbon, the page, the ruler, the Navigation pane, and the status bar")
+![The WordCraft window with its parts marked](figures/window-parts.png "The WordCraft 0.21.0 window with labeled callouts for the Quick Access Toolbar, title bar, Search box, tab strip, ribbon, ruler, Navigation pane, page and status bar")
 
 ### The title bar
 
@@ -261,7 +261,7 @@ For the colors of the program itself, go to **File** > **Options** > **General**
 
 The ribbon holds nearly all the commands of WordCraft. Its buttons are arranged in **groups**, and the groups are arranged in **tabs**. You open a tab by clicking its name. Each tab has one theme, so that you can guess where a button is.
 
-![The Home tab of the ribbon](missing/ribbon-home.png "The Home tab open, with the groups Clipboard, Font, Paragraph, Styles, Editing, Voice and Editor, and a group launcher arrow visible in the corner of Font")
+![The Home tab of the ribbon](figures/ribbon-home.png "The Home tab of the WordCraft 0.21.0 ribbon showing Clipboard, Font with its launcher arrow, Paragraph, Paragraph Tools, Styles, Editing, Voice and Editor")
 
 ### How a ribbon is built
 
@@ -324,7 +324,7 @@ Right-click the ribbon to open a menu. It has **Customize the Ribbon…** and **
 
 WordCraft has hundreds of commands. You do not need to remember where each one is. The **Search** box in the title bar finds a command by its name. When you do not know the place of a button, search for it.
 
-![The Search box with results for the word count](missing/search-results.png "The Search box in the title bar with the word count typed in, and the list of results under it, each with its place on the ribbon and its shortcut")
+![The Search box with results for the word count](figures/search-results.png "The Search box in the title bar with word count typed in and the result list showing Word Count in Review > Proofing and Find word count in the document")
 
 ### Find a command by name
 
@@ -353,7 +353,7 @@ This exercise takes you through one short document, from a blank page to a saved
 
 The finished document is a short garden note with a heading, a sentence, a list of three items and a closing line. It has three kinds of content, so that you see how a heading, ordinary text and a list differ.
 
-![The finished document](missing/first-document.png "The WordCraft window with the finished garden note on the page: the heading Garden notes, one sentence, a bulleted list of Tomatoes, Basil and Mint, and the closing line")
+![The finished document](figures/first-document.png "The WordCraft 0.21.0 window showing the saved Garden notes document with a heading, a sentence, a three-item bulleted list, a closing line and Page 1 of 1, 20 words in the status bar")
 
 ### Start a blank document
 
