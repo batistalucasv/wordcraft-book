@@ -29,6 +29,10 @@ pub struct Labels {
     pub conventions: String,
     pub conventions_shortcuts: String,
     pub conventions_callouts: String,
+    pub conventions_examples: String,
+    pub callout_note_example: String,
+    pub callout_tip_example: String,
+    pub callout_warning_example: String,
     pub list_of_figures: String,
     pub back_blurb: String,
     pub inside_this_guide: String,
@@ -66,7 +70,7 @@ impl Labels {
 }
 
 /// The English of `Labels`.
-pub const WORDS: [&str; 41] = [
+pub const WORDS: [&str; 45] = [
     "Contents",
     "References",
     "Figure",
@@ -86,6 +90,10 @@ pub const WORDS: [&str; 41] = [
     "Conventions",
     "Keyboard shortcuts show Windows and Linux keys first using Ctrl; on macOS, substitute Cmd for Ctrl unless noted otherwise.",
     "Tip and Warning boxes highlight helpful workflows and important precautions when working with alpha builds.",
+    "Menu paths like **File** > **Options** > **Advanced** show the ribbon tab, group, and command in order, while inline pills such as `Ctrl+S`, `⌘S`, `wordcraft-cli`, and `Normal.dotx` mark keys, commands, and file names.",
+    "**Note:** Extra context, platform differences, or file-format behavior you should know before using a feature.",
+    "**Tip:** A faster workflow, keyboard shortcut, or practical habit that saves time during everyday editing.",
+    "**Warning:** Alpha limitations, actions that overwrite files or clear undo history, or settings that need extra care.",
     "List of Figures",
     "Write, format, review, and ship polished documents in WordCraft without guesswork. This hands-on guide walks through every ribbon tab, dialog, and keyboard shortcut—from clean typography and multi-column layouts to track changes, mail merge, equations, and scripting.",
     "Inside This Guide",
@@ -246,6 +254,10 @@ impl Edition {
             conventions: word("Conventions"),
             conventions_shortcuts: word("Keyboard shortcuts show Windows and Linux keys first using Ctrl; on macOS, substitute Cmd for Ctrl unless noted otherwise."),
             conventions_callouts: word("Tip and Warning boxes highlight helpful workflows and important precautions when working with alpha builds."),
+            conventions_examples: word("Menu paths like **File** > **Options** > **Advanced** show the ribbon tab, group, and command in order, while inline pills such as `Ctrl+S`, `⌘S`, `wordcraft-cli`, and `Normal.dotx` mark keys, commands, and file names."),
+            callout_note_example: word("**Note:** Extra context, platform differences, or file-format behavior you should know before using a feature."),
+            callout_tip_example: word("**Tip:** A faster workflow, keyboard shortcut, or practical habit that saves time during everyday editing."),
+            callout_warning_example: word("**Warning:** Alpha limitations, actions that overwrite files or clear undo history, or settings that need extra care."),
             list_of_figures: word("List of Figures"),
             back_blurb: word("Write, format, review, and ship polished documents in WordCraft without guesswork. This hands-on guide walks through every ribbon tab, dialog, and keyboard shortcut—from clean typography and multi-column layouts to track changes, mail merge, equations, and scripting."),
             inside_this_guide: word("Inside This Guide"),
