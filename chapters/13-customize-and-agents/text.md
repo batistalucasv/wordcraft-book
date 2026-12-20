@@ -10,7 +10,7 @@ The **Quick Access Toolbar** sits in the title bar beside **AutoSave**, keeping 
 
 By default, it holds three buttons: **Save**, **Undo** and **Redo**.
 
-![The Customize Quick Access Toolbar and Ribbon dialog](missing/customize-qat-ribbon.png "The Customize Ribbon and Quick Access Toolbar dialog in the light theme showing command lists on the left and the Quick Access Toolbar commands Save, Undo and Redo on the right")
+![The Customize Quick Access Toolbar and Ribbon dialog](figures/customize-qat-ribbon.png "The Customize Ribbon dialog in the light theme on the Quick Access Toolbar tab, showing command lists on the left and Save, Undo and Redo on the right")
 
 ### Add, remove and reorder buttons
 
@@ -51,7 +51,7 @@ Under **File** > **Options**, you can also configure **General** (user name, ini
 
 Every action in WordCraft's panels goes through registered engine commands. Because of that, an AI assistant or script can edit the same document as a person—inserting headings, running mail merge, updating tables of contents or checking accessibility—either inside the open desktop window or headlessly.
 
-![The Agents pane in File > Options showing agent folder and closed-app settings](missing/options-agents.png "The File > Options > Agents pane in the light theme showing the agent folder path and the behavior options when WordCraft is closed")
+![The Agents pane in File > Options showing agent folder and closed-app settings](figures/options-agents.png "The File > Options > Agents pane in the light theme showing the Control Port field, the read and write agent folder paths and the When WordCraft is closed setting")
 
 ### Connect an AI agent to WordCraft
 
