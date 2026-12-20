@@ -35,7 +35,7 @@ The choices are:
 
 Before WordCraft can fill in names or filter records, you must connect a list of recipients to the document.
 
-![The Edit Recipient List dialog showing recipient rows, merge-order numbers, filter and sort rules, and the Show only records that will be merged option](figures/recipient-list.png "The Edit Recipient List window in the light theme showing a table of recipients with column headers, checkboxes, Filter and Sort controls")
+![The Edit Recipient List dialog showing recipient rows, merge-order numbers, filter and sort rules, and the Show only records that will be merged option](figures/recipient-list.png "The Edit Recipient List window in the light theme showing a table of recipients with column headers, Filter and Sort controls")
 
 ### Connect a list of recipients
 
@@ -65,7 +65,7 @@ Only the records that match your filter rules are used by **Preview Results**, *
 
 Once a recipient list is connected, the **Write & Insert Fields** group turns active so you can place data columns and conditional logic inside the document.
 
-![A letter showing AddressBlock, GreetingLine, First Name and Company merge fields and an IF rule with Mailings > Write & Insert Fields open](figures/merge-fields.png "A document page showing highlighted merge fields such as «First Name», an Address Block and a Greeting Line, with Mailings > Write & Insert Fields visible")
+![A letter showing AddressBlock, GreetingLine, First Name and Company merge fields and an IF rule with Mailings > Write & Insert Fields open](figures/merge-fields.png "A document page showing merge fields such as «First Name», an Address Block, a Greeting Line and a shaded IF rule, with Mailings > Write & Insert Fields visible")
 
 ### Insert individual fields, blocks and greetings
 
