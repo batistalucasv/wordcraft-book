@@ -605,8 +605,12 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 commands.extend([
                     select(&marker),
                     command("table.style", json!({"style": "GridTable4AccentBlue"})),
-                    command("table.repeatHeader", json!({})),
+                    // Markdown import already marks row 0 as a header row; `table.repeatHeader`
+                    // toggles it off, so set `headerRow: true` explicitly instead.
+                    command("table.properties", json!({"headerRow": true})),
                     command("text.delete", json!({})),
+                    command("table.selectTable", json!({})),
+                    command("table.properties", json!({"allowBreak": false})),
                 ]);
             } else if text::is_table_rule(line) || line.starts_with('#') {
                 markdown.push_str(line);
@@ -903,6 +907,18 @@ mod tests {
         assert!(blocks.iter().any(|b| b["style"] == "BackEyebrow"));
         assert!(blocks.iter().any(|b| b["style"] == "BackTitle"));
         assert!(blocks.iter().any(|b| b["style"] == "BackMeta"));
+
+        let flat_xml = dist.join("fixture.xml");
+        wordcraft.run(&["convert", &docx.to_string_lossy(), &flat_xml.to_string_lossy()]).unwrap();
+        let xml = fs::read_to_string(&flat_xml).unwrap();
+        let table_count = with("type", "table");
+        let total_rows: usize = blocks
+            .iter()
+            .filter(|b| b["type"] == "table")
+            .map(|b| b["rows"].as_u64().unwrap() as usize)
+            .sum();
+        assert_eq!(xml.matches("<w:tblHeader").count(), table_count);
+        assert_eq!(xml.matches("<w:cantSplit").count(), total_rows);
         let sections = inspected["sections"].as_array().unwrap();
         assert_eq!(sections.len(), 2, "expected main section + back cover section");
         assert_eq!(sections[0]["props"]["titlePage"], true);
@@ -959,6 +975,9 @@ mod tests {
         assert!(has_cmd("styles.apply", "QuoteWarning"));
         assert!(has_cmd("styles.apply", "QuoteTip"));
         assert!(has_cmd("table.style", "GridTable4AccentBlue"));
+        assert!(has_cmd("table.properties", "\"headerRow\":true"));
+        assert!(has_cmd("table.properties", "\"allowBreak\":false"));
+        assert!(!commands.iter().any(|c| c["command"] == "table.repeatHeader"));
         assert!(has_cmd("insert.header", &edition.title));
     }
 
