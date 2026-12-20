@@ -29,6 +29,7 @@ const COVER_WIDTH: f64 = 450.0;
 const COVER_ART_FALLBACK_ASPECT: f64 = 756.0 / 1344.0;
 /// Maximum chapter figure box (points) so wide screenshots stay inside margins and tall figures stay with text.
 const MAX_FIGURE_WIDTH: f64 = 400.0;
+const MAX_RIBBON_WIDTH: f64 = 463.0;
 const MAX_FIGURE_HEIGHT: f64 = 225.0;
 
 pub struct WordCraft {
@@ -76,10 +77,12 @@ pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<Pa
     let docx = dist.join(format!("{}.docx", edition.file_name));
     let pdf = dist.join(format!("{}.pdf", edition.file_name));
     let mut deferred_tables = BTreeSet::new();
+    let mut deferred_headings = BTreeSet::new();
     let mut last_short_starts = Vec::new();
+    let mut last_short_headings = Vec::new();
     let mut converged = false;
     for _pass in 0..MAX_DEFERRAL_PASSES {
-        let (markdown, mut commands, expected_tables) = script_with_deferred(edition, &deferred_tables);
+        let (markdown, mut commands, expected_tables, expected_headings) = script_with_deferred(edition, &deferred_tables, &deferred_headings);
         let source = write("md", markdown)?;
         let mut steps = vec![json!({"command": "layout.size", "params": {"name": "A4"}})];
         steps.append(&mut commands);
@@ -89,14 +92,22 @@ pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<Pa
         wordcraft.run(&["convert", "--strict", &docx.to_string_lossy(), &pdf.to_string_lossy()])?;
         let audit = audit_pdf_tables(&fs::read(&pdf).map_err(|e| format!("{}: {e}", pdf.display()))?)?;
         last_short_starts.clone_from(&audit.short_starts);
-        if next_deferral_step(&edition.file_name, expected_tables, &audit, &mut deferred_tables)? {
+        last_short_headings.clone_from(&audit.short_headings);
+        if next_deferral_step(
+            &edition.file_name,
+            expected_tables,
+            expected_headings,
+            &audit,
+            &mut deferred_tables,
+            &mut deferred_headings,
+        )? {
             converged = true;
             break;
         }
     }
     if !converged {
         return Err(format!(
-            "{}: table deferral did not converge within {MAX_DEFERRAL_PASSES} passes; remaining short-start tables: {last_short_starts:?}",
+            "{}: layout deferral did not converge within {MAX_DEFERRAL_PASSES} passes; remaining short-start tables: {last_short_starts:?}, short headings: {last_short_headings:?}",
             edition.file_name
         ));
     }
@@ -107,14 +118,18 @@ pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<Pa
 /// The Markdown WordCraft opens, and the commands that finish the book.
 #[cfg(test)]
 fn script(edition: &Edition) -> (String, Vec<Value>) {
-    let (markdown, commands, _) = script_with_deferred(edition, &BTreeSet::new());
+    let (markdown, commands, _, _) = script_with_deferred(edition, &BTreeSet::new(), &BTreeSet::new());
     (markdown, commands)
 }
 
-/// Like [`script`], deferring tables in `deferred_tables` onto the next page with their lead-in
-/// block so `wordcraft-cli 0.21.0` does not start them at a page foot with only `header + 1 row`.
-/// Also returns the number of Markdown tables emitted so `build` can assert parity with `/S/Table`.
-fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) -> (String, Vec<Value>, usize) {
+/// Like [`script`], deferring tables in `deferred_tables` and stranded headings in `deferred_headings`
+/// onto the next page so `wordcraft-cli 0.21.0` does not leave `header + 1 row` or `< 4`-line headings
+/// at a page foot. Also returns the emitted Markdown table and `##`/`###` heading counts for PDF parity.
+fn script_with_deferred(
+    edition: &Edition,
+    deferred_tables: &BTreeSet<usize>,
+    deferred_headings: &BTreeSet<usize>,
+) -> (String, Vec<Value>, usize, usize) {
     let select = |marker: &str| json!({"command": "select.text", "params": {"text": marker}});
     let command = |id: &str, params: Value| json!({"command": id, "params": params});
     let cover_footer = edition.cover_footer();
@@ -135,7 +150,7 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
             json!({
                 "style": "Normal",
                 "chr": {"font": "Inter", "size": 10.5, "color": "#242424"},
-                "para": {"align": "justify", "spaceAfter": 6.0, "lineSpacing": {"rule": "multiple", "value": 1.3}}
+                "para": {"align": "justify", "spaceAfter": 6.0, "lineSpacing": {"rule": "multiple", "value": 1.3}, "widowControl": true}
             }),
         ),
         command(
@@ -251,6 +266,8 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
                 "chr": {"font": "Inter", "size": 24.0, "bold": true, "color": "#3B5BDB", "spacing": -0.25},
                 "para": {
                     "pageBreakBefore": false,
+                    "keepNext": true,
+                    "keepLines": true,
                     "spaceBefore": 28.0,
                     "spaceAfter": 14.0,
                     "borders": {"bottom": {"style": "single", "width": 1.5, "color": "#3B5BDB", "space": 6.0}}
@@ -263,6 +280,8 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
                 "style": "Heading2",
                 "chr": {"font": "Inter", "size": 14.5, "bold": true, "color": "#2B47B5"},
                 "para": {
+                    "keepNext": true,
+                    "keepLines": true,
                     "spaceBefore": 22.0,
                     "spaceAfter": 6.0,
                     "borders": {"bottom": {"style": "single", "width": 0.5, "color": "#E1E1E1", "space": 3.0}}
@@ -274,7 +293,7 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
             json!({
                 "style": "Heading3",
                 "chr": {"font": "Inter", "size": 11.5, "bold": true, "color": "#3B5BDB"},
-                "para": {"spaceBefore": 14.0, "spaceAfter": 4.0}
+                "para": {"keepNext": true, "keepLines": true, "spaceBefore": 14.0, "spaceAfter": 4.0}
             }),
         ),
         command(
@@ -284,6 +303,7 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
                 "chr": {"font": "Inter", "italic": false, "size": 10.0, "color": "#242424"},
                 "para": {
                     "align": "left",
+                    "keepLines": true,
                     "indentLeft": 14.0,
                     "indentRight": 14.0,
                     "spaceBefore": 10.0,
@@ -305,6 +325,7 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
             json!({
                 "style": "QuoteTip",
                 "para": {
+                    "keepLines": true,
                     "shading": "#EDF7F1",
                     "borders": {
                         "left": {"style": "single", "width": 3.0, "color": "#1E7E48", "space": 8.0},
@@ -321,6 +342,7 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
             json!({
                 "style": "QuoteWarning",
                 "para": {
+                    "keepLines": true,
                     "shading": "#FDF3EC",
                     "borders": {
                         "left": {"style": "single", "width": 3.0, "color": "#C2591B", "space": 8.0},
@@ -381,6 +403,8 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
                 "para": {
                     "align": "left",
                     "pageBreakBefore": false,
+                    "keepNext": true,
+                    "keepLines": true,
                     "spaceBefore": 12.0,
                     "spaceAfter": 12.0,
                     "borders": {"bottom": {"style": "single", "width": 1.5, "color": "#3B5BDB", "space": 5.0}}
@@ -393,7 +417,7 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
             json!({
                 "style": "FrontSubheading",
                 "chr": {"font": "Inter", "size": 12.5, "bold": true, "color": "#2B47B5"},
-                "para": {"align": "left", "spaceBefore": 16.0, "spaceAfter": 5.0}
+                "para": {"align": "left", "keepNext": true, "keepLines": true, "spaceBefore": 16.0, "spaceAfter": 5.0}
             }),
         ),
         command("styles.create", json!({"name": "FrontBody", "basedOn": "Normal"})),
@@ -411,7 +435,7 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
             json!({
                 "style": "FrontBox",
                 "chr": {"font": "Inter", "size": 9.0, "color": "#4D4D4D"},
-                "para": {"align": "left", "spaceBefore": 6.0, "spaceAfter": 8.0, "lineSpacing": {"rule": "multiple", "value": 1.2}}
+                "para": {"align": "left", "keepLines": true, "spaceBefore": 6.0, "spaceAfter": 8.0, "lineSpacing": {"rule": "multiple", "value": 1.2}}
             }),
         ),
         command("styles.create", json!({"name": "FrontCompact", "basedOn": "FrontBody"})),
@@ -431,6 +455,7 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
                 "chr": {"font": "Inter", "size": 8.8, "color": "#242424"},
                 "para": {
                     "align": "left",
+                    "keepLines": true,
                     "indentLeft": 10.0,
                     "indentRight": 10.0,
                     "spaceBefore": 4.0,
@@ -577,7 +602,7 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
         .join("\n");
     let legal_block = format!("{}\n{}", edition.labels.license_notice, edition.labels.trademark_notice);
 
-    let (mut figures, mut tables, mut callouts, mut refs, mut code_spans) = (0, 0, 0, 0, 0);
+    let (mut figures, mut tables, mut headings, mut callouts, mut refs, mut code_spans) = (0, 0, 0, 0, 0, 0);
     let mut figure_bookmarks: Vec<(usize, String)> = Vec::new();
     let mut code_commands: Vec<Value> = Vec::new();
 
@@ -660,7 +685,15 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
 
     for (chapter_idx, chapter) in edition.chapters.iter().enumerate() {
         let chapter_num = chapter_idx + 1;
-        let (break_lines, break_table_row0) = chapter_table_break_targets(&chapter.text, &edition.labels.references, tables, deferred_tables);
+        let flow = chapter_flow_directives(
+            &chapter.text,
+            &edition.labels.references,
+            tables,
+            headings,
+            deferred_tables,
+            deferred_headings,
+        );
+        headings += flow.heading_count;
         let mut topic_num = 0;
         let mut in_table = false;
         let mut in_fence = false;
@@ -674,7 +707,15 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
             command("text.delete", json!({})),
         ]);
         for (line_idx, line) in chapter.text.lines().enumerate() {
-            let pb_marker = break_lines.contains(&line_idx).then(|| format!("MARKER-PB-{chapter_num}-{line_idx}-END"));
+            let pb_marker = flow
+                .break_lines
+                .contains(&line_idx)
+                .then(|| format!("MARKER-PB-{chapter_num}-{line_idx}-END"));
+            let flow_props = para_flow_props(
+                flow.break_lines.contains(&line_idx),
+                flow.keep_next_lines.contains(&line_idx),
+                flow.keep_lines_lines.contains(&line_idx),
+            );
             if line.trim_start().starts_with("```") {
                 in_fence = !in_fence;
                 markdown.push_str(line);
@@ -723,10 +764,10 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
                     command("styles.apply", json!({"style": "ReferenceItem"})),
                     command("text.delete", json!({})),
                 ]);
-            } else if let Some(callout_style) = callout_style_for(line) {
+            } else if let Some((callout_style, body)) = callout_parts(line) {
                 callouts += 1;
                 let marker = format!("MARKER-CALLOUT-{callouts}-END ");
-                let marked = mark_inline_code(&line[2..], &mut code_spans, &mut code_commands);
+                let marked = mark_inline_code(&body, &mut code_spans, &mut code_commands);
                 markdown.push_str(&format!("> {marker}{marked}"));
                 commands.extend([
                     select(&marker),
@@ -763,7 +804,7 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
                     // toggles it off, so set `headerRow: true` explicitly instead.
                     command("table.properties", json!({"headerRow": true})),
                 ]);
-                if break_table_row0.contains(&tables) {
+                if flow.break_table_row0.contains(&tables) {
                     commands.push(command("para.set", json!({"props": {"pageBreakBefore": true}})));
                 }
                 commands.extend([
@@ -779,12 +820,19 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
                 ]);
             } else if text::is_table_rule(line) || line.starts_with('#') {
                 markdown.push_str(line);
-            } else if let Some(m) = &pb_marker {
-                let marked = mark_inline_code(line, &mut code_spans, &mut code_commands);
-                markdown.push_str(&format!("{m}{marked}"));
+            } else if let Some(props) = flow_props {
+                let flow_marker = format!("MARKER-FLOW-{chapter_num}-{line_idx}-END");
+                if is_list_line(line) {
+                    let (mark, body) = text::split_mark(line);
+                    let marked = mark_inline_code(body, &mut code_spans, &mut code_commands);
+                    markdown.push_str(&format!("{mark}{flow_marker}{marked}"));
+                } else {
+                    let marked = mark_inline_code(line, &mut code_spans, &mut code_commands);
+                    markdown.push_str(&format!("{flow_marker}{marked}"));
+                }
                 commands.extend([
-                    select(m),
-                    command("para.set", json!({"props": {"pageBreakBefore": true}})),
+                    select(&flow_marker),
+                    command("para.set", json!({"props": props})),
                     command("text.delete", json!({})),
                 ]);
             } else {
@@ -881,7 +929,7 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
             command("format.color", json!({"color": "2B47B5"})),
         ]);
     }
-    (markdown, commands, tables)
+    (markdown, commands, tables, headings)
 }
 
 struct CoverLayout {
@@ -1033,7 +1081,8 @@ fn figure_width(path: &Path) -> f64 {
     if w == 0 || h == 0 {
         return MAX_FIGURE_WIDTH;
     }
-    (MAX_FIGURE_HEIGHT * f64::from(w) / f64::from(h)).min(MAX_FIGURE_WIDTH)
+    let max_width = if w >= h.saturating_mul(4) { MAX_RIBBON_WIDTH } else { MAX_FIGURE_WIDTH };
+    (MAX_FIGURE_HEIGHT * f64::from(w) / f64::from(h)).min(max_width)
 }
 
 fn image_size(bytes: &[u8]) -> Option<(u32, u32)> {
@@ -1100,9 +1149,14 @@ fn mark_inline_code(line: &str, counter: &mut usize, commands: &mut Vec<Value>) 
         } else {
             *counter += 1;
             let marker = format!("MCODE{}Z", *counter);
+            let rendered_code = if code.chars().count() <= 32 {
+                code.replace(' ', "\u{00A0}").replace('-', "\u{2011}")
+            } else {
+                code.to_owned()
+            };
             out.push_str(&marker);
             out.push('`');
-            out.push_str(code);
+            out.push_str(&rendered_code);
             out.push('`');
             // JetBrains Mono carries ⌘⇧⌥⌃ at fixed 600-em width so pairs like ⇧⌘/⌥⌘ touch;
             // Inter sets those Mac symbol shortcuts cleanly without adding a fallback font.
@@ -1112,7 +1166,7 @@ fn mark_inline_code(line: &str, counter: &mut usize, commands: &mut Vec<Value>) 
                 "JetBrains Mono"
             };
             commands.extend([
-                json!({"command": "select.text", "params": {"text": format!("{marker}{code}")}}),
+                json!({"command": "select.text", "params": {"text": format!("{marker}{rendered_code}")}}),
                 json!({
                     "command": "format.set",
                     "params": {
@@ -1147,15 +1201,30 @@ fn push_styled_blocks(markdown: &mut String, commands: &mut Vec<Value>, blocks: 
     }
 }
 
-fn callout_style_for(line: &str) -> Option<&'static str> {
-    let rest = line.strip_prefix("> ")?;
-    if rest.starts_with("**Warning:") || rest.starts_with("**Aviso:") {
-        Some("QuoteWarning")
-    } else if rest.starts_with("**Tip:") || rest.starts_with("**Dica:") {
-        Some("QuoteTip")
-    } else {
-        None
+fn callout_parts(line: &str) -> Option<(&'static str, String)> {
+    if let Some(rest) = line.strip_prefix("> ") {
+        let style = if rest.starts_with("**Warning:") || rest.starts_with("**Aviso:") {
+            "QuoteWarning"
+        } else if rest.starts_with("**Tip:") || rest.starts_with("**Dica:") {
+            "QuoteTip"
+        } else {
+            "Quote"
+        };
+        return Some((style, rest.to_owned()));
     }
+    for (prefix, bold_prefix, style) in [
+        ("Warning: ", "**Warning:** ", "QuoteWarning"),
+        ("Aviso: ", "**Aviso:** ", "QuoteWarning"),
+        ("Tip: ", "**Tip:** ", "QuoteTip"),
+        ("Dica: ", "**Dica:** ", "QuoteTip"),
+        ("Note: ", "**Note:** ", "Quote"),
+        ("Nota: ", "**Nota:** ", "Quote"),
+    ] {
+        if let Some(rest) = line.strip_prefix(prefix) {
+            return Some((style, format!("{bold_prefix}{rest}")));
+        }
+    }
+    None
 }
 
 fn is_ordered_list_item(line: &str) -> bool {
@@ -1167,85 +1236,204 @@ fn is_list_line(line: &str) -> bool {
     line.starts_with("- ") || line.starts_with("* ") || is_ordered_list_item(line)
 }
 
-/// Identifies which heading, lead-in paragraph, or table row 0 gets `pageBreakBefore`
-/// to keep a deferred table from starting at a page foot with only `header + 1 row`.
-fn chapter_table_break_targets(
+fn is_plain_para_line(line: &str, in_references: bool) -> bool {
+    !line.trim().is_empty()
+        && !line.starts_with('#')
+        && !line.starts_with('|')
+        && !line.starts_with("```")
+        && callout_parts(line).is_none()
+        && text::figure(line).is_none()
+        && !is_list_line(line)
+        && !(in_references && line.starts_with('['))
+}
+
+#[derive(Default)]
+struct FlowDirectives {
+    break_lines: HashSet<usize>,
+    break_table_row0: HashSet<usize>,
+    keep_next_lines: HashSet<usize>,
+    keep_lines_lines: HashSet<usize>,
+    heading_count: usize,
+}
+
+fn para_flow_props(break_before: bool, keep_next: bool, keep_lines: bool) -> Option<Value> {
+    if !break_before && !keep_next && !keep_lines {
+        return None;
+    }
+    let mut map = serde_json::Map::new();
+    if break_before {
+        map.insert("pageBreakBefore".into(), json!(true));
+    }
+    if keep_next {
+        map.insert("keepNext".into(), json!(true));
+    }
+    if keep_lines {
+        map.insert("keepLines".into(), json!(true));
+    }
+    Some(Value::Object(map))
+}
+
+/// Computes per-line flow directives (`pageBreakBefore` for deferred tables/headings, `keepNext` on
+/// lead-ins and initial list items, and `keepLines`/`keepNext` on short post-heading intros).
+fn chapter_flow_directives(
     chapter_text: &str,
     references_heading: &str,
     starting_table_num: usize,
+    starting_heading_num: usize,
     deferred_tables: &BTreeSet<usize>,
-) -> (HashSet<usize>, HashSet<usize>) {
-    let mut break_lines = HashSet::new();
-    let mut break_table_row0 = HashSet::new();
-    if deferred_tables.is_empty() {
-        return (break_lines, break_table_row0);
-    }
-    let mut table_num = starting_table_num;
+    deferred_headings: &BTreeSet<usize>,
+) -> FlowDirectives {
+    let mut flow = FlowDirectives::default();
+    let lines: Vec<&str> = chapter_text.lines().collect();
+    let mut fence_flags = vec![false; lines.len()];
     let mut in_fence = false;
+    for (idx, line) in lines.iter().enumerate() {
+        if line.trim_start().starts_with("```") {
+            in_fence = !in_fence;
+            fence_flags[idx] = true;
+        } else {
+            fence_flags[idx] = in_fence;
+        }
+    }
+
+    let mut table_num = starting_table_num;
+    let mut heading_num = starting_heading_num;
     let mut in_table = false;
     let mut in_references = false;
     let mut last_heading: Option<usize> = None;
     let mut paras_since_heading = 0usize;
+    let mut first_para_est = usize::MAX;
     let mut last_plain_para: Option<usize> = None;
+    let mut prev_was_list = false;
 
-    for (line_idx, line) in chapter_text.lines().enumerate() {
-        if line.trim_start().starts_with("```") {
-            in_fence = !in_fence;
+    for (line_idx, &line) in lines.iter().enumerate() {
+        if fence_flags[line_idx] {
             in_table = false;
             last_heading = None;
             last_plain_para = None;
-        } else if in_fence || line.trim().is_empty() {
-            if !in_fence {
-                in_table = false;
-            }
-        } else if line.starts_with("# ") {
+            prev_was_list = false;
+            continue;
+        }
+        if line.trim().is_empty() {
+            in_table = false;
+            continue;
+        }
+        if line.starts_with("# ") {
             in_references = false;
             in_table = false;
             last_heading = None;
+            first_para_est = usize::MAX;
             last_plain_para = None;
+            prev_was_list = false;
         } else if let Some(rest) = line.strip_prefix("## ") {
             in_references = rest == references_heading;
+            heading_num += 1;
+            flow.heading_count += 1;
+            if deferred_headings.contains(&heading_num) {
+                flow.break_lines.insert(line_idx);
+            }
             in_table = false;
             last_heading = Some(line_idx);
             paras_since_heading = 0;
+            first_para_est = usize::MAX;
             last_plain_para = None;
+            prev_was_list = false;
         } else if line.starts_with("### ") {
+            heading_num += 1;
+            flow.heading_count += 1;
+            if deferred_headings.contains(&heading_num) {
+                flow.break_lines.insert(line_idx);
+            }
             in_table = false;
             last_heading = Some(line_idx);
             paras_since_heading = 0;
+            first_para_est = usize::MAX;
             last_plain_para = None;
+            prev_was_list = false;
         } else if line.starts_with('#') {
             in_table = false;
             last_heading = None;
+            first_para_est = usize::MAX;
             last_plain_para = None;
+            prev_was_list = false;
         } else if line.starts_with('|') {
             if !in_table {
                 table_num += 1;
                 if deferred_tables.contains(&table_num) {
-                    if let Some(heading_line) = last_heading.filter(|_| paras_since_heading <= 1) {
-                        break_lines.insert(heading_line);
+                    if let Some(heading_line) = last_heading.filter(|_| paras_since_heading <= 1 || (paras_since_heading == 2 && first_para_est <= 4))
+                    {
+                        flow.break_lines.insert(heading_line);
                     } else if let Some(para_line) = last_plain_para {
-                        break_lines.insert(para_line);
+                        flow.break_lines.insert(para_line);
                     } else {
-                        break_table_row0.insert(table_num);
+                        flow.break_table_row0.insert(table_num);
                     }
                 }
                 last_heading = None;
                 last_plain_para = None;
             }
             in_table = true;
-        } else if line.starts_with("> ") || text::figure(line).is_some() || is_list_line(line) || (in_references && line.starts_with('[')) {
+            prev_was_list = false;
+        } else if is_list_line(line) {
             in_table = false;
             paras_since_heading += 1;
             last_heading = None;
             last_plain_para = None;
-        } else {
+            let next_non_empty = lines
+                .iter()
+                .enumerate()
+                .skip(line_idx + 1)
+                .find(|&(j, l)| !fence_flags[j] && !l.trim().is_empty())
+                .map(|(_, l)| *l);
+            let est = estimate_wrapped_lines(&text::visible(line), 10.5, COVER_TEXT_WIDTH_PT);
+            if (!prev_was_list && next_non_empty.is_some_and(is_list_line))
+                || (line.trim_end().ends_with(':') && next_non_empty.is_some_and(|n| !n.starts_with('#')))
+                || (paras_since_heading <= 3 && est <= 2 && next_non_empty.is_some_and(|n| !n.starts_with("# ")))
+            {
+                flow.keep_next_lines.insert(line_idx);
+            }
+            prev_was_list = true;
+        } else if !is_plain_para_line(line, in_references) {
             in_table = false;
             paras_since_heading += 1;
+            last_heading = None;
+            last_plain_para = None;
+            prev_was_list = false;
+        } else {
+            in_table = false;
+            prev_was_list = false;
+            paras_since_heading += 1;
+            let est_lines = estimate_wrapped_lines(&text::visible(line), 10.5, COVER_TEXT_WIDTH_PT);
+            if paras_since_heading == 1 {
+                first_para_est = est_lines;
+            }
+            let next_block = lines
+                .iter()
+                .enumerate()
+                .skip(line_idx + 1)
+                .find(|&(j, l)| !fence_flags[j] && !l.trim().is_empty())
+                .map(|(_, l)| *l);
+            if let Some(next_line) = next_block {
+                if is_list_line(next_line) || next_line.starts_with('|') || text::figure(next_line).is_some() {
+                    flow.keep_next_lines.insert(line_idx);
+                }
+                if last_heading.is_some() && !in_references && !next_line.starts_with("# ") {
+                    if paras_since_heading == 1 {
+                        if est_lines <= 6 {
+                            flow.keep_lines_lines.insert(line_idx);
+                        }
+                        if est_lines <= 4 {
+                            flow.keep_next_lines.insert(line_idx);
+                        }
+                    } else if paras_since_heading == 2 && first_para_est <= 2 && est_lines <= 5 {
+                        flow.keep_lines_lines.insert(line_idx);
+                    }
+                }
+            }
             last_plain_para = Some(line_idx);
         }
     }
-    (break_lines, break_table_row0)
+    flow
 }
 
 fn is_pdf_delim(b: u8) -> bool {
@@ -1434,12 +1622,56 @@ fn first_page_of(oid: u32, objects: &HashMap<u32, String>, page_num_by_id: &Hash
     None
 }
 
-fn walk_struct_tables(
+fn mcid_count_of(oid: u32, objects: &HashMap<u32, String>, depth: usize) -> usize {
+    if depth > 16 {
+        return 0;
+    }
+    let Some(dict) = objects.get(&oid) else {
+        return 0;
+    };
+    let Some(after_k) = find_pdf_key(dict, "/K") else {
+        return 0;
+    };
+    let rest = dict[after_k..].trim_start();
+    if let Some(inside) = rest.strip_prefix('[').and_then(|s| s.split(']').next()) {
+        let refs = parse_pdf_refs(inside);
+        if !refs.is_empty() {
+            return refs.into_iter().map(|c| mcid_count_of(c, objects, depth + 1)).sum();
+        }
+        return inside.split_whitespace().filter(|tok| tok.chars().all(|c| c.is_ascii_digit())).count();
+    }
+    let refs = parse_pdf_refs(rest);
+    if let Some(&child) = refs.first() {
+        mcid_count_of(child, objects, depth + 1)
+    } else if rest.split_whitespace().next().is_some_and(|t| t.chars().all(|c| c.is_ascii_digit())) {
+        1
+    } else {
+        0
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum StructKind {
+    Chapter,
+    Heading,
+    Table,
+    Figure,
+    Body,
+}
+
+struct StructItem {
+    kind: StructKind,
+    page: Option<usize>,
+    mcids: usize,
+}
+
+fn walk_struct_layout(
     oid: u32,
     objects: &HashMap<u32, String>,
     page_num_by_id: &HashMap<u32, usize>,
     visited: &mut HashSet<u32>,
-    out: &mut Vec<Vec<usize>>,
+    tables: &mut Vec<Vec<usize>>,
+    items: &mut Vec<StructItem>,
 ) {
     if !visited.insert(oid) {
         return;
@@ -1452,22 +1684,63 @@ fn walk_struct_tables(
             .into_iter()
             .filter_map(|tr| first_page_of(tr, objects, page_num_by_id, 0))
             .collect();
-        out.push(row_pages);
+        let page = row_pages.first().copied();
+        tables.push(row_pages);
+        items.push(StructItem {
+            kind: StructKind::Table,
+            page,
+            mcids: 0,
+        });
+        return;
+    }
+    if has_pdf_name(dict, "/S", "/H1") {
+        items.push(StructItem {
+            kind: StructKind::Chapter,
+            page: first_page_of(oid, objects, page_num_by_id, 0),
+            mcids: 1,
+        });
+        return;
+    }
+    if has_pdf_name(dict, "/S", "/H2") || has_pdf_name(dict, "/S", "/H3") {
+        items.push(StructItem {
+            kind: StructKind::Heading,
+            page: first_page_of(oid, objects, page_num_by_id, 0),
+            mcids: 1,
+        });
+        return;
+    }
+    if has_pdf_name(dict, "/S", "/Figure") {
+        items.push(StructItem {
+            kind: StructKind::Figure,
+            page: first_page_of(oid, objects, page_num_by_id, 0),
+            mcids: 1,
+        });
+        return;
+    }
+    if has_pdf_name(dict, "/S", "/P") || has_pdf_name(dict, "/S", "/L") || has_pdf_name(dict, "/S", "/BlockQuote") {
+        items.push(StructItem {
+            kind: StructKind::Body,
+            page: first_page_of(oid, objects, page_num_by_id, 0),
+            mcids: mcid_count_of(oid, objects, 0),
+        });
         return;
     }
     for child in extract_array_or_single_refs(dict, "/K") {
-        walk_struct_tables(child, objects, page_num_by_id, visited, out);
+        walk_struct_layout(child, objects, page_num_by_id, visited, tables, items);
     }
 }
 
 #[derive(Debug)]
 struct PdfTableAudit {
     table_count: usize,
+    heading_count: usize,
     short_starts: Vec<usize>,
+    short_headings: Vec<usize>,
 }
 
-/// Inspects a tagged PDF's `/StructTreeRoot` and returns the total `/S/Table` count alongside
-/// 1-based indices of multi-page tables whose first page holds at most `header + 1 row`.
+/// Inspects a tagged PDF's `/StructTreeRoot` and returns total `/S/Table` and `/S/H2`+`/S/H3` counts,
+/// 1-based indices of multi-page tables whose first page holds `<= header + 1 row`, and 1-based
+/// indices of headings stranded at a page foot with `<= 3` MCIDs before continuing on the next page.
 fn audit_pdf_tables(pdf: &[u8]) -> Result<PdfTableAudit, String> {
     let objects = parse_pdf_objects(pdf);
     if objects.values().any(|d| has_pdf_name(d, "/Type", "/ObjStm")) {
@@ -1490,7 +1763,8 @@ fn audit_pdf_tables(pdf: &[u8]) -> Result<PdfTableAudit, String> {
     }
     let page_num_by_id: HashMap<u32, usize> = page_ids.into_iter().enumerate().map(|(idx, id)| (id, idx + 1)).collect();
     let mut tables = Vec::new();
-    walk_struct_tables(struct_root, &objects, &page_num_by_id, &mut HashSet::new(), &mut tables);
+    let mut items = Vec::new();
+    walk_struct_layout(struct_root, &objects, &page_num_by_id, &mut HashSet::new(), &mut tables, &mut items);
     let mut short_starts = Vec::new();
     for (idx, row_pages) in tables.iter().enumerate() {
         let Some(&first) = row_pages.first() else {
@@ -1502,18 +1776,51 @@ fn audit_pdf_tables(pdf: &[u8]) -> Result<PdfTableAudit, String> {
             short_starts.push(idx + 1);
         }
     }
+    let mut heading_count = 0usize;
+    let mut short_headings = Vec::new();
+    for (i, item) in items.iter().enumerate() {
+        if item.kind != StructKind::Heading {
+            continue;
+        }
+        heading_count += 1;
+        let Some(h_pg) = item.page else { continue };
+        let mut same_page_mcids = 0usize;
+        let mut visual_block_on_page = false;
+        let mut next_after_page = None;
+        for nxt in &items[i + 1..] {
+            if nxt.page == Some(h_pg) {
+                match nxt.kind {
+                    StructKind::Body => same_page_mcids += nxt.mcids,
+                    StructKind::Table | StructKind::Figure | StructKind::Heading | StructKind::Chapter => {
+                        visual_block_on_page = true;
+                        break;
+                    }
+                }
+            } else {
+                next_after_page = Some(nxt.kind);
+                break;
+            }
+        }
+        if !visual_block_on_page && same_page_mcids <= 3 && matches!(next_after_page, Some(kind) if kind != StructKind::Chapter) {
+            short_headings.push(heading_count);
+        }
+    }
     Ok(PdfTableAudit {
         table_count: tables.len(),
+        heading_count,
         short_starts,
+        short_headings,
     })
 }
 
-/// Validates PDF-to-Markdown table alignment and advances `deferred_tables`; returns `Ok(true)` once converged.
+/// Validates PDF-to-Markdown table/heading alignment and advances deferral sets; returns `Ok(true)` once converged.
 fn next_deferral_step(
     edition_name: &str,
     expected_tables: usize,
+    expected_headings: usize,
     audit: &PdfTableAudit,
     deferred_tables: &mut BTreeSet<usize>,
+    deferred_headings: &mut BTreeSet<usize>,
 ) -> Result<bool, String> {
     if audit.table_count != expected_tables {
         return Err(format!(
@@ -1521,14 +1828,21 @@ fn next_deferral_step(
             audit.table_count
         ));
     }
-    if audit.short_starts.is_empty() {
+    if expected_headings > 0 && audit.heading_count != expected_headings {
+        return Err(format!(
+            "{edition_name}: expected {expected_headings} PDF H2/H3 headings in /StructTreeRoot, found {}",
+            audit.heading_count
+        ));
+    }
+    if audit.short_starts.is_empty() && audit.short_headings.is_empty() {
         return Ok(true);
     }
-    let added = audit.short_starts.iter().filter(|t| deferred_tables.insert(**t)).count();
-    if added == 0 {
+    let added_tables = audit.short_starts.iter().filter(|t| deferred_tables.insert(**t)).count();
+    let added_headings = audit.short_headings.iter().filter(|h| deferred_headings.insert(**h)).count();
+    if added_tables + added_headings == 0 {
         return Err(format!(
-            "{edition_name}: table deferral stalled on already-deferred short-start tables {:?}",
-            audit.short_starts
+            "{edition_name}: layout deferral stalled on short-start tables {:?} and short headings {:?}",
+            audit.short_starts, audit.short_headings
         ));
     }
     Ok(false)
@@ -1550,7 +1864,7 @@ pub fn forbid_missing_notices(edition: &Edition, wordcraft: &WordCraft, docx: &P
 
 /// Fails unless every piece of the sources is in the built book, in order, and no marker is left.
 fn nothing_lost(edition: &Edition, built: &str) -> Result<(), String> {
-    let built = text::one_spaced(built);
+    let built = text::one_spaced(&built.replace('\u{2011}', "-"));
     if let Some(at) = built.find("MARKER-") {
         return Err(format!(
             "{}: a marker was left in the book: {}",
@@ -1643,13 +1957,26 @@ mod tests {
             .nth(1)
             .and_then(|rest| rest.split("</pkg:part>").next())
             .unwrap();
-        for style_id in ["Normal", "Title", "Heading1", "Heading2", "Heading3"] {
-            let block = styles_xml
+        let style_block = |style_id: &str| {
+            styles_xml
                 .split(&format!("w:styleId=\"{style_id}\""))
                 .nth(1)
                 .and_then(|rest| rest.split("</w:style>").next())
-                .unwrap();
+                .unwrap_or_else(|| panic!("missing style {style_id}"))
+        };
+        for style_id in ["Normal", "Title", "Heading1", "Heading2", "Heading3"] {
+            let block = style_block(style_id);
             assert!(block.contains("w:ascii=\"Inter\""), "{style_id} must pin Inter: {block}");
+        }
+        assert!(style_block("Normal").contains("<w:widowControl/>"), "Normal must enable widowControl");
+        for style_id in ["Heading1", "Heading2", "Heading3", "FrontHeading", "FrontSubheading"] {
+            let block = style_block(style_id);
+            assert!(block.contains("<w:keepNext/>"), "{style_id} must enable keepNext: {block}");
+            assert!(block.contains("<w:keepLines/>"), "{style_id} must enable keepLines: {block}");
+        }
+        for style_id in ["Quote", "QuoteTip", "QuoteWarning", "FrontBox", "CatalogBox"] {
+            let block = style_block(style_id);
+            assert!(block.contains("<w:keepLines/>"), "{style_id} must enable keepLines: {block}");
         }
         let settings_xml = xml
             .split("pkg:name=\"/word/settings.xml\"")
@@ -1744,8 +2071,9 @@ mod tests {
             .push_str("\n> **Warning:** Keep a copy.\n\n> **Tip:** Press Ctrl+S.\n");
         let (markdown, commands) = script(&edition);
         assert!(markdown.contains("# MARKER-CH-1-END1. First chapter"));
-        assert!(markdown.contains("> MARKER-CALLOUT-1-END **Warning:** Keep a copy."));
-        assert!(markdown.contains("> MARKER-CALLOUT-2-END **Tip:** Press Ctrl+S."));
+        assert!(markdown.contains("> MARKER-CALLOUT-1-END **Note:** A note"));
+        assert!(markdown.contains("> MARKER-CALLOUT-3-END **Warning:** Keep a copy."));
+        assert!(markdown.contains("> MARKER-CALLOUT-4-END **Tip:** Press Ctrl+S."));
         let has_cmd = |id: &str, needle: &str| commands.iter().any(|c| c["command"] == id && c.to_string().contains(needle));
         assert!(has_cmd("format.color", "2B47B5"));
         assert!(has_cmd("styles.apply", "QuoteWarning"));
@@ -1839,6 +2167,13 @@ mod tests {
         let mut mac_cmds = Vec::new();
         mark_inline_code("Press `⇧⌘N` now.", &mut counter, &mut mac_cmds);
         assert_eq!(mac_cmds[1]["params"]["props"]["font"], "Inter");
+
+        let mut flow_cmds = Vec::new();
+        let chip_line = "Use `Ctrl+Shift-P` or `Save As Dialog` instead of `very-long-command-or-menu-path-that-wraps`.";
+        let chip_marked = mark_inline_code(chip_line, &mut counter, &mut flow_cmds);
+        assert!(chip_marked.contains("`Ctrl+Shift\u{2011}P`"), "{chip_marked}");
+        assert!(chip_marked.contains("`Save\u{00A0}As\u{00A0}Dialog`"), "{chip_marked}");
+        assert!(chip_marked.contains("`very-long-command-or-menu-path-that-wraps`"), "{chip_marked}");
     }
 
     #[test]
@@ -1871,6 +2206,14 @@ mod tests {
         fs::write(&tmp, &png).unwrap();
         assert!((figure_width(&tmp) - 225.0).abs() < 0.01);
         let _ = fs::remove_file(&tmp);
+
+        let mut ribbon = Vec::from(*b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0DIHDR");
+        ribbon.extend_from_slice(&1440u32.to_be_bytes());
+        ribbon.extend_from_slice(&120u32.to_be_bytes());
+        let ribbon_tmp = env::temp_dir().join(format!("wc-book-ribbon-{}.png", std::process::id()));
+        fs::write(&ribbon_tmp, &ribbon).unwrap();
+        assert!((figure_width(&ribbon_tmp) - 463.0).abs() < 0.01);
+        let _ = fs::remove_file(&ribbon_tmp);
     }
 
     #[test]
@@ -2022,22 +2365,29 @@ endobj
 
     #[test]
     fn next_deferral_step_errors_on_count_mismatch_and_stalled_tables() {
-        let mut deferred = BTreeSet::new();
+        let mut deferred_tables = BTreeSet::new();
+        let mut deferred_headings = BTreeSet::new();
         let mismatch = PdfTableAudit {
             table_count: 3,
+            heading_count: 1,
             short_starts: vec![],
+            short_headings: vec![],
         };
-        assert!(next_deferral_step("book", 2, &mismatch, &mut deferred)
+        assert!(next_deferral_step("book", 2, 1, &mismatch, &mut deferred_tables, &mut deferred_headings)
             .unwrap_err()
             .contains("expected 2"));
 
         let first_hit = PdfTableAudit {
             table_count: 2,
+            heading_count: 1,
             short_starts: vec![2],
+            short_headings: vec![],
         };
-        assert!(!next_deferral_step("book", 2, &first_hit, &mut deferred).unwrap());
-        assert_eq!(deferred, BTreeSet::from([2]));
-        assert!(next_deferral_step("book", 2, &first_hit, &mut deferred).unwrap_err().contains("stalled"));
+        assert!(!next_deferral_step("book", 2, 1, &first_hit, &mut deferred_tables, &mut deferred_headings).unwrap());
+        assert_eq!(deferred_tables, BTreeSet::from([2]));
+        assert!(next_deferral_step("book", 2, 1, &first_hit, &mut deferred_tables, &mut deferred_headings)
+            .unwrap_err()
+            .contains("stalled"));
     }
 
     #[test]
@@ -2052,9 +2402,9 @@ endobj
 | 1 | 2 |
 ";
         let deferred = BTreeSet::from([1]);
-        let (break_lines, break_row0) = chapter_table_break_targets(md, "References", 0, &deferred);
-        assert!(break_lines.is_empty());
-        assert_eq!(break_row0, HashSet::from([1]));
+        let flow = chapter_flow_directives(md, "References", 0, 0, &deferred, &BTreeSet::new());
+        assert!(flow.break_lines.is_empty());
+        assert_eq!(flow.break_table_row0, HashSet::from([1]));
     }
 
     #[test]
@@ -2092,9 +2442,9 @@ Lead-in C:
 | 1 | 2 |
 ";
         let deferred = BTreeSet::from([1, 2, 3, 4]);
-        let (break_lines, break_row0) = chapter_table_break_targets(md, "References", 0, &deferred);
-        assert_eq!(break_lines, HashSet::from([3, 11, 19]));
-        assert_eq!(break_row0, HashSet::from([4]));
+        let flow = chapter_flow_directives(md, "References", 0, 0, &deferred, &BTreeSet::new());
+        assert_eq!(flow.break_lines, HashSet::from([3, 11, 19]));
+        assert_eq!(flow.break_table_row0, HashSet::from([4]));
     }
 
     #[test]
@@ -2105,7 +2455,7 @@ Lead-in C:
             .text
             .push_str("\n### Table heading\n\nLead-in line:\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n");
         let deferred = BTreeSet::from([2]);
-        let (markdown, commands, table_count) = script_with_deferred(&edition, &deferred);
+        let (markdown, commands, table_count, _) = script_with_deferred(&edition, &deferred, &BTreeSet::new());
         assert_eq!(table_count, 3);
         assert!(markdown.contains("### MARKER-PB-1-"));
         assert!(commands
@@ -2134,5 +2484,76 @@ Lead-in C:
         let lead_in = blocks.iter().find(|b| b["text"] == "Lead-in line:").unwrap();
         assert_ne!(lead_in["props"]["pageBreakBefore"], true, "lead-in should not also break: {lead_in}");
         let _ = fs::remove_dir_all(&dist);
+    }
+
+    #[test]
+    fn callout_parts_recognizes_quoted_and_unquoted_bilingual_callouts() {
+        assert_eq!(callout_parts("> **Tip:** Save."), Some(("QuoteTip", "**Tip:** Save.".into())));
+        assert_eq!(
+            callout_parts("> **Aviso:** Atenção."),
+            Some(("QuoteWarning", "**Aviso:** Atenção.".into()))
+        );
+        assert_eq!(callout_parts("> Just a quote."), Some(("Quote", "Just a quote.".into())));
+        assert_eq!(callout_parts("Tip: Use styles."), Some(("QuoteTip", "**Tip:** Use styles.".into())));
+        assert_eq!(callout_parts("Dica: Use estilos."), Some(("QuoteTip", "**Dica:** Use estilos.".into())));
+        assert_eq!(
+            callout_parts("Note: Read carefully."),
+            Some(("Quote", "**Note:** Read carefully.".into()))
+        );
+        assert_eq!(
+            callout_parts("Nota: Leia com atenção."),
+            Some(("Quote", "**Nota:** Leia com atenção.".into()))
+        );
+        assert_eq!(
+            callout_parts("Warning: Irreversible."),
+            Some(("QuoteWarning", "**Warning:** Irreversible.".into()))
+        );
+        assert_eq!(
+            callout_parts("Aviso: Irreversível."),
+            Some(("QuoteWarning", "**Aviso:** Irreversível.".into()))
+        );
+        assert_eq!(callout_parts("Normal paragraph."), None);
+    }
+
+    #[test]
+    fn chapter_flow_directives_protects_intros_lead_ins_and_lists() {
+        let md = "\
+# Chapter
+## Section
+Short intro line.
+
+- First item
+- Second item that ends with colon:
+- Third item
+
+Lead-in before figure:
+
+![Fig](figures/fig.png \"Figure alt\")
+
+Plain body line before table:
+
+| A | B |
+| - | - |
+| 1 | 2 |
+
+## Next
+Short table intro.
+
+| C | D |
+| - | - |
+| 3 | 4 |
+";
+        let deferred_tables = BTreeSet::from([1, 2]);
+        let flow = chapter_flow_directives(md, "References", 0, 0, &deferred_tables, &BTreeSet::new());
+        assert!(flow.keep_lines_lines.contains(&2));
+        assert!(flow.keep_next_lines.contains(&2));
+        assert!(flow.keep_next_lines.contains(&4));
+        assert!(flow.keep_next_lines.contains(&5));
+        assert!(flow.keep_next_lines.contains(&8));
+        assert!(flow.keep_next_lines.contains(&12));
+        assert!(flow.break_lines.contains(&12));
+        // Table 2 retreats pageBreakBefore to `## Next` (line 18) rather than breaking on its intro (line 19).
+        assert!(flow.break_lines.contains(&18));
+        assert!(!flow.break_lines.contains(&19));
     }
 }
