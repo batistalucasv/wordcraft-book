@@ -105,5 +105,13 @@ One row per figure and per text adapted from someone else.
 | `chapters/10-review/figures/pt-br/comments-pane.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 | `chapters/10-review/figures/pt-br/track-changes.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 | `chapters/10-review/figures/pt-br/compare-documents.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/11-view/figures/view-tab.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/11-view/figures/read-mode.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/11-view/figures/navigation-pane.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/11-view/figures/outlining-tab.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/11-view/figures/pt-br/view-tab.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/11-view/figures/pt-br/read-mode.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/11-view/figures/pt-br/navigation-pane.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/11-view/figures/pt-br/outlining-tab.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 
 ArtCraft, WordCraft and the names, logos and icons of the Craft Apps are trademarks of ArtCraft and are not covered by this book's licence.

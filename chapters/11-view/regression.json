@@ -17,7 +17,12 @@
     "2 11.6 Summary"
   ],
   "tables": [],
-  "figures": [],
+  "figures": [
+    "The WordCraft 0.21.0 window in the light theme with the View tab open showing Views, Immersive, Page Movement, Show, Zoom, Dark Mode, Window, Macros and Templates",
+    "A document open in Read Mode with the top reading bar displaying Column width, Text size, Line spacing, Page color and Navigation Pane, and three page columns",
+    "A document window with Ruler, Gridlines and the Navigation Pane enabled under View > Show, showing Headings, Pages and Results",
+    "A document in Outline view showing heading level markers, collapsed subheadings and the Outlining tab with Outline Tools"
+  ],
   "list_items": 39,
   "commands": {
     "outline.close": {
