@@ -30,7 +30,11 @@
     "8x2",
     "8x3"
   ],
-  "figures": [],
+  "figures": [
+    "The WordCraft 0.21.0 window in the light theme with the Draw tab open, the Pen tool selected and the Drawing Tools, Convert, Insert and Replay groups visible, over a page with ink strokes and a highlighted line of text",
+    "The WordCraft 0.21.0 window in the light theme with the Design tab open and the Themes menu showing the six theme names, over a document with a title, two headings and body text",
+    "The WordCraft 0.21.0 window in the light theme with the Design tab open and the Page Background group visible, over a page with a pale yellow color, a gray diagonal DRAFT watermark and a double blue border"
+  ],
   "list_items": 58,
   "commands": {
     "design.effects": {

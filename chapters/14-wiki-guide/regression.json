@@ -21,7 +21,10 @@
     "4x2",
     "10x3"
   ],
-  "figures": [],
+  "figures": [
+    "The WordCraft 0.21.0 window in the light theme showing File > New with built-in templates and a personal letterhead template listed under Personal",
+    "The WordCraft 0.21.0 window in the light theme with the Citations tab open showing Provider, Add/Edit Citation, Add/Edit Bibliography, Refresh and Document Preferences"
+  ],
   "list_items": 44,
   "commands": {
     "caret.pastCitation": {
