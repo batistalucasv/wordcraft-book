@@ -14,8 +14,18 @@ use std::{
     process::Command,
 };
 
-/// Points: the text width of an A4 page with the default margins.
+/// Points: A4 page and margin geometry used to anchor cover/back-cover footers without overflow.
+const PAGE_WIDTH_PT: f64 = 595.3;
+const PAGE_HEIGHT_PT: f64 = 841.9;
+const MARGIN_TOP_PT: f64 = 64.0;
+const MARGIN_BOTTOM_PT: f64 = 64.0;
+const MARGIN_LEFT_PT: f64 = 68.0;
+const MARGIN_RIGHT_PT: f64 = 64.0;
+const COVER_TEXT_WIDTH_PT: f64 = PAGE_WIDTH_PT - MARGIN_LEFT_PT - MARGIN_RIGHT_PT;
+const COVER_BODY_HEIGHT_PT: f64 = PAGE_HEIGHT_PT - MARGIN_TOP_PT - MARGIN_BOTTOM_PT;
+const COVER_TARGET_BOTTOM_PT: f64 = COVER_BODY_HEIGHT_PT - 14.0;
 const COVER_WIDTH: f64 = 450.0;
+const COVER_ART_FALLBACK_ASPECT: f64 = 756.0 / 1344.0;
 /// Maximum chapter figure box (points) so wide screenshots stay inside margins and tall figures stay with text.
 const MAX_FIGURE_WIDTH: f64 = 400.0;
 const MAX_FIGURE_HEIGHT: f64 = 225.0;
@@ -78,10 +88,18 @@ pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<Pa
 fn script(edition: &Edition) -> (String, Vec<Value>) {
     let select = |marker: &str| json!({"command": "select.text", "params": {"text": marker}});
     let command = |id: &str, params: Value| json!({"command": id, "params": params});
+    let cover_footer = edition.cover_footer();
+    let cover_geom = cover_layout(edition, &cover_footer);
+    let highlights = edition.labels.back_highlights();
+    let back_lines = edition.back_meta_lines();
+    let back_meta_before = back_meta_space_before(edition, &highlights, &back_lines);
     let mut markdown = String::new();
     let mut commands = vec![
         command("file.properties", json!({"title": edition.title, "subject": edition.subtitle})),
-        command("layout.margins", json!({"top": 64.0, "bottom": 64.0, "left": 68.0, "right": 64.0})),
+        command(
+            "layout.margins",
+            json!({"top": MARGIN_TOP_PT, "bottom": MARGIN_BOTTOM_PT, "left": MARGIN_LEFT_PT, "right": MARGIN_RIGHT_PT}),
+        ),
         command("layout.hyphenation", json!({"value": true})),
         command(
             "styles.modify",
@@ -96,13 +114,22 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             json!({
                 "name": "WordCraftBookTable",
                 "para": {"align": "left"},
-                "wholeTable": {"borders": {"edges": "all", "style": "single", "width": 0.5, "color": "E1E1E1"}},
+                "wholeTable": {
+                    "borders": [
+                        {"edges": "all", "style": "single", "width": 0.5, "color": "#E1E1E1"},
+                        {"edges": "outside", "style": "single", "width": 0.75, "color": "#E1E1E1"}
+                    ]
+                },
                 "headerRow": {
                     "fill": "3B5BDB",
                     "color": "FFFFFF",
                     "bold": true,
-                    "borders": {"edges": "all", "style": "single", "width": 0.5, "color": "3B5BDB"}
+                    "borders": [
+                        {"edges": "all", "style": "single", "width": 0.5, "color": "3B5BDB"},
+                        {"edges": "bottom", "style": "single", "width": 1.25, "color": "2B47B5"}
+                    ]
                 },
+                // `#EEF2FC` keeps `#DDE3F8` inline code pills legible on odd rows while staying on the `#3B5BDB` ramp.
                 "band1Horz": {"fill": "EEF2FC"},
                 "band2Horz": {"fill": "FFFFFF"},
                 "firstColumn": {"bold": true}
@@ -136,8 +163,8 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 "para": {
                     "align": "left",
                     "spaceBefore": 0.0,
-                    "spaceAfter": 24.0,
-                    "borders": {"bottom": {"style": "single", "width": 2.25, "color": "#2B47B5", "space": 14.0}}
+                    "spaceAfter": cover_geom.subtitle_after,
+                    "borders": {"bottom": {"style": "single", "width": 2.25, "color": "#2B47B5", "space": 12.0}}
                 }
             }),
         ),
@@ -149,7 +176,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 "chr": {"font": "Inter", "size": 10.0, "bold": true, "caps": true, "spacing": 2.5, "color": "#2B47B5"},
                 "para": {
                     "align": "left",
-                    "spaceBefore": if edition.cover.is_some() { 28.0 } else { 56.0 },
+                    "spaceBefore": cover_geom.eyebrow_before,
                     "spaceAfter": 10.0,
                     "borders": {"top": {"style": "single", "width": 4.5, "color": "#3B5BDB", "space": 16.0}}
                 }
@@ -162,8 +189,8 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 "style": "CoverArt",
                 "para": {
                     "align": "center",
-                    "spaceBefore": 12.0,
-                    "spaceAfter": 12.0,
+                    "spaceBefore": 10.0,
+                    "spaceAfter": 10.0,
                     "borders": {
                         "top": {"style": "single", "width": 0.75, "color": "#E1E1E1", "space": 4.0},
                         "bottom": {"style": "single", "width": 0.75, "color": "#E1E1E1", "space": 4.0},
@@ -178,11 +205,12 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "CoverCredit",
-                "chr": {"font": "Inter", "size": 9.5, "color": "#4D4D4D"},
+                "chr": {"font": "Inter", "size": 9.0, "color": "#4D4D4D"},
                 "para": {
                     "align": "left",
-                    "spaceBefore": if edition.cover.is_some() { 96.0 } else { 300.0 },
+                    "spaceBefore": cover_geom.credit_before,
                     "spaceAfter": 0.0,
+                    "lineSpacing": {"rule": "multiple", "value": 1.25},
                     "borders": {"top": {"style": "single", "width": 0.75, "color": "#E1E1E1", "space": 10.0}}
                 }
             }),
@@ -431,7 +459,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             json!({
                 "style": "BackBlurb",
                 "chr": {"font": "Inter", "size": 10.5, "color": "#242424"},
-                "para": {"align": "left", "spaceBefore": 8.0, "spaceAfter": 14.0, "lineSpacing": {"rule": "multiple", "value": 1.35}}
+                "para": {"align": "left", "spaceBefore": 12.0, "spaceAfter": 16.0, "lineSpacing": {"rule": "multiple", "value": 1.4}}
             }),
         ),
         command("styles.create", json!({"name": "BackSection", "basedOn": "FrontSubheading"})),
@@ -440,7 +468,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             json!({
                 "style": "BackSection",
                 "chr": {"font": "Inter", "size": 11.5, "bold": true, "color": "#2B47B5"},
-                "para": {"align": "left", "spaceBefore": 10.0, "spaceAfter": 6.0}
+                "para": {"align": "left", "spaceBefore": 14.0, "spaceAfter": 8.0}
             }),
         ),
         command("styles.create", json!({"name": "BackHighlight", "basedOn": "FrontBody"})),
@@ -449,7 +477,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             json!({
                 "style": "BackHighlight",
                 "chr": {"font": "Inter", "size": 10.0, "color": "#242424"},
-                "para": {"align": "left", "indentLeft": 10.0, "spaceBefore": 0.0, "spaceAfter": 5.0, "lineSpacing": {"rule": "multiple", "value": 1.25}}
+                "para": {"align": "left", "indentLeft": 10.0, "spaceBefore": 0.0, "spaceAfter": 7.0, "lineSpacing": {"rule": "multiple", "value": 1.3}}
             }),
         ),
         command("styles.create", json!({"name": "BackMeta", "basedOn": "FrontBox"})),
@@ -458,7 +486,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             json!({
                 "style": "BackMeta",
                 "chr": {"font": "Inter", "size": 9.0, "color": "#4D4D4D"},
-                "para": {"align": "left", "spaceBefore": 24.0, "spaceAfter": 0.0}
+                "para": {"align": "left", "spaceBefore": back_meta_before, "spaceAfter": 0.0}
             }),
         ),
         command("styles.create", json!({"name": "ReferenceItem", "basedOn": "Normal"})),
@@ -496,7 +524,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 "insert.picture",
                 json!({
                     "path": cover,
-                    "width": COVER_WIDTH,
+                    "width": cover_geom.art_width,
                     "alt": "Stylized WordCraft cover illustration featuring a dog-eared cream document page, pen, layered sheets, and ruler marks on a cobalt-blue editorial frame"
                 }),
             ),
@@ -524,7 +552,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
     let mut figure_bookmarks: Vec<(usize, String)> = Vec::new();
     let mut code_commands: Vec<Value> = Vec::new();
 
-    let mut verso_blocks: Vec<(&str, &str, &str)> = vec![("MARKER-CREDIT", &edition.credit, "CoverCredit")];
+    let mut verso_blocks: Vec<(&str, &str, &str)> = vec![("MARKER-CREDIT", &cover_footer, "CoverCredit")];
     push_styled_blocks(&mut markdown, &mut commands, &verso_blocks);
     verso_blocks.clear();
 
@@ -693,6 +721,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                     command("table.selectRow", json!({})),
                     command("format.color", json!({"color": "FFFFFF"})),
                     command("table.selectTable", json!({})),
+                    command("table.cellMargins", json!({"top": 4.5, "left": 6.5, "bottom": 4.5, "right": 6.5})),
                     command("table.properties", json!({"allowBreak": false})),
                     command("para.set", json!({"props": {"align": "left"}})),
                 ]);
@@ -707,16 +736,6 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         markdown.push('\n');
     }
     commands.extend(code_commands);
-    let highlights = edition.labels.back_highlights();
-    let mut back_lines = Vec::new();
-    if !edition.publication.organizer.is_empty() {
-        back_lines.push(format!("{}: {}", edition.labels.organizer_label, edition.publication.organizer));
-    }
-    back_lines.push(edition.edition_line());
-    for (label, url) in edition.link_entries() {
-        back_lines.push(format!("{label}: {url}"));
-    }
-    back_lines.push(edition.credit.clone());
     let back_meta = format!("{}MARKER-BC-TAIL", back_lines.join("\n"));
     markdown.push_str("MARKER-BACK-BREAK\n\n");
     commands.extend([
@@ -803,6 +822,145 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         ]);
     }
     (markdown, commands)
+}
+
+struct CoverLayout {
+    eyebrow_before: f64,
+    subtitle_after: f64,
+    art_width: f64,
+    credit_before: f64,
+}
+
+/// Conservative line-wrap count for `font_pt` Inter text inside `width_pt`.
+fn estimate_wrapped_lines(text: &str, font_pt: f64, width_pt: f64) -> usize {
+    let char_width = |ch: char| -> f64 {
+        let factor = match ch {
+            'i' | 'l' | 'I' | 'j' | 'f' | 'r' | 't' | '!' | '.' | ',' | ':' | ';' | '|' | ' ' => 0.36,
+            'm' | 'w' | 'M' | 'W' | '—' | '@' => 0.90,
+            c if c.is_uppercase() => 0.72,
+            _ => 0.58,
+        };
+        factor * font_pt * 1.06
+    };
+    let space_w = char_width(' ');
+    text.split('\n')
+        .map(|para| {
+            let trimmed = para.trim();
+            if trimmed.is_empty() {
+                return 1;
+            }
+            let mut lines = 1usize;
+            let mut line_w = 0.0f64;
+            for word in trimmed.split_whitespace() {
+                let word_w: f64 = word.chars().map(&char_width).sum();
+                if line_w == 0.0 {
+                    if word_w > width_pt {
+                        lines += ((word_w / width_pt).ceil() as usize).saturating_sub(1);
+                        line_w = word_w % width_pt;
+                        if line_w == 0.0 {
+                            line_w = width_pt;
+                        }
+                    } else {
+                        line_w = word_w;
+                    }
+                } else if line_w + space_w + word_w <= width_pt {
+                    line_w += space_w + word_w;
+                } else {
+                    lines += 1;
+                    if word_w > width_pt {
+                        lines += ((word_w / width_pt).ceil() as usize).saturating_sub(1);
+                        line_w = word_w % width_pt;
+                        if line_w == 0.0 {
+                            line_w = width_pt;
+                        }
+                    } else {
+                        line_w = word_w;
+                    }
+                }
+            }
+            lines
+        })
+        .sum::<usize>()
+        .max(1)
+}
+
+fn cover_art_aspect(cover: &Path) -> f64 {
+    let Ok(bytes) = fs::read(cover) else {
+        return COVER_ART_FALLBACK_ASPECT;
+    };
+    let Some((w, h)) = image_size(&bytes) else {
+        return COVER_ART_FALLBACK_ASPECT;
+    };
+    if w == 0 || h == 0 {
+        return COVER_ART_FALLBACK_ASPECT;
+    }
+    f64::from(h) / f64::from(w)
+}
+
+/// Computes cover spacing and (under long titles/subtitles) artwork width so `CoverCredit`
+/// anchors near the bottom of page 1 without ever overflowing onto page 2.
+fn cover_layout(edition: &Edition, cover_footer: &str) -> CoverLayout {
+    let title_lines = estimate_wrapped_lines(&edition.title, 34.0, COVER_TEXT_WIDTH_PT) as f64;
+    let subtitle_lines = estimate_wrapped_lines(&edition.subtitle, 14.0, COVER_TEXT_WIDTH_PT) as f64;
+    let credit_lines = estimate_wrapped_lines(cover_footer, 9.0, COVER_TEXT_WIDTH_PT) as f64;
+    let compressed = title_lines > 1.0 || subtitle_lines > 1.0;
+
+    let eyebrow_before = if compressed {
+        14.0
+    } else if edition.cover.is_some() {
+        24.0
+    } else {
+        48.0
+    };
+    let subtitle_after = if compressed { 12.0 } else { 20.0 };
+
+    let eyebrow_h = eyebrow_before + 42.6;
+    let title_h = 8.0 + title_lines * 39.5 + 10.0;
+    let subtitle_h = subtitle_lines * 18.0 + subtitle_after + 14.25;
+    let used_above = eyebrow_h + title_h + subtitle_h;
+    let credit_h = 11.0 + credit_lines * 12.5;
+
+    let (art_width, art_h) = if let Some(cover) = &edition.cover {
+        let aspect = cover_art_aspect(cover);
+        let overhead = 38.0;
+        let max_art_img_h = (COVER_TARGET_BOTTOM_PT - used_above - credit_h - 14.0 - overhead).max(80.0 * aspect);
+        let art_w = (max_art_img_h / aspect).clamp(80.0, COVER_WIDTH);
+        (art_w, art_w * aspect + overhead)
+    } else {
+        (0.0, 0.0)
+    };
+
+    let credit_before = (COVER_TARGET_BOTTOM_PT - used_above - art_h - credit_h).max(12.0);
+    CoverLayout {
+        eyebrow_before,
+        subtitle_after,
+        art_width,
+        credit_before,
+    }
+}
+
+/// Anchors `BackMeta` toward the lower half/foot of the back cover without creating a second page.
+fn back_meta_space_before(edition: &Edition, highlights: &[&str; 4], back_lines: &[String]) -> f64 {
+    let title_lines = estimate_wrapped_lines(&edition.title, 26.0, COVER_TEXT_WIDTH_PT) as f64;
+    let subtitle_lines = estimate_wrapped_lines(&edition.subtitle, 12.5, COVER_TEXT_WIDTH_PT) as f64;
+    let blurb_lines = estimate_wrapped_lines(&edition.labels.back_blurb, 10.5, COVER_TEXT_WIDTH_PT) as f64;
+    let hl_h: f64 = highlights
+        .iter()
+        .map(|h| estimate_wrapped_lines(h, 10.0, COVER_TEXT_WIDTH_PT - 10.0) as f64 * 14.0 + 7.0)
+        .sum();
+    let meta_lines: f64 = back_lines
+        .iter()
+        .map(|l| estimate_wrapped_lines(l, 9.0, COVER_TEXT_WIDTH_PT - 28.0) as f64)
+        .sum();
+
+    let eyebrow_h = 28.0 + 14.0 + 4.5 + 12.1 + 8.0;
+    let title_h = 4.0 + title_lines * 31.0 + 6.0;
+    let subtitle_h = subtitle_lines * 16.5 + 16.0 + 12.0;
+    let blurb_h = 12.0 + blurb_lines * 16.0 + 16.0;
+    let section_h = 14.0 + 15.0 + 8.0;
+    let used_above = eyebrow_h + title_h + subtitle_h + blurb_h + section_h + hl_h;
+    let meta_h = 24.0 + meta_lines * 12.0;
+    (COVER_TARGET_BOTTOM_PT - used_above - meta_h).max(24.0)
 }
 
 fn figure_width(path: &Path) -> f64 {
@@ -1024,12 +1182,22 @@ mod tests {
             "List of Figures must not leave an empty TOCHeading paragraph"
         );
         assert!(blocks.iter().any(|b| b["style"] == "CoverEyebrow"));
-        assert!(blocks.iter().any(|b| b["style"] == "CoverCredit"));
+        assert!(blocks.iter().any(|b| {
+            b["style"] == "CoverCredit"
+                && b["text"]
+                    .as_str()
+                    .is_some_and(|t| t.contains(&edition.wordcraft_version) && t.contains(&edition.credit))
+        }));
         assert!(blocks.iter().any(|b| b["style"] == "FrontHeading"));
         assert!(blocks.iter().any(|b| b["style"] == "CatalogBox"));
         assert!(blocks.iter().any(|b| b["style"] == "BackEyebrow"));
         assert!(blocks.iter().any(|b| b["style"] == "BackTitle"));
-        assert!(blocks.iter().any(|b| b["style"] == "BackMeta"));
+        assert!(blocks.iter().any(|b| {
+            b["style"] == "BackMeta"
+                && b["text"]
+                    .as_str()
+                    .is_some_and(|t| t.contains(&edition.publication.authors) && t.contains(&edition.credit))
+        }));
 
         let flat_xml = dist.join("fixture.xml");
         wordcraft.run(&["convert", &docx.to_string_lossy(), &flat_xml.to_string_lossy()]).unwrap();
@@ -1069,6 +1237,7 @@ mod tests {
             .and_then(|rest| rest.split("</pkg:part>").next())
             .unwrap();
         assert!(doc_xml.contains("w:color w:val=\"FFFFFF\""), "table header rows must carry white text");
+        assert!(doc_xml.contains("<w:tblCellMar>"), "tables must carry explicit cell padding");
         let table_count = with("type", "table");
         let total_rows: usize = blocks
             .iter()
@@ -1146,7 +1315,9 @@ mod tests {
         assert!(has_cmd("styles.apply", "QuoteWarning"));
         assert!(has_cmd("styles.apply", "QuoteTip"));
         assert!(has_cmd("table.style", "WordCraftBookTable"));
+        assert!(has_cmd("table.cellMargins", "\"top\":4.5"));
         assert!(has_cmd("table.newStyle", "3B5BDB"));
+        assert!(has_cmd("table.newStyle", "E1E1E1"));
         assert!(has_cmd("table.properties", "\"headerRow\":true"));
         assert!(has_cmd("table.properties", "\"allowBreak\":false"));
         assert!(!commands.iter().any(|c| c["command"] == "table.repeatHeader"));
@@ -1169,6 +1340,48 @@ mod tests {
         assert!(commands
             .iter()
             .any(|c| c["command"] == "styles.apply" && c["params"]["style"] == "CoverArt"));
+    }
+
+    #[test]
+    fn cover_layout_anchors_credit_on_page_one_under_long_title_and_subtitle() {
+        let manifest = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let fixture = manifest.join("tests/fixture");
+        let book = Book::load(&fixture).unwrap();
+        let wordcraft = WordCraft::find(&book.config.wordcraft.version).unwrap();
+        let cover_asset = manifest.join("../assets/cover.png");
+        let mut base = Edition::english(&book).unwrap();
+        base.cover = cover_asset.exists().then_some(cover_asset.clone());
+        let base_layout = cover_layout(&base, &base.cover_footer());
+
+        let mut stress = Edition::english(&book).unwrap();
+        stress.cover = cover_asset.exists().then_some(cover_asset);
+        stress.title = "The Comprehensive WordCraft Reference Manual and Editorial Production Field Guide".into();
+        stress.subtitle = "An exhaustive step-by-step walkthrough covering every ribbon tab, typographic token, multi-section layout, mail merge rule, automation CLI script, and collaborative workflow".into();
+        let stress_layout = cover_layout(&stress, &stress.cover_footer());
+        assert!(
+            stress_layout.credit_before < base_layout.credit_before && stress_layout.credit_before >= 12.0,
+            "long title/subtitle must shrink CoverCredit spacing rather than overflow"
+        );
+        assert!(
+            stress_layout.art_width <= base_layout.art_width,
+            "cover art width must tighten if needed to keep credit on page 1"
+        );
+
+        let dist = env::temp_dir().join(format!("wordcraft-book-cover-stress-{}", std::process::id()));
+        build(&stress, &wordcraft, &dist).unwrap();
+        let pdf = dist.join(format!("{}.pdf", stress.file_name));
+        if let Ok(out) = Command::new("pdftotext").arg(&pdf).arg("-").output() {
+            if out.status.success() {
+                let text = String::from_utf8_lossy(&out.stdout);
+                let pages: Vec<&str> = text.split('\u{000c}').collect();
+                assert!(pages[0].contains(&stress.credit), "cover credit spilled off page 1:\n{}", pages[0]);
+                assert!(
+                    pages[1].contains(&stress.labels.authorship_heading),
+                    "expected Front Matter immediately on page 2, got:\n{}",
+                    pages[1]
+                );
+            }
+        }
     }
 
     #[test]
