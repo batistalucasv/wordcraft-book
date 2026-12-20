@@ -74,7 +74,7 @@ Craft Wiki outlines two ways to customize how new documents begin [@wiki-wordcra
 
 To skip the Start screen on launch and open straight into a blank document, clear **Show the Start screen when WordCraft starts** under **File** > **Options** > **General**. To launch straight from a personal template, create a desktop shortcut or macOS alias to the `.dotx` file (ensure your OS opens `.dotx` files with WordCraft) [@wiki-wordcraft].
 
-![The Save As page showing Save as Word Template and Personal templates](missing/wiki-templates.png "The WordCraft window showing File > New with a personal letterhead template listed under Personal")
+![The New page showing a personal letterhead template under Personal](figures/wiki-templates.png "The WordCraft 0.21.0 window in the light theme showing File > New with built-in templates and a personal letterhead template listed under Personal")
 
 ## Default file location
 
@@ -111,7 +111,7 @@ The **Citations** tab also provides **Add Note**, **Refresh**, **Document Prefer
 
 Limits noted on the wiki: keep the default field type in **Document Preferences** (the **Bookmarks** option is not supported), the web version cannot connect to Zotero, and on shared computers only Linux verifies that the running Zotero instance belongs to your user account [@wiki-wordcraft].
 
-![The Citations tab connected to a reference library](missing/wiki-citations-tab.png "The WordCraft window with the Citations tab open showing Provider, Add/Edit Citation, Add/Edit Bibliography, Refresh and Document Preferences")
+![The Citations tab connected to a reference library](figures/wiki-citations-tab.png "The WordCraft 0.21.0 window in the light theme with the Citations tab open showing Provider, Add/Edit Citation, Add/Edit Bibliography, Refresh and Document Preferences")
 
 ## Recovery
 

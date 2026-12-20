@@ -19,8 +19,10 @@ use std::{
 
 const USAGE: &str = "cargo xtask <command>
 
-  check   look for defects in the sources
-  build   make the docx, the PDF and the website in dist/, in every language
+  check [--preview]
+          look for defects in the sources (forbids \"Illustration to come\" unless --preview)
+  build [--preview]
+          make the docx, the PDF and the website in dist/, in every language
   i18n [--update]
           show translation progress, or bring the catalogs up to date with the English text
   figures [--update]
@@ -43,8 +45,10 @@ fn run() -> Result<(), String> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().ok_or("the xtask folder has no parent")?;
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.iter().map(String::as_str).collect::<Vec<_>>()[..] {
-        ["check"] => check(root),
-        ["build"] => build(root).map(|_| ()),
+        ["check"] => check(root, false),
+        ["check", "--preview"] => check(root, true),
+        ["build"] => build(root, false).map(|_| ()),
+        ["build", "--preview"] => build(root, true).map(|_| ()),
         ["i18n"] => i18n_progress(root),
         ["i18n", "--update"] => {
             i18n::update(&Book::load(root)?)?;
@@ -61,7 +65,7 @@ fn run() -> Result<(), String> {
             cargo(&["fmt", "--all", "--check"])?;
             cargo(&["clippy", "--locked", "--all-targets", "--", "-D", "warnings"])?;
             cargo(&["test", "--locked", "--quiet"])?;
-            check(root)?;
+            check(root, false)?;
             i18n_progress(root)?;
             regression(root, false)
         }
@@ -78,9 +82,12 @@ fn cargo(args: &[&str]) -> Result<(), String> {
     }
 }
 
-fn check(root: &Path) -> Result<(), String> {
+fn check(root: &Path, preview: bool) -> Result<(), String> {
     let book = Book::load(root)?;
-    let problems = check::book(&book)?;
+    let mut problems = check::book(&book)?;
+    if !preview {
+        problems.extend(missing::release_problems(&book));
+    }
     if problems.is_empty() {
         println!("check: {} chapter(s), no defects", book.chapters.len());
         Ok(())
@@ -96,8 +103,14 @@ struct Built {
     docx: PathBuf,
 }
 
-fn build(root: &Path) -> Result<Option<Built>, String> {
+fn build(root: &Path, preview: bool) -> Result<Option<Built>, String> {
     let book = Book::load(root)?;
+    if !preview {
+        let missing_errors = missing::release_problems(&book);
+        if !missing_errors.is_empty() {
+            return Err(missing_errors.join("\n"));
+        }
+    }
     let wordcraft = docx::WordCraft::find(&book.config.wordcraft.version)?;
     let dist = root.join("dist");
     let editions = Edition::all(&book)?;
@@ -106,7 +119,11 @@ fn build(root: &Path) -> Result<Option<Built>, String> {
         println!("build: the book has no chapters yet, so there is no docx");
     } else {
         for edition in &editions {
-            built.push(docx::build(edition, &wordcraft, &dist)?);
+            let docx = docx::build(edition, &wordcraft, &dist)?;
+            if !preview {
+                docx::forbid_missing_notices(edition, &wordcraft, &docx)?;
+            }
+            built.push(docx);
         }
     }
     site::build(&editions, &dist)?;
@@ -119,7 +136,7 @@ fn build(root: &Path) -> Result<Option<Built>, String> {
 }
 
 fn regression(root: &Path, update: bool) -> Result<(), String> {
-    let Some(Built { book, wordcraft, docx }) = build(root)? else {
+    let Some(Built { book, wordcraft, docx }) = build(root, false)? else {
         return Ok(());
     };
     let measured = regression::measure(&book.chapters, &wordcraft, &docx)?;

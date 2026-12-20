@@ -103,6 +103,20 @@ pub fn update(book: &Book) -> Result<(), String> {
     Ok(())
 }
 
+/// Placeholders (`missing/`) are forbidden in release builds and CI.
+pub fn release_problems(book: &Book) -> Vec<String> {
+    let mut problems = Vec::new();
+    for chapter in &book.chapters {
+        for figure in chapter.text.lines().filter_map(text::figure).filter(|f| f.is_missing()) {
+            problems.push(format!(
+                "chapters/{}: {}: \"Illustration to come\" placeholders are forbidden in release builds (capture the figure or remove the placeholder, or pass --preview)",
+                chapter.name, figure.file
+            ));
+        }
+    }
+    problems
+}
+
 /// One line per chapter: how many illustrations it has and how many it lacks.
 pub fn progress(book: &Book) -> Vec<String> {
     let count = |c: &Chapter| {
@@ -155,5 +169,47 @@ mod tests {
             listed.contains("| `figures/save.png` | T | Save As | The File \\| Save As menu |"),
             "{listed}"
         );
+    }
+
+    #[test]
+    fn release_policy_forbids_missing_figures() {
+        let book = Book {
+            root: PathBuf::new(),
+            config: crate::book::Config {
+                title: "T".to_owned(),
+                subtitle: "S".to_owned(),
+                credit: "C".to_owned(),
+                banned_terms: Vec::new(),
+                translations: Vec::new(),
+                chapters: Vec::new(),
+                wordcraft: crate::book::WordCraft {
+                    version: "0.21.0".to_owned(),
+                },
+                publication: crate::book::Publication::default(),
+            },
+            cover: None,
+            chapters: vec![Chapter {
+                name: "01-x".to_owned(),
+                folder: PathBuf::new(),
+                config: crate::book::ChapterConfig {
+                    title: "T".to_owned(),
+                    commands: Vec::new(),
+                },
+                text: "# T\n\n![Cap](missing/a.png \"alt\")\n".to_owned(),
+                references: Vec::new(),
+            }],
+        };
+        let errs = release_problems(&book);
+        assert_eq!(errs.len(), 1);
+        assert!(errs[0].contains("missing/a.png"), "{errs:?}");
+
+        let clean = Book {
+            chapters: vec![Chapter {
+                text: "# T\n\n![Cap](figures/a.png \"alt\")\n".to_owned(),
+                ..book.chapters[0].clone()
+            }],
+            ..book
+        };
+        assert!(release_problems(&clean).is_empty());
     }
 }
