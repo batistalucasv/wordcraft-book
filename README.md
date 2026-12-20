@@ -45,7 +45,9 @@ English is the source. Each chapter has one catalog per language, `chapters/<cha
 
 ## Illustrations
 
-A figure is a line of its own: `![caption](figures/file.png "alt text")`. One that does not exist yet is `![caption](missing/file.png "what it must show")`. The book then shows "Illustration to come" in that place, and the chapter's `missing-figures.md` lists the file, the heading it goes under and what to capture. `cargo xtask figures` counts them for the whole book, and `--update` rewrites the lists.
+A figure is a line of its own: `![caption](figures/file.png "alt text")`. While drafting a chapter, one that does not exist yet may be marked `![caption](missing/file.png "what it must show")`. In draft preview mode (`cargo xtask check --preview` / `cargo xtask build --preview`), the book shows "Illustration to come" in that place, and the chapter's `missing-figures.md` lists the file, the heading it goes under and what to capture. `cargo xtask figures` counts them for the whole book, and `--update` rewrites the lists.
+
+Release builds and CI (`cargo xtask check`, `cargo xtask build`, `cargo xtask regression`, `cargo xtask ci`) forbid `missing/` placeholders and `"Illustration to come"` notices: every figure must be captured in `figures/` or removed if unsupported in the pinned WordCraft version.
 
 ## Licence
 

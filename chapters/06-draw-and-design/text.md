@@ -12,7 +12,7 @@ The first group of the Draw tab is called **Drawing Tools**. It holds the tools 
 
 Each stroke you draw is kept in the document as a shape that floats on the page. It is tied to the paragraph under the place where the stroke starts. If you add text above that paragraph, the ink moves down with it. A pen or pencil stroke lies in front of the text. A highlighter stroke lies behind the text, so the words stay easy to read.
 
-![The Draw tab with the Drawing Tools group, and a page with ink on it](missing/draw-tab.png "The WordCraft window with the Draw tab open, the Pen tool selected and the Drawing Tools, Convert, Insert and Replay groups visible, over a page that has a few strokes of ink and a highlighted line of text")
+![The Draw tab with the Drawing Tools group, and a page with ink on it](figures/draw-tab.png "The WordCraft 0.21.0 window in the light theme with the Draw tab open, the Pen tool selected and the Drawing Tools, Convert, Insert and Replay groups visible, over a page with ink strokes and a highlighted line of text")
 
 ### Choose a pen
 
@@ -152,7 +152,7 @@ You can see this in a short test. Take a document with a Heading 1 title, then s
 
 So, before you use Design, apply styles to your text. If you want a heading to look different, change its style, not the heading.
 
-![The Design tab with the Themes menu open](missing/design-themes.png "The WordCraft window with the Design tab open and the Themes menu showing the six theme names, over a document with a title, two headings and body text")
+![The Design tab with the Themes menu open](figures/design-themes.png "The WordCraft 0.21.0 window in the light theme with the Design tab open and the Themes menu showing the six theme names, over a document with a title, two headings and body text")
 
 ### Change the whole look with a theme
 
@@ -249,7 +249,7 @@ Two more buttons sit in the same group.
 
 The last group of the Design tab, **Page Background**, changes the page itself and not the text on it. It has three buttons: **Watermark**, **Page Color** and **Page Borders**.
 
-![The Page Background group and a page with a color, a watermark and a border](missing/page-background.png "The WordCraft window with the Design tab open and the Page Background group visible, over a page with a pale yellow color, a gray diagonal DRAFT watermark and a double blue border")
+![The Page Background group and a page with a color, a watermark and a border](figures/page-background.png "The WordCraft 0.21.0 window in the light theme with the Design tab open and the Page Background group visible, over a page with a pale yellow color, a gray diagonal DRAFT watermark and a double blue border")
 
 ### Add a watermark
 

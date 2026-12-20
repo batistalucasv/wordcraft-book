@@ -626,12 +626,16 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                     select(&marker),
                     command("table.style", json!({"style": "WordCraftBookTable"})),
                     command("table.look", json!({"headerRow": true, "bandedRows": true, "firstColumn": true})),
-                    command("table.repeatHeader", json!({})),
+                    // Markdown import already marks row 0 as a header row; `table.repeatHeader`
+                    // toggles it off, so set `headerRow: true` explicitly instead.
+                    command("table.properties", json!({"headerRow": true})),
                     command("text.delete", json!({})),
                     // `Normal`'s explicit `#242424` run color overrides table `firstRow` color in 0.21.0,
                     // so apply white directly to row 0 for contrast on `#3B5BDB`.
                     command("table.selectRow", json!({})),
                     command("format.color", json!({"color": "FFFFFF"})),
+                    command("table.selectTable", json!({})),
+                    command("table.properties", json!({"allowBreak": false})),
                 ]);
             } else if text::is_table_rule(line) || line.starts_with('#') {
                 markdown.push_str(line);
@@ -858,6 +862,20 @@ fn callout_style_for(line: &str) -> Option<&'static str> {
     }
 }
 
+/// Fails if the built docx contains any missing-illustration notice ("Illustration to come" or its translation).
+pub fn forbid_missing_notices(edition: &Edition, wordcraft: &WordCraft, docx: &Path) -> Result<(), String> {
+    let built = text::one_spaced(&wordcraft.run(&["text", &docx.to_string_lossy()])?);
+    for needle in [edition.labels.missing.as_str(), "Illustration to come"] {
+        if built.contains(needle) {
+            return Err(format!(
+                "{}: release build contains missing-illustration notice `{needle}`",
+                edition.file_name
+            ));
+        }
+    }
+    Ok(())
+}
+
 /// Fails unless every piece of the sources is in the built book, in order, and no marker is left.
 fn nothing_lost(edition: &Edition, built: &str) -> Result<(), String> {
     let built = text::one_spaced(built);
@@ -947,6 +965,14 @@ mod tests {
             .and_then(|rest| rest.split("</pkg:part>").next())
             .unwrap();
         assert!(doc_xml.contains("w:color w:val=\"FFFFFF\""), "table header rows must carry white text");
+        let table_count = with("type", "table");
+        let total_rows: usize = blocks
+            .iter()
+            .filter(|b| b["type"] == "table")
+            .map(|b| b["rows"].as_u64().unwrap() as usize)
+            .sum();
+        assert_eq!(xml.matches("<w:tblHeader").count(), table_count);
+        assert_eq!(xml.matches("<w:cantSplit").count(), total_rows);
         let sections = inspected["sections"].as_array().unwrap();
         assert_eq!(sections.len(), 2, "expected main section + back cover section");
         assert_eq!(sections[0]["props"]["titlePage"], true);
@@ -1004,6 +1030,9 @@ mod tests {
         assert!(has_cmd("styles.apply", "QuoteTip"));
         assert!(has_cmd("table.style", "WordCraftBookTable"));
         assert!(has_cmd("table.newStyle", "3B5BDB"));
+        assert!(has_cmd("table.properties", "\"headerRow\":true"));
+        assert!(has_cmd("table.properties", "\"allowBreak\":false"));
+        assert!(!commands.iter().any(|c| c["command"] == "table.repeatHeader"));
         assert!(has_cmd("insert.header", &edition.title));
     }
 
