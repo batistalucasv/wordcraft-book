@@ -261,7 +261,7 @@ A *Watermark* is large, pale text behind the words of every page, such as DRAFT 
 
 To use your own words:
 
-1. Click **Watermark**, then **Custom Watermark…**.
+1. Click **Watermark**, then **Custom Watermark…**
 2. In the **Custom Watermark** dialog, type the text. It can have up to 200 characters.
 3. Under **Layout**, choose **Diagonal** or **Horizontal**.
 4. Click **OK**. The dialog starts with the text CONFIDENTIAL and the diagonal layout.

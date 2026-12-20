@@ -123,7 +123,7 @@
 	**One**, **Two** and **Three** make equal columns.	**Uma**, **Duas** e **Três** criam colunas iguais.
 	**Left** makes two columns, with a narrow one on the left and a wide one on the right.	**Esquerda** cria duas colunas, uma estreita à esquerda e uma larga à direita.
 	**Right** makes two columns, with a wide one on the left and a narrow one on the right.	**Direita** cria duas colunas, uma larga à esquerda e uma estreita à direita.
-	The preset in use is marked. For more control, choose **More Columns…**. The Columns dialog has these settings:	A predefinição em uso fica marcada. Para ter mais controle, escolha **Mais colunas…**. A caixa de diálogo Colunas tem estas configurações:
+	The preset in use is marked. For more control, choose **More Columns…**; the Columns dialog has these settings:	A predefinição em uso fica marcada. Para ter mais controle, escolha **Mais colunas…**; a caixa de diálogo Colunas tem estas configurações:
 	**Presets**, the same five choices as the menu.	**Predefinições**, as mesmas cinco opções do menu.
 	**Number:** the number of columns, from 1 to 12.	**Número:** o número de colunas, de 1 a 12.
 	**Width and spacing:** a row for each column, **Col 1:**, **Col 2:** and so on, with **Width:** and **Spacing:**. The spacing is the gap after the column.	**Largura e espaçamento:** uma linha para cada coluna, **Col 1:**, **Col 2:** e assim por diante, com **Largura:** e **Espaçamento:**. O espaçamento é o intervalo depois da coluna.
@@ -158,7 +158,7 @@
 	**Restart Each Page** starts again at 1 on every page.	**Reiniciar a cada página** recomeça em 1 em cada página.
 	**Restart Each Section** starts again at 1 in every section.	**Reiniciar a cada seção** recomeça em 1 em cada seção.
 	Line numbers belong to the section, like the margins. To number only part of a document, put that part in its own section.	Os números de linha pertencem à seção, como as margens. Para numerar só uma parte do documento, coloque essa parte em uma seção própria.
-	For more control, choose **Line Numbering Options…**. It opens the Line Numbers dialog, which has these settings:	Para ter mais controle, escolha **Opções de numeração de linhas…**. Ela abre a caixa de diálogo Números de linha, que tem estas configurações:
+	For more control, choose **Line Numbering Options…**; it opens the Line Numbers dialog, which has these settings:	Para ter mais controle, escolha **Opções de numeração de linhas…**; ela abre a caixa de diálogo Números de linha, que tem estas configurações:
 	**Add line numbering** turns the feature on or off.	**Adicionar numeração de linhas** liga ou desliga o recurso.
 	**Start at:** the first number. It can be from 1 to 32767.	**Começar em:** o primeiro número. Pode ir de 1 a 32767.
 	**Auto** lets WordCraft choose the distance between the numbers and the text. Clear it to type your own distance in **From text:**.	**Automático** deixa o WordCraft escolher a distância entre os números e o texto. Desmarque para digitar a sua própria distância em **Distância do texto:**.
@@ -213,7 +213,7 @@
 	The Arrange group of the Layout tab with a shape selected	O grupo Organizar da guia Layout com uma forma selecionada
 	Place an object on the page	Posicione um objeto na página
 	*Position* is the first button of **Layout** > **Arrange**. It sets the selected object free from the text and puts it in the middle of the text area, horizontally and vertically. The wrapping becomes **Square**. If the object was in line with the text, it now floats.	*Posição* é o primeiro botão de **Layout** > **Organizar**. Ele solta o objeto selecionado do texto e o coloca no meio da área de texto, na horizontal e na vertical. A quebra passa a ser **Quadrado**. Se o objeto estava alinhado ao texto, agora ele flutua.
-	Use it as a first step. Then drag the object where you want it, or use **Align** below. Without **Alt**, a dragged object snaps to the edges and the center of the page, to the margins and to other objects. Hold `Alt` while you drag to move it freely.	Use-o como primeiro passo. Depois arraste o objeto para onde quiser ou use **Alinhar**, abaixo. Sem **Alt**, um objeto arrastado se encaixa nas bordas e no centro da página, nas margens e em outros objetos. Segure `Alt` ao arrastar para movê-lo livremente.
+	Use it as a first step. Then drag the object where you want it, or use **Align** below. Without `Alt`, a dragged object snaps to the edges and the center of the page, to the margins and to other objects. Hold `Alt` while you drag to move it freely.	Use-o como primeiro passo. Depois arraste o objeto para onde quiser ou use **Alinhar**, abaixo. Sem `Alt`, um objeto arrastado se encaixa nas bordas e no centro da página, nas margens e em outros objetos. Segure `Alt` ao arrastar para movê-lo livremente.
 	Wrap text around an object	Quebre o texto ao redor de um objeto
 	*Wrap Text* is in **Layout** > **Arrange**. It decides how the text flows around the selected object. The menu has seven styles. The current one is marked.	*Quebrar texto* fica em **Layout** > **Organizar**. Ele decide como o texto flui ao redor do objeto selecionado. O menu tem sete estilos. O estilo atual fica marcado.
 	**In Line with Text.** The object sits in the text like a character.	**Alinhado ao texto.** O objeto fica no texto como um caractere.

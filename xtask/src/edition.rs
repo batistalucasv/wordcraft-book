@@ -342,7 +342,14 @@ impl Edition {
         let mut chapters = Vec::new();
         for c in &book.chapters {
             let source = match locale.map(|l| i18n::chapter_catalog(c, l)).filter(|path| path.exists()) {
-                Some(path) => Catalog::load(&path)?.translate(&c.text),
+                Some(path) => {
+                    let translated = Catalog::load(&path)?.translate(&c.text);
+                    if c.name == "15-appendices" {
+                        sort_localized_glossary(&translated)
+                    } else {
+                        translated
+                    }
+                }
                 None => c.text.clone(),
             };
             chapters.push(chapter(c, &source, &labels)?);
@@ -389,6 +396,109 @@ fn short_url(url: &str) -> String {
         }
     }
     bare.replace(']', "%5D")
+}
+
+fn glossary_sort_key(row: &str) -> String {
+    let cell = text::cells(row).into_iter().next().unwrap_or_default();
+    let visible = text::visible(cell);
+    let mut out = String::with_capacity(visible.len());
+    for ch in visible.chars() {
+        let lower = match ch {
+            'Á' | 'À' | 'Â' | 'Ã' | 'Ä' | 'á' | 'à' | 'â' | 'ã' | 'ä' => 'a',
+            'É' | 'È' | 'Ê' | 'Ë' | 'é' | 'è' | 'ê' | 'ë' => 'e',
+            'Í' | 'Ì' | 'Î' | 'Ï' | 'í' | 'ì' | 'î' | 'ï' => 'i',
+            'Ó' | 'Ò' | 'Ô' | 'Õ' | 'Ö' | 'ó' | 'ò' | 'ô' | 'õ' | 'ö' => 'o',
+            'Ú' | 'Ù' | 'Û' | 'Ü' | 'ú' | 'ù' | 'û' | 'ü' => 'u',
+            'Ç' | 'ç' => 'c',
+            'Ñ' | 'ñ' => 'n',
+            _ => ch.to_ascii_lowercase(),
+        };
+        if lower.is_ascii_alphanumeric() || lower == ' ' {
+            out.push(lower);
+        } else if ch.is_alphabetic() {
+            for lc in ch.to_lowercase() {
+                out.push(lc);
+            }
+        }
+    }
+    out
+}
+
+/// Re-sorts and re-buckets the 4 glossary tables (`A–D`, `E–L`, `M–P`, `Q–Z`) after translating
+/// `15-appendices`, so localized editions keep true alphabetical glossary order without diverging from
+/// the English source structure or catalog keys. Bails out unchanged if the glossary range contains
+/// any unexpected non-blank content so prose can never be dropped silently.
+fn sort_localized_glossary(markdown: &str) -> String {
+    let lines: Vec<&str> = markdown.lines().collect();
+    let Some(start) = lines.iter().position(|l| l.starts_with("### A–D") || l.starts_with("### A-D")) else {
+        return markdown.to_owned();
+    };
+    let end = lines
+        .iter()
+        .enumerate()
+        .skip(start + 1)
+        .find(|(_, l)| l.starts_with("## "))
+        .map_or(lines.len(), |(idx, _)| idx);
+
+    let mut headers = Vec::new();
+    let mut rules = Vec::new();
+    let mut subheadings = Vec::new();
+    let mut rows = Vec::new();
+    for &line in &lines[start..end] {
+        if line.trim().is_empty() {
+            continue;
+        } else if line.starts_with("### ") {
+            subheadings.push(line);
+        } else if text::is_table_rule(line) {
+            rules.push(line);
+        } else if line.starts_with('|') {
+            if headers.len() < subheadings.len() {
+                headers.push(line);
+            } else {
+                rows.push(line);
+            }
+        } else {
+            return markdown.to_owned();
+        }
+    }
+    if subheadings.len() != 4 || headers.len() != 4 || rules.len() != 4 || rows.is_empty() {
+        return markdown.to_owned();
+    }
+
+    rows.sort_by_key(|r| glossary_sort_key(r));
+    let mut buckets: [Vec<&str>; 4] = Default::default();
+    for row in rows {
+        let first = glossary_sort_key(row).chars().next().unwrap_or('z');
+        let idx = match first {
+            'a'..='d' => 0,
+            'e'..='l' => 1,
+            'm'..='p' => 2,
+            _ => 3,
+        };
+        buckets[idx].push(row);
+    }
+
+    let mut out = Vec::with_capacity(lines.len() + 4);
+    out.extend(lines[..start].iter().copied());
+    for i in 0..4 {
+        if i > 0 {
+            out.push("");
+        }
+        out.push(subheadings[i]);
+        out.push("");
+        out.push(headers[i]);
+        out.push(rules[i]);
+        out.extend(buckets[i].iter().copied());
+    }
+    if end < lines.len() {
+        out.push("");
+    }
+    out.extend(lines[end..].iter().copied());
+    let mut rebuilt = out.join("\n");
+    if markdown.ends_with('\n') {
+        rebuilt.push('\n');
+    }
+    rebuilt
 }
 
 /// Numbers the citations in the order they first appear and adds the list they point to.
@@ -462,5 +572,90 @@ mod tests {
     #[test]
     fn short_url_escapes_closing_bracket_in_label() {
         assert_eq!(short_url("https://example.org/a]b/"), "example.org/a%5Db");
+    }
+
+    #[test]
+    fn sort_localized_glossary_reorders_and_rebuckets_translated_rows() {
+        let md = "\
+## Glossário
+
+### A–D
+
+| Termo | Significado |
+| --- | --- |
+| Indicador | Mark. |
+| .docx | File. |
+
+### E–L
+
+| Termo | Significado |
+| --- | --- |
+| Estilo | Rule. |
+
+### M–P
+
+| Termo | Significado |
+| --- | --- |
+| Código aberto | Libre. |
+
+### Q–Z
+
+| Termo | Significado |
+| --- | --- |
+| Marca-d'água | Mark. |
+| Quebra de página | Break. |
+| Versão alfa | Early. |
+
+## Resumo
+Fim.
+";
+        let sorted = sort_localized_glossary(md);
+        let ad = sorted.split("### A–D").nth(1).unwrap().split("### E–L").next().unwrap();
+        assert!(ad.find("Código aberto").unwrap() < ad.find(".docx").unwrap(), "{ad}");
+        let el = sorted.split("### E–L").nth(1).unwrap().split("### M–P").next().unwrap();
+        assert!(el.find("Estilo").unwrap() < el.find("Indicador").unwrap(), "{el}");
+        let mp = sorted.split("### M–P").nth(1).unwrap().split("### Q–Z").next().unwrap();
+        assert!(mp.contains("Marca-d'água"), "{mp}");
+        let qz = sorted.split("### Q–Z").nth(1).unwrap().split("## Resumo").next().unwrap();
+        assert!(qz.find("Quebra de página").unwrap() < qz.find("Versão alfa").unwrap(), "{qz}");
+
+        assert_eq!(glossary_sort_key("| Ñandu | Bird. |"), "nandu");
+        assert!(glossary_sort_key("| Ωmega | Symbol. |").starts_with('ω'));
+    }
+
+    #[test]
+    fn sort_localized_glossary_preserves_unrecognized_prose_unchanged() {
+        let with_prose = "\
+## Glossário
+
+### A–D
+
+| Termo | Significado |
+| --- | --- |
+| Zebra | Striped. |
+
+Intro note between glossary tables.
+
+### E–L
+
+| Termo | Significado |
+| --- | --- |
+| Alfa | First. |
+
+### M–P
+
+| Termo | Significado |
+| --- | --- |
+| Meio | Mid. |
+
+### Q–Z
+
+| Termo | Significado |
+| --- | --- |
+| Todo | All. |
+
+## Resumo
+";
+        assert_eq!(sort_localized_glossary(with_prose), with_prose);
     }
 }

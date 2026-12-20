@@ -24,7 +24,7 @@ You can change the Quick Access Toolbar in three ways:
 
 ## Customize the ribbon and keyboard
 
-When the default ribbon layout or shortcut keys do not match your habits, WordCraft lets you customize both from **File** > **Options** > **Advanced** (the **Customize…** buttons) or by right-clicking the ribbon and choosing **Customize the Ribbon…**.
+When the default ribbon layout or shortcut keys do not match your habits, WordCraft lets you customize both from **File** > **Options** > **Advanced** (the **Customize…** buttons) or by right-clicking the ribbon and choosing **Customize the Ribbon…**
 
 ### Rearrange tabs, create custom groups and reset
 

@@ -85,7 +85,7 @@ Open WordCraft from the Start menu, the Applications folder or your application 
 
 ### Update WordCraft
 
-WordCraft checks for a new version each time it starts, and it tells you when one is out [@wiki-install]. To check at any time, open the **Help** tab and choose **Check for Updates…**. A window shows the result. If a newer version exists, the window offers to install it. An update starts only while no document has unsaved changes, so save your work first.
+WordCraft checks for a new version each time it starts, and it tells you when one is out [@wiki-install]. To check at any time, open the **Help** tab and choose **Check for Updates…**; a window shows the result. If a newer version exists, the window offers to install it. An update starts only while no document has unsaved changes, so save your work first.
 
 How you update depends on how you installed.
 
@@ -136,9 +136,9 @@ To see more or fewer names, change **Recent documents to show** in **File** > **
 
 ### Open a file from your computer
 
-To open a document that is not in the list, choose **Open** in the left column. Then choose **Browse…**. A file window opens, and you pick the file. The shortcut is `Ctrl+O`.
+To open a document that is not in the list, choose **Open** in the left column. Then choose **Browse…**; a file window opens, and you pick the file. The shortcut is `Ctrl+O`.
 
-On Linux and FreeBSD, if the system file window does not appear, choose **Browse in WordCraft…**. It opens WordCraft's own file browser.
+On Linux and FreeBSD, if the system file window does not appear, choose **Browse in WordCraft…**; it opens WordCraft's own file browser.
 
 ### Move around the File tab
 
@@ -318,7 +318,7 @@ KeyTips are on by default. You can turn them off with **Show KeyTips (Alt or F10
 
 ### Change the ribbon
 
-Right-click the ribbon to open a menu. It has **Customize the Ribbon…** and **Customize Quick Access Toolbar…**. With these you can hide tabs, change their order, and make your own tabs and groups from any commands. This book describes the default ribbon. If you change yours, the places in the book will differ.
+Right-click the ribbon to open a menu. It has **Customize the Ribbon…** and **Customize Quick Access Toolbar…**; with these you can hide tabs, change their order, and make your own tabs and groups from any commands. This book describes the default ribbon. If you change yours, the places in the book will differ.
 
 ## Search for a command
 
@@ -406,7 +406,7 @@ To try it, select the word `Basil` by double-clicking it, and press `Ctrl+B` to 
 
 The title bar now reads "Garden notes — Saved". If you make another change, it reads "Garden notes — Edited", and `Ctrl+S` saves again, now without a question. A .docx file opens in most word processors, so you can send it to other people.
 
-You can also reach the same window through **File** > **Save As** > **Browse…**. Use **Save As** whenever you want to keep the document under a new name or in another format. The shortcut is `F12`.
+You can also reach the same window through **File** > **Save As** > **Browse…**; use **Save As** whenever you want to keep the document under a new name or in another format. The shortcut is `F12`.
 
 ### Save a PDF copy
 

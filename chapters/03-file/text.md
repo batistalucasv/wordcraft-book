@@ -55,7 +55,7 @@ To make one:
 
 1. Make a document with everything that every copy needs: header, footer, logo, margins and placeholder text. Leave out what changes each time.
 2. Open **File** > **Save As**.
-3. Click **Save as Word Template…**. The file dialog starts in your templates folder.
+3. Click **Save as Word Template…**; the file dialog starts in your templates folder.
 4. Give the template a name and save it.
 
 The folder is made for you the first time. Its name is shown in the tooltip of **Refresh** on the **New** page, and you can change it in **File** > **Options** > **Advanced**, under **File locations**, in the **User templates** row. WordCraft does not accept a network folder for templates.
@@ -75,7 +75,7 @@ There are two limits to know.
 
 ### Change what a blank document starts with
 
-A blank document uses the built-in formatting unless you saved your own. You save new defaults from the font dialog and from the style dialogs, which later chapters explain. If you want to go back to the built-in formatting, open **File** > **Options** > **Advanced**. In the **Default formatting** group, click **Reset…**. This deletes the saved formatting for new documents and cannot be undone. Documents that are open do not change [@wiki-new-document].
+A blank document uses the built-in formatting unless you saved your own. You save new defaults from the font dialog and from the style dialogs, which later chapters explain. If you want to go back to the built-in formatting, open **File** > **Options** > **Advanced**. In the **Default formatting** group, click **Reset…**; this deletes the saved formatting for new documents and cannot be undone. Documents that are open do not change [@wiki-new-document].
 
 ![The New page with the template gallery and a Personal section](figures/file-new.png "The File page with New selected: search box, five built-in templates from Blank document to Report, and a Personal section showing Refresh and two templates")
 
@@ -86,10 +86,10 @@ A blank document uses the built-in formatting unless you saved your own. You sav
 Use *Open* to work on a file that is already on your computer.
 
 1. Press **Ctrl+O**. Or open **File** > **Open**.
-2. Click **Browse…**. The system file dialog opens.
+2. Click **Browse…**; the system file dialog opens.
 3. Choose a file and confirm.
 
-On Linux and the BSD systems, the page has a second button, **Browse in WordCraft…**. It opens WordCraft's own file browser. Use it when the system dialog does not appear.
+On Linux and the BSD systems, the page has a second button, **Browse in WordCraft…**; it opens WordCraft's own file browser. Use it when the system dialog does not appear.
 
 The shortcuts for **Open** are **Ctrl+O**, **Ctrl+F12** and **Ctrl+Alt+F2**.
 
@@ -144,7 +144,7 @@ WordCraft writes the file carefully. It first prepares the whole new file in a t
 Use *Save As* to choose a new name, a new folder or a new format.
 
 1. Press **F12**. Or open **File** > **Save As**.
-2. Click **Browse…**. On Linux and the BSD systems you can click **Browse in WordCraft…** instead.
+2. Click **Browse…**; on Linux and the BSD systems you can click **Browse in WordCraft…** instead.
 3. Type a name and choose a type from the type list. Confirm.
 
 On macOS, **Command+Shift+S** also works. Elsewhere the alternative is **Alt+F2**.
@@ -287,7 +287,7 @@ The right column has **Statistics**: the numbers of **Pages**, **Words**, **Para
 *Encrypt with Password* locks the file so that it cannot be opened without the password. The page group is **Protect Document**.
 
 1. Open **File** > **Info**.
-2. In **Protect Document**, click **Encrypt with Password…**. The button reads **Change Password…** when a password is already set.
+2. In **Protect Document**, click **Encrypt with Password…**; the button reads **Change Password…** when a password is already set.
 3. Type the password in the prompt and confirm.
 4. Save the document.
 

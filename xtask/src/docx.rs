@@ -80,11 +80,12 @@ pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<Pa
     let mut deferred_headings = BTreeSet::new();
     let mut last_short_starts = Vec::new();
     let mut last_short_headings = Vec::new();
+    let mut last_markdown = String::new();
     let mut last_pdf = Vec::new();
     let mut converged = false;
     for _pass in 0..MAX_DEFERRAL_PASSES {
         let (markdown, mut commands, expected_tables, expected_headings) = script_with_deferred(edition, &deferred_tables, &deferred_headings);
-        let source = write("md", markdown)?;
+        let source = write("md", markdown.clone())?;
         let mut steps = vec![json!({"command": "layout.size", "params": {"name": "A4"}})];
         steps.append(&mut commands);
         let job = write("json", json!({"file": source, "commands": steps, "save": [docx]}).to_string())?;
@@ -103,6 +104,7 @@ pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<Pa
             &mut deferred_tables,
             &mut deferred_headings,
         )? {
+            last_markdown = markdown;
             last_pdf = pdf_bytes;
             converged = true;
             break;
@@ -116,7 +118,8 @@ pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<Pa
     }
     nothing_lost(edition, &wordcraft.run(&["text", &docx.to_string_lossy()])?)?;
     let audit_dump = work.join(format!("{}.page-audit.json", edition.file_name));
-    audit_page_numbers(edition, wordcraft, &docx, &last_pdf, &audit_dump)?;
+    let expected_lists = markdown_list_summary(&last_markdown).total;
+    audit_page_numbers(edition, wordcraft, &docx, &last_pdf, &audit_dump, expected_lists)?;
     Ok(docx)
 }
 
@@ -803,7 +806,7 @@ fn script_with_deferred(
             } else if line.starts_with('|') && !in_table {
                 tables += 1;
                 let marker = format!("MARKER-TABLE-{tables}-END ");
-                let marked = mark_inline_code(line[1..].trim_start(), &mut code_spans, &mut code_commands);
+                let marked = mark_inline_code_styled(line[1..].trim_start(), true, &mut code_spans, &mut code_commands);
                 markdown.push_str(&format!("| {marker}{marked}"));
                 commands.extend([
                     select(&marker),
@@ -824,7 +827,7 @@ fn script_with_deferred(
                     command("format.color", json!({"color": "FFFFFF"})),
                     command("table.selectTable", json!({})),
                     command("table.cellMargins", json!({"top": 4.5, "left": 6.5, "bottom": 4.5, "right": 6.5})),
-                    command("table.properties", json!({"allowBreak": false})),
+                    command("table.properties", json!({"allowBreak": false, "widthPct": 100.0})),
                     command("para.set", json!({"props": {"align": "left"}})),
                 ]);
             } else if text::is_table_rule(line) || line.starts_with('#') {
@@ -923,6 +926,10 @@ fn script_with_deferred(
                 }),
             ),
         ]);
+    }
+    let bullet_levels: Vec<Value> = (0..9).map(|_| json!({"font": "Inter"})).collect();
+    for num_id in bullet_list_ids(&markdown) {
+        commands.push(command("list.define", json!({"num": num_id, "apply": false, "levels": bullet_levels})));
     }
     commands.extend([
         select("MARKER-BC-TAIL"),
@@ -1144,6 +1151,10 @@ fn image_size(bytes: &[u8]) -> Option<(u32, u32)> {
 }
 
 fn mark_inline_code(line: &str, counter: &mut usize, commands: &mut Vec<Value>) -> String {
+    mark_inline_code_styled(line, false, counter, commands)
+}
+
+fn mark_inline_code_styled(line: &str, on_header: bool, counter: &mut usize, commands: &mut Vec<Value>) -> String {
     if !line.contains('`') {
         return line.to_owned();
     }
@@ -1164,8 +1175,10 @@ fn mark_inline_code(line: &str, counter: &mut usize, commands: &mut Vec<Value>) 
         } else {
             *counter += 1;
             let marker = format!("MCODE{}Z", *counter);
+            // Keep short chips unbreakable on spaces and internal hyphens using U+2060 word joiners rather than
+            // U+2011 so `JetBrains Mono` renders the hyphen directly without triggering fallback fonts.
             let rendered_code = if code.chars().count() <= 32 {
-                code.replace(' ', "\u{00A0}").replace('-', "\u{2011}")
+                nonbreaking_code(code)
             } else {
                 code.to_owned()
             };
@@ -1180,6 +1193,11 @@ fn mark_inline_code(line: &str, counter: &mut usize, commands: &mut Vec<Value>) 
             } else {
                 "JetBrains Mono"
             };
+            let (color, shading, border_color) = if on_header {
+                ("#FFFFFF", "#2B47B5", "#2B47B5")
+            } else {
+                ("#2B47B5", "#DDE3F8", "#E1E1E1")
+            };
             commands.extend([
                 json!({"command": "select.text", "params": {"text": format!("{marker}{rendered_code}")}}),
                 json!({
@@ -1188,9 +1206,9 @@ fn mark_inline_code(line: &str, counter: &mut usize, commands: &mut Vec<Value>) 
                         "props": {
                             "font": font,
                             "size": 9.5,
-                            "color": "#2B47B5",
-                            "shading": "#DDE3F8",
-                            "border": {"style": "single", "width": 0.5, "color": "#E1E1E1"},
+                            "color": color,
+                            "shading": shading,
+                            "border": {"style": "single", "width": 0.5, "color": border_color},
                             "noProof": true
                         }
                     }
@@ -1203,6 +1221,89 @@ fn mark_inline_code(line: &str, counter: &mut usize, commands: &mut Vec<Value>) 
     }
     out.push_str(rest);
     out
+}
+
+/// Replaces spaces with NBSP and attaches U+2060 word joiners to adjacent non-dash/non-space
+/// characters around ASCII hyphens and en dashes, keeping standalone `-`/`--` free of fallback-font triggers.
+fn nonbreaking_code(code: &str) -> String {
+    let chars: Vec<char> = code.chars().collect();
+    let mut out = String::with_capacity(code.len() + 8);
+    let is_dash = |c: char| matches!(c, '-' | '\u{2013}');
+    for (idx, &ch) in chars.iter().enumerate() {
+        if ch == ' ' {
+            out.push('\u{00A0}');
+        } else if is_dash(ch) {
+            let join_before = idx > 0 && !is_dash(chars[idx - 1]) && !chars[idx - 1].is_whitespace();
+            let join_after = idx + 1 < chars.len() && !is_dash(chars[idx + 1]) && !chars[idx + 1].is_whitespace();
+            if join_before {
+                out.push('\u{2060}');
+            }
+            out.push(ch);
+            if join_after {
+                out.push('\u{2060}');
+            }
+        } else {
+            out.push(ch);
+        }
+    }
+    out
+}
+
+struct MarkdownListSummary {
+    bullet_ids: Vec<usize>,
+    total: usize,
+}
+
+/// Derives 1-based numbering IDs assigned by WordCraft's Markdown importer to bullet lists
+/// alongside the total list count so `build()` can cross-check against `numbering.json`.
+fn markdown_list_summary(markdown: &str) -> MarkdownListSummary {
+    #[derive(Clone, Copy, PartialEq, Eq)]
+    enum Kind {
+        Bullet,
+        Decimal,
+    }
+    let mut bullet_ids = Vec::new();
+    let mut total = 0usize;
+    let mut in_fence = false;
+    let mut prev: Option<Kind> = None;
+    for line in markdown.lines() {
+        let trimmed = line.trim();
+        if trimmed.starts_with("```") {
+            in_fence = !in_fence;
+            prev = None;
+            continue;
+        }
+        if in_fence || trimmed.is_empty() {
+            continue;
+        }
+        let s = line.trim_start();
+        let indent = line.len() - s.len();
+        let kind = if s.starts_with("- ") || s.starts_with("* ") || s.starts_with("+ ") {
+            Some(Kind::Bullet)
+        } else if is_ordered_list_item(s) {
+            Some(Kind::Decimal)
+        } else {
+            None
+        };
+        if let Some(k) = kind {
+            if !(prev.is_some() && indent >= 2) && prev != Some(k) {
+                total += 1;
+                if k == Kind::Bullet {
+                    bullet_ids.push(total);
+                }
+                prev = Some(k);
+            }
+        } else if !(prev.is_some() && indent >= 2) {
+            prev = None;
+        }
+    }
+    MarkdownListSummary { bullet_ids, total }
+}
+
+/// Returns 1-based numbering IDs assigned by WordCraft's Markdown importer to bullet lists so we
+/// can override their default `Arial` bullet glyph font to `Inter` in place via `list.define`.
+fn bullet_list_ids(markdown: &str) -> Vec<usize> {
+    markdown_list_summary(markdown).bullet_ids
 }
 
 fn push_styled_blocks(markdown: &mut String, commands: &mut Vec<Value>, blocks: &[(&str, &str, &str)]) {
@@ -1244,11 +1345,11 @@ fn callout_parts(line: &str) -> Option<(&'static str, String)> {
 
 fn is_ordered_list_item(line: &str) -> bool {
     let digits = line.bytes().take_while(u8::is_ascii_digit).count();
-    digits > 0 && line.as_bytes().get(digits..digits + 2) == Some(b". ")
+    digits > 0 && matches!(line.as_bytes().get(digits..digits + 2), Some(b". ") | Some(b") "))
 }
 
 fn is_list_line(line: &str) -> bool {
-    line.starts_with("- ") || line.starts_with("* ") || is_ordered_list_item(line)
+    line.starts_with("- ") || line.starts_with("* ") || line.starts_with("+ ") || is_ordered_list_item(line)
 }
 
 fn is_plain_para_line(line: &str, in_references: bool) -> bool {
@@ -2071,14 +2172,75 @@ fn compare_listed_vs_pdf_pages(
     Ok(())
 }
 
+/// Fails loudly if derived bullet list IDs drift from the numbering tables WordCraft built
+/// (for instance leaving an `Arial` bullet level or overwriting an ordered list with `Inter`).
+fn audit_bullet_numbering(edition_name: &str, doc: &Value, expected_lists: usize) -> Result<(), String> {
+    let numbering = doc
+        .get("numbering")
+        .ok_or_else(|| format!("{edition_name}: missing numbering object in audit dump"))?;
+    let nums = numbering
+        .get("nums")
+        .and_then(Value::as_array)
+        .ok_or_else(|| format!("{edition_name}: missing numbering.nums array in audit dump"))?;
+    if nums.len() != expected_lists {
+        return Err(format!(
+            "{edition_name}: derived {expected_lists} Markdown lists but WordCraft built {} numbering entries",
+            nums.len()
+        ));
+    }
+    let abstracts = numbering
+        .get("abstracts")
+        .and_then(Value::as_array)
+        .ok_or_else(|| format!("{edition_name}: missing numbering.abstracts array in audit dump"))?;
+    for num in nums {
+        let num_id = num.get("id").and_then(Value::as_u64).unwrap_or(0);
+        let abstract_id = num
+            .get("abstractId")
+            .and_then(Value::as_u64)
+            .ok_or_else(|| format!("{edition_name}: numbering entry {num_id} missing abstractId"))?;
+        let abs = abstracts
+            .iter()
+            .find(|a| a.get("id").and_then(Value::as_u64) == Some(abstract_id))
+            .ok_or_else(|| format!("{edition_name}: missing abstractId {abstract_id} for numId {num_id}"))?;
+        let levels = abs
+            .get("levels")
+            .and_then(Value::as_array)
+            .ok_or_else(|| format!("{edition_name}: missing levels for abstractId {abstract_id}"))?;
+        let top_fmt = levels.first().and_then(|l| l.get("format")).and_then(Value::as_str);
+        for (idx, lvl) in levels.iter().enumerate() {
+            let fmt = lvl.get("format").and_then(Value::as_str);
+            let font = lvl.get("chr").and_then(|c| c.get("font")).and_then(Value::as_str);
+            if fmt == Some("bullet") && font != Some("Inter") {
+                return Err(format!(
+                    "{edition_name}: bullet numbering numId={num_id} level {idx} uses {font:?} instead of `Inter`"
+                ));
+            }
+            if top_fmt != Some("bullet") && font == Some("Inter") {
+                return Err(format!(
+                    "{edition_name}: ordered numbering numId={num_id} level {idx} was overwritten with `Inter`"
+                ));
+            }
+        }
+    }
+    Ok(())
+}
+
 /// Verifies that every page number listed in Contents and List of Figures matches its actual
 /// heading or figure caption page in the rendered PDF, and that entries keep dot-leader tabs.
-fn audit_page_numbers(edition: &Edition, wordcraft: &WordCraft, docx: &Path, pdf: &[u8], dump_path: &Path) -> Result<(), String> {
+fn audit_page_numbers(
+    edition: &Edition,
+    wordcraft: &WordCraft,
+    docx: &Path,
+    pdf: &[u8],
+    dump_path: &Path,
+    expected_lists: usize,
+) -> Result<(), String> {
     let raw = wordcraft
         .run(&["convert", &docx.to_string_lossy(), &dump_path.to_string_lossy()])
         .and_then(|_| fs::read_to_string(dump_path).map_err(|e| format!("{}: {e}", dump_path.display())));
     let _ = fs::remove_file(dump_path);
     let doc: Value = serde_json::from_str(&raw?).map_err(|e| format!("{}: {e}", dump_path.display()))?;
+    audit_bullet_numbering(&edition.file_name, &doc, expected_lists)?;
     let listed = parse_doc_listed_entries(&doc)?;
     let tree = PdfStructTree::parse(pdf)?;
     let outline = extract_pdf_outline(&tree)?;
@@ -2143,7 +2305,7 @@ pub fn forbid_missing_notices(edition: &Edition, wordcraft: &WordCraft, docx: &P
 
 /// Fails unless every piece of the sources is in the built book, in order, and no marker is left.
 fn nothing_lost(edition: &Edition, built: &str) -> Result<(), String> {
-    let built = text::one_spaced(&built.replace('\u{2011}', "-"));
+    let built = text::one_spaced(&built.replace('\u{2060}', "").replace('\u{2011}', "-"));
     if let Some(at) = built.find("MARKER-") {
         return Err(format!(
             "{}: a marker was left in the book: {}",
@@ -2288,11 +2450,24 @@ mod tests {
             right_dxa >= 600,
             "ListEntry must keep >= 30pt right indent for dot leaders on wrapped lines (got {right_dxa} dxa): {list_entry_style}"
         );
+        let numbering_xml = xml
+            .split("pkg:name=\"/word/numbering.xml\"")
+            .nth(1)
+            .and_then(|rest| rest.split("</pkg:part>").next())
+            .unwrap();
+        assert!(
+            !numbering_xml.contains("\"Arial\""),
+            "bullet lists must use Inter instead of Arial: {numbering_xml}"
+        );
         let doc_xml = xml
             .split("pkg:name=\"/word/document.xml\"")
             .nth(1)
             .and_then(|rest| rest.split("</pkg:part>").next())
             .unwrap();
+        assert!(
+            doc_xml.contains("<w:tblW w:w=\"5000\" w:type=\"pct\"/>"),
+            "tables must fill 100% text width"
+        );
         assert!(doc_xml.contains("w:color w:val=\"FFFFFF\""), "table header rows must carry white text");
         assert!(doc_xml.contains("<w:tblCellMar>"), "tables must carry explicit cell padding");
         let table_count = with("type", "table");
@@ -2463,11 +2638,64 @@ mod tests {
         assert_eq!(mac_cmds[1]["params"]["props"]["font"], "Inter");
 
         let mut flow_cmds = Vec::new();
-        let chip_line = "Use `Ctrl+Shift-P` or `Save As Dialog` instead of `very-long-command-or-menu-path-that-wraps`.";
+        let chip_line =
+            "Use `-`, `--flag`, `Ctrl+Shift-P`, `Ctrl+Alt+1–3` or `Save As Dialog` instead of `very-long-command-or-menu-path-that-wraps`.";
         let chip_marked = mark_inline_code(chip_line, &mut counter, &mut flow_cmds);
-        assert!(chip_marked.contains("`Ctrl+Shift\u{2011}P`"), "{chip_marked}");
+        assert!(chip_marked.contains("`-`"), "{chip_marked}");
+        assert!(chip_marked.contains("`--\u{2060}flag`"), "{chip_marked}");
+        assert!(chip_marked.contains("`Ctrl+Shift\u{2060}-\u{2060}P`"), "{chip_marked}");
+        assert!(chip_marked.contains("`Ctrl+Alt+1\u{2060}–\u{2060}3`"), "{chip_marked}");
         assert!(chip_marked.contains("`Save\u{00A0}As\u{00A0}Dialog`"), "{chip_marked}");
         assert!(chip_marked.contains("`very-long-command-or-menu-path-that-wraps`"), "{chip_marked}");
+        assert!(!chip_marked.contains('\u{2011}'), "{chip_marked}");
+
+        let mut hdr_cmds = Vec::new();
+        mark_inline_code_styled("Header `Normal.dotx` | B", true, &mut counter, &mut hdr_cmds);
+        assert_eq!(hdr_cmds[1]["params"]["props"]["color"], "#FFFFFF");
+        assert_eq!(hdr_cmds[1]["params"]["props"]["shading"], "#2B47B5");
+    }
+
+    #[test]
+    fn bullet_list_ids_tracks_markdown_lists_across_fences_blanks_and_sublists() {
+        let md = "1. Ord\n2) Ord2\n\n- B1\n\n- Loose B1\n  1. Ordered sublist\n\n```\n- inside fence\n```\n\nPara breaks list.\n\n+ B2\n1. Ord2\n";
+        let summary = markdown_list_summary(md);
+        assert_eq!(summary.bullet_ids, vec![2, 3]);
+        assert_eq!(summary.total, 4);
+        assert_eq!(bullet_list_ids(md), vec![2, 3]);
+    }
+
+    #[test]
+    fn audit_bullet_numbering_catches_count_drift_arial_and_ordered_override() {
+        let valid = json!({
+            "numbering": {
+                "nums": [
+                    {"id": 1, "abstractId": 0},
+                    {"id": 2, "abstractId": 1}
+                ],
+                "abstracts": [
+                    {"id": 0, "levels": [{"format": "bullet", "chr": {"font": "Inter"}}]},
+                    {"id": 1, "levels": [{"format": "decimal", "chr": {}}]}
+                ]
+            }
+        });
+        audit_bullet_numbering("book", &valid, 2).unwrap();
+        assert!(audit_bullet_numbering("book", &valid, 3).is_err());
+
+        let missed_arial = json!({
+            "numbering": {
+                "nums": [{"id": 1, "abstractId": 0}],
+                "abstracts": [{"id": 0, "levels": [{"format": "bullet", "chr": {"font": "Arial"}}]}]
+            }
+        });
+        assert!(audit_bullet_numbering("book", &missed_arial, 1).is_err());
+
+        let hit_ordered = json!({
+            "numbering": {
+                "nums": [{"id": 1, "abstractId": 0}],
+                "abstracts": [{"id": 0, "levels": [{"format": "decimal", "chr": {"font": "Inter"}}]}]
+            }
+        });
+        assert!(audit_bullet_numbering("book", &hit_ordered, 1).is_err());
     }
 
     #[test]
