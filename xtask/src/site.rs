@@ -89,7 +89,7 @@ a{color:var(--link)}
 .book-page{flex:0 0 100vw;width:100vw;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(2.5rem,1fr) minmax(0,43rem) minmax(2.5rem,1fr);align-items:center;justify-items:center;padding:2.4rem .5rem 1rem}
 .turn{display:flex;align-items:center;justify-content:center;width:2.5rem;height:4.5rem;font:2rem/1 'Inter',system-ui,-apple-system,sans-serif;color:var(--soft);text-decoration:none;border-radius:6px;user-select:none}
 a.turn:hover{color:var(--brand);background:var(--paper)}
-.sheet{width:100%;height:min(86dvh,55rem);overflow-y:auto;padding:2.6rem 3.1rem;background:var(--paper);border:1px solid var(--line);border-radius:5px;box-shadow:inset 12px 0 22px -18px rgba(36,36,36,.22),0 16px 38px rgba(36,36,36,.12);display:flex;flex-direction:column;justify-content:space-between;overflow-wrap:break-word}
+.sheet{width:100%;height:min(86dvh,55rem);overflow-y:auto;scrollbar-color:var(--soft) transparent;scrollbar-width:thin;padding:2.6rem 3.1rem;background:var(--paper);border:1px solid var(--line);border-radius:5px;box-shadow:inset 12px 0 22px -18px rgba(36,36,36,.22),0 16px 38px rgba(36,36,36,.12);display:flex;flex-direction:column;justify-content:space-between;overflow-wrap:break-word}
 .sheet-body h1,.sheet-body h2,.sheet-body h3{font-family:'Inter',system-ui,-apple-system,sans-serif;line-height:1.22;margin-top:0;color:var(--brand);letter-spacing:-.015em}
 .sheet-body h1{font-size:1.85rem;padding-bottom:.45rem;margin-bottom:1.1rem;border-bottom:2px solid var(--brand)}
 .sheet-body h2{color:var(--link);font-size:1.3rem;margin-top:2.2rem;padding-bottom:.25rem;border-bottom:1px solid var(--line)}
@@ -875,6 +875,7 @@ mod tests {
         assert!(READ_STYLE.contains("--th-bg:#2e3a66;--th-ink:#eee"));
         assert!(STYLE.contains("--code-bg:#dde3f8") && STYLE.contains("code{font:"));
         assert!(READ_STYLE.contains("--code-bg:#2e3a66") && READ_STYLE.contains(".sheet-body code{font:"));
+        assert!(READ_STYLE.contains("scrollbar-color:var(--soft) transparent"));
 
         let unquoted = render(
             "Tip: Inline tip.\n\nDica: Dica direta.\n\nNote: Inline note.\n\nAviso: Aviso direto.\n",

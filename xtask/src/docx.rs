@@ -701,6 +701,7 @@ fn script_with_deferred(
         headings += flow.heading_count;
         let mut topic_num = 0;
         let mut in_table = false;
+        let mut after_table = false;
         let mut in_fence = false;
         let mut in_references = false;
         let break_marker = format!("MARKER-CH-{chapter_num}-BREAK");
@@ -716,10 +717,13 @@ fn script_with_deferred(
                 .break_lines
                 .contains(&line_idx)
                 .then(|| format!("MARKER-PB-{chapter_num}-{line_idx}-END"));
+            let post_table_gap =
+                after_table && !in_fence && !line.trim_start().starts_with("```") && (is_plain_para_line(line, in_references) || is_list_line(line));
             let flow_props = para_flow_props(
                 flow.break_lines.contains(&line_idx),
                 flow.keep_next_lines.contains(&line_idx),
                 flow.keep_lines_lines.contains(&line_idx),
+                post_table_gap.then_some(8.0),
             );
             if line.trim_start().starts_with("```") {
                 in_fence = !in_fence;
@@ -844,6 +848,9 @@ fn script_with_deferred(
                 markdown.push_str(&mark_inline_code(line, &mut code_spans, &mut code_commands));
             }
             in_table = line.starts_with('|');
+            if !line.trim().is_empty() {
+                after_table = in_table && !in_fence;
+            }
             markdown.push('\n');
         }
         markdown.push('\n');
@@ -1264,8 +1271,8 @@ struct FlowDirectives {
     heading_count: usize,
 }
 
-fn para_flow_props(break_before: bool, keep_next: bool, keep_lines: bool) -> Option<Value> {
-    if !break_before && !keep_next && !keep_lines {
+fn para_flow_props(break_before: bool, keep_next: bool, keep_lines: bool, space_before: Option<f64>) -> Option<Value> {
+    if !break_before && !keep_next && !keep_lines && space_before.is_none() {
         return None;
     }
     let mut map = serde_json::Map::new();
@@ -1277,6 +1284,9 @@ fn para_flow_props(break_before: bool, keep_next: bool, keep_lines: bool) -> Opt
     }
     if keep_lines {
         map.insert("keepLines".into(), json!(true));
+    }
+    if let Some(sb) = space_before {
+        map.insert("spaceBefore".into(), json!(sb));
     }
     Some(Value::Object(map))
 }
@@ -2920,5 +2930,37 @@ Short table intro.
         // Table 2 retreats pageBreakBefore to `## Next` (line 18) rather than breaking on its intro (line 19).
         assert!(flow.break_lines.contains(&18));
         assert!(!flow.break_lines.contains(&19));
+    }
+
+    #[test]
+    fn script_adds_post_table_space_before() {
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixture");
+        let book = Book::load(&fixture).unwrap();
+        let mut edition = Edition::english(&book).unwrap();
+        edition.chapters[0].text.push_str(
+            "\nOrdinary body line.\n\n| A | B |\n| - | - |\n| 1 | 2 |\n\nPost-table body line.\n\n| C | D |\n| - | - |\n| 3 | 4 |\n\n- Post-table list item.\n",
+        );
+        let (markdown, commands) = script(&edition);
+        let wordcraft = WordCraft::find(&book.config.wordcraft.version).unwrap();
+        let dist = env::temp_dir().join(format!("wordcraft-book-post-table-{}", std::process::id()));
+        let work = dist.join(".work");
+        fs::create_dir_all(&work).unwrap();
+        let source = work.join("post.md");
+        let docx = dist.join("post.docx");
+        fs::write(&source, markdown).unwrap();
+        let mut steps = vec![json!({"command": "layout.size", "params": {"name": "A4"}})];
+        steps.extend(commands);
+        let job = work.join("post.json");
+        fs::write(&job, json!({"file": source, "commands": steps, "save": [docx]}).to_string()).unwrap();
+        wordcraft.run(&["run", "--script", &job.to_string_lossy()]).unwrap();
+        let inspected: Value = serde_json::from_str(&wordcraft.run(&["inspect", &docx.to_string_lossy()]).unwrap()).unwrap();
+        let blocks = inspected["blocks"].as_array().unwrap();
+        let ordinary = blocks.iter().find(|b| b["text"] == "Ordinary body line.").unwrap();
+        assert_ne!(ordinary["props"]["spaceBefore"], 8.0, "ordinary paragraph got table gap: {ordinary}");
+        let post_para = blocks.iter().find(|b| b["text"] == "Post-table body line.").unwrap();
+        assert_eq!(post_para["props"]["spaceBefore"], 8.0, "missing post-table paragraph gap: {post_para}");
+        let post_list = blocks.iter().find(|b| b["text"] == "Post-table list item.").unwrap();
+        assert_eq!(post_list["props"]["spaceBefore"], 8.0, "missing post-table list item gap: {post_list}");
+        let _ = fs::remove_dir_all(&dist);
     }
 }
