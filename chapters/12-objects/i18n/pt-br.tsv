@@ -5,7 +5,8 @@
 	**Note:** In the shortcuts of this chapter, `Ctrl` is the Command key on macOS.	**Nota:** nos atalhos deste capítulo, `Ctrl` corresponde à tecla Command no macOS.
 	Table design and layout	Design e layout de tabelas
 	When the caret is inside a table, two tabs appear at the right end of the tab strip: **Table Design** (colors, borders and table styles) and **Table Layout** (rows, columns, cell sizes, alignment and formulas).	Quando o cursor está dentro de uma tabela, duas guias aparecem na extremidade direita da faixa de guias: **Design da tabela** (cores, bordas e estilos de tabela) e **Layout de tabela** (linhas, colunas, tamanho das células, alinhamento e fórmulas).
-	The Table Design and Table Layout tabs with a styled table selected	As guias Design da tabela e Layout de tabela com uma tabela estilizada selecionada
+	A WordCraft window with the caret inside a styled table showing the Table Design and Table Layout tabs	Uma janela do WordCraft com o cursor dentro de uma tabela estilizada mostrando as guias Design da tabela e Layout de tabela
+	The Table Design tab open with a styled Quarterly Project Budget table selected and Table Layout beside it in the tab strip	A guia Design da tabela aberta com a tabela estilizada Orçamento Trimestral do Projeto selecionada e Layout de tabela ao lado na faixa de guias
 	Style a table, shade cells and draw borders	Estilizar uma tabela, sombrear células e desenhar bordas
 	**Table Design** controls how the table looks without changing its structure.	**Design da tabela** controla a aparência da tabela sem mudar a estrutura dela.
 	**Table Style Options:** check boxes that highlight special parts of the table—**Header Row**, **Total Row**, **Banded Rows**, **First Column**, **Last Column** and **Banded Columns**.	**Opções de estilo de tabela:** caixas de seleção que destacam partes especiais da tabela — **Linha de cabeçalho**, **Linha de totais**, **Linhas em tiras**, **Primeira coluna**, **Última coluna** e **Colunas em tiras**.
@@ -27,7 +28,8 @@
 	**Tip:** Turn on **Repeat Header Rows** on every long table that crosses a page break so readers never have to flip back to remember what a column means.	**Dica:** ative **Repetir linhas de cabeçalho** em toda tabela longa que atravesse uma quebra de página para que quem lê não precise voltar atrás para lembrar o significado de cada coluna.
 	Pictures	Imagens
 	Selecting any picture opens the **Picture Format** tab, with tools to adjust lighting and colors, crop edges, add frames and set exact dimensions.	Selecionar qualquer imagem abre a guia **Formato da imagem**, com ferramentas para ajustar luz e cores, cortar bordas, adicionar molduras e definir dimensões exatas.
-	The Picture Format tab with a cropped and framed picture selected	A guia Formato da imagem com uma imagem cortada e emoldurada selecionada
+	A document page with a picture selected showing Picture Format groups Adjust, Picture Styles, Accessibility and Size	Uma página de documento com uma imagem selecionada mostrando os grupos Ajustar, Estilos de imagem, Acessibilidade e Tamanho de Formato da imagem
+	The Picture Format tab showing Adjust, Picture Styles, Accessibility, Arrange and Size with a cropped and framed landscape picture selected	A guia Formato da imagem mostrando Ajustar, Estilos de imagem, Acessibilidade, Organizar e Tamanho com uma imagem paisagística recortada e emoldurada selecionada
 	Adjust brightness, color, effects and background	Ajustar brilho, cor, efeitos e fundo
 	The **Adjust** group edits how the image appears without needing an external photo editor:	O grupo **Ajustar** altera a aparência da imagem sem precisar de um editor de fotos externo:
 	**Corrections:** adjust brightness, contrast and sharpness.	**Correções:** ajuste brilho, contraste e nitidez.
@@ -45,7 +47,8 @@
 	For positioning, wrapping text around a picture, stacking, aligning and rotating, use **Arrange** (covered in chapter 7).	Para posicionamento, quebra de texto ao redor da imagem, empilhamento, alinhamento e rotação, use **Organizar** (tratado no capítulo 7).
 	Shapes and text boxes	Formas e caixas de texto
 	Selecting a shape, connector, text box or drawing canvas opens **Shape Format**.	Selecionar uma forma, conector, caixa de texto ou tela de desenho abre **Formato da forma**.
-	The Shape Format tab with shapes and connectors on a page	A guia Formato da forma com formas e conectores em uma página
+	A document page with connected shapes and a text box showing the Shape Format tab	Uma página de documento com formas conectadas e uma caixa de texto mostrando a guia Formato da forma
+	Two rounded-rectangle shapes joined by a connector arrow above a callout text box with the Shape Format tab open	Duas formas de retângulo arredondado ligadas por uma seta conectora acima de uma caixa de texto explicativa com a guia Formato da forma aberta
 	Change shapes, style fills and connect objects	Trocar formas, estilizar preenchimentos e conectar objetos
 	**Insert Shapes:** click **Change Shape** to swap a shape's geometry without losing its text or formatting, or use **Connect Shapes** to glue connector ends (`straightConnector`, `elbowConnector` or `curvedConnector`) to connection sites on shapes so arrows stay attached when shapes move. Plain lines do not glue to shapes.	**Inserir formas:** clique em **Alterar forma** para trocar a geometria da forma sem perder texto nem formatação, ou use **Conectar formas** para prender pontas de conectores (`straightConnector`, `elbowConnector` ou `curvedConnector`) aos pontos de conexão das formas para que as setas continuem presas quando as formas se moverem. Linhas comuns não se prendem às formas.
 	**Shape Styles:** set **Shape Fill** (solid color, transparency, or `linear`, `radial`, `rectangular` or `path` gradients), **Shape Outline** (color, width, dash pattern and line cap), and **Shape Effects** (`shadow`, `glow` and `softEdge`), or open the **Format Shape** pane for all controls in one panel.	**Estilos de forma:** defina **Preenchimento da forma** (cor sólida, transparência ou gradientes `linear`, `radial`, `rectangular` ou `path`), **Contorno da forma** (cor, espessura, tracejado e ponta) e **Efeitos de forma** (`shadow`, `glow` e `softEdge`), ou abra o painel **Formatar forma** para reunir todos os controles.
@@ -64,7 +67,8 @@
 	**Tip:** Put multi-step diagrams built from shapes and arrows inside a drawing canvas so they move together across page breaks without drifting apart.	**Dica:** coloque diagramas montados com formas e setas dentro de uma tela de desenho para que tudo se mova junto nas quebras de página sem sair do lugar.
 	Diagrams and decorative text	Diagramas e texto decorativo
 	WordCraft provides dedicated tools for structured visual diagrams and stylized display headings.	O WordCraft oferece ferramentas próprias para diagramas visuais estruturados e títulos estilizados de destaque.
-	A process diagram and a decorative heading on the page	Um diagrama de processo e um título decorativo na página
+	A document page showing a multi-step process diagram alongside a decorative text title	Uma página de documento mostrando um diagrama de processo de várias etapas ao lado de um título de texto decorativo
+	An arched decorative heading above a four-step process diagram with the Diagram Design tab open	Um título decorativo em arco acima de um diagrama de processo de quatro etapas com a guia Design do diagrama aberta
 	Edit diagrams and change layouts	Editar diagramas e trocar layouts
 	Selecting a **Diagram** (inserted from **Insert** > **Illustrations** > **Diagram**) opens its contextual design tab:	Selecionar um **Diagrama** (inserido em **Inserir** > **Ilustrações** > **Diagrama**) abre a guia contextual de design dele:
 	Click **Text Pane** to show or hide the bulleted outline beside the diagram, and edit items directly.	Clique em **Painel de texto** para mostrar ou ocultar o resumo em tópicos ao lado do diagrama e edite os itens diretamente.
@@ -79,7 +83,8 @@
 	**Transform:** warp the text along curves and shapes such as `textArchUp`, `textArchDown`, `textCircle`, `textWave1`, `textSlantUp`, `textInflate`, `textChevron` or `none`.	**Transformar:** deforme o texto ao longo de curvas e formas como `textArchUp`, `textArchDown`, `textCircle`, `textWave1`, `textSlantUp`, `textInflate`, `textChevron` ou `none`.
 	Equations	Equações
 	Whenever the caret is inside an equation (inserted via **Insert** > **Symbols** > **Equation** or `Alt+=`), the **Equation** tab appears.	Sempre que o cursor está dentro de uma equação (inserida em **Inserir** > **Símbolos** > **Equação** ou `Alt+=`), a guia **Equação** aparece.
-	The Equation tab with structures, symbols and a display equation	A guia Equação com estruturas, símbolos e uma equação destacada
+	A document with a formatted mathematical formula selected and the Equation tab showing Structures, Symbols and Conversions	Um documento com uma fórmula matemática formatada selecionada e a guia Equação mostrando Estruturas, Símbolos e Conversões
+	Two display equations with the quadratic formula focused and the Equation tab open showing Tools, Symbols and Structures	Duas equações em exibição com a fórmula quadrática em foco e a guia Equação aberta mostrando Ferramentas, Símbolos e Estruturas
 	Build formulas with structures, symbols and LaTeX	Montar fórmulas com estruturas, símbolos e LaTeX
 	The **Equation** tab lets you write math either visually with structures or by typing linear or LaTeX syntax:	A guia **Equação** permite escrever matemática visualmente com estruturas ou digitando sintaxe linear ou LaTeX:
 	In **Conversions**, pick **Input Format** (`unicode` or `latex`), type your formula (such as `\frac{a}{b} + \sqrt{c}` or `a/b+√c`), and click **Convert** to switch between **Professional** (typeset) and **Linear** form.	Em **Conversões**, escolha **Formato de entrada** (`unicode` ou `latex`), digite a fórmula (como `\frac{a}{b} + \sqrt{c}` ou `a/b+√c`) e clique em **Converter** para alternar entre a forma **Profissional** (diagramada) e a **Linear**.
@@ -90,7 +95,8 @@
 	**Tip:** Press `Space` after typing a linear fraction such as `a/b` or a LaTeX macro such as `\alpha` to build it up into professional form right as you type.	**Dica:** pressione `Space` depois de digitar uma fração linear como `a/b` ou uma macro LaTeX como `\alpha` para convertê-la à forma profissional na hora em que digita.
 	Charts	Gráficos
 	Selecting a chart created in WordCraft opens **Chart Design**, where you can change the chart type, update numbers and toggle labels.	Selecionar um gráfico criado no WordCraft abre **Design do gráfico**, onde você troca o tipo de gráfico, atualiza valores e alterna rótulos.
-	The Chart Design tab with a column chart and data labels	A guia Design do gráfico com um gráfico de colunas e rótulos de dados
+	A document page showing a chart with title and legend, with the Chart Design tab open	Uma página de documento mostrando um gráfico com título e legenda, com a guia Design do gráfico aberta
+	A column chart with title, bottom legend and data labels selected under the Chart Design tab	Um gráfico de colunas com título, legenda inferior e rótulos de dados selecionado na guia Design do gráfico
 	Change chart type, data and labels	Alterar tipo, dados e rótulos do gráfico
 	**Change Chart Type:** switch between `column`, `columnStacked`, `bar`, `barStacked`, `line`, `area`, `pie`, `doughnut` and `scatter` without re-entering data.	**Alterar tipo de gráfico:** alterne entre `column`, `columnStacked`, `bar`, `barStacked`, `line`, `area`, `pie`, `doughnut` e `scatter` sem redigitar os dados.
 	**Edit Data:** open the chart's data table to edit category names and numeric values for each series.	**Editar dados:** abra a tabela de dados do gráfico para editar nomes de categorias e valores numéricos de cada série.
