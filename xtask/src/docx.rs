@@ -80,11 +80,12 @@ pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<Pa
     let mut deferred_headings = BTreeSet::new();
     let mut last_short_starts = Vec::new();
     let mut last_short_headings = Vec::new();
+    let mut last_markdown = String::new();
     let mut last_pdf = Vec::new();
     let mut converged = false;
     for _pass in 0..MAX_DEFERRAL_PASSES {
         let (markdown, mut commands, expected_tables, expected_headings) = script_with_deferred(edition, &deferred_tables, &deferred_headings);
-        let source = write("md", markdown)?;
+        let source = write("md", markdown.clone())?;
         let mut steps = vec![json!({"command": "layout.size", "params": {"name": "A4"}})];
         steps.append(&mut commands);
         let job = write("json", json!({"file": source, "commands": steps, "save": [docx]}).to_string())?;
@@ -103,6 +104,7 @@ pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<Pa
             &mut deferred_tables,
             &mut deferred_headings,
         )? {
+            last_markdown = markdown;
             last_pdf = pdf_bytes;
             converged = true;
             break;
@@ -116,7 +118,8 @@ pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<Pa
     }
     nothing_lost(edition, &wordcraft.run(&["text", &docx.to_string_lossy()])?)?;
     let audit_dump = work.join(format!("{}.page-audit.json", edition.file_name));
-    audit_page_numbers(edition, wordcraft, &docx, &last_pdf, &audit_dump)?;
+    let expected_lists = markdown_list_summary(&last_markdown).total;
+    audit_page_numbers(edition, wordcraft, &docx, &last_pdf, &audit_dump, expected_lists)?;
     Ok(docx)
 }
 
@@ -1246,16 +1249,21 @@ fn nonbreaking_code(code: &str) -> String {
     out
 }
 
-/// Returns 1-based numbering IDs assigned by WordCraft's Markdown importer to bullet lists so we
-/// can override their default `Arial` bullet glyph font to `Inter` in place via `list.define`.
-fn bullet_list_ids(markdown: &str) -> Vec<usize> {
+struct MarkdownListSummary {
+    bullet_ids: Vec<usize>,
+    total: usize,
+}
+
+/// Derives 1-based numbering IDs assigned by WordCraft's Markdown importer to bullet lists
+/// alongside the total list count so `build()` can cross-check against `numbering.json`.
+fn markdown_list_summary(markdown: &str) -> MarkdownListSummary {
     #[derive(Clone, Copy, PartialEq, Eq)]
     enum Kind {
         Bullet,
         Decimal,
     }
-    let mut ids = Vec::new();
-    let mut count = 0usize;
+    let mut bullet_ids = Vec::new();
+    let mut total = 0usize;
     let mut in_fence = false;
     let mut prev: Option<Kind> = None;
     for line in markdown.lines() {
@@ -1266,13 +1274,11 @@ fn bullet_list_ids(markdown: &str) -> Vec<usize> {
             continue;
         }
         if in_fence || trimmed.is_empty() {
-            if !in_fence {
-                prev = None;
-            }
             continue;
         }
         let s = line.trim_start();
-        let kind = if s.starts_with("- ") || s.starts_with("* ") {
+        let indent = line.len() - s.len();
+        let kind = if s.starts_with("- ") || s.starts_with("* ") || s.starts_with("+ ") {
             Some(Kind::Bullet)
         } else if is_ordered_list_item(s) {
             Some(Kind::Decimal)
@@ -1280,16 +1286,24 @@ fn bullet_list_ids(markdown: &str) -> Vec<usize> {
             None
         };
         if let Some(k) = kind {
-            if prev != Some(k) {
-                count += 1;
+            if !(prev.is_some() && indent >= 2) && prev != Some(k) {
+                total += 1;
                 if k == Kind::Bullet {
-                    ids.push(count);
+                    bullet_ids.push(total);
                 }
+                prev = Some(k);
             }
+        } else if !(prev.is_some() && indent >= 2) {
+            prev = None;
         }
-        prev = kind;
     }
-    ids
+    MarkdownListSummary { bullet_ids, total }
+}
+
+/// Returns 1-based numbering IDs assigned by WordCraft's Markdown importer to bullet lists so we
+/// can override their default `Arial` bullet glyph font to `Inter` in place via `list.define`.
+fn bullet_list_ids(markdown: &str) -> Vec<usize> {
+    markdown_list_summary(markdown).bullet_ids
 }
 
 fn push_styled_blocks(markdown: &mut String, commands: &mut Vec<Value>, blocks: &[(&str, &str, &str)]) {
@@ -1331,11 +1345,11 @@ fn callout_parts(line: &str) -> Option<(&'static str, String)> {
 
 fn is_ordered_list_item(line: &str) -> bool {
     let digits = line.bytes().take_while(u8::is_ascii_digit).count();
-    digits > 0 && line.as_bytes().get(digits..digits + 2) == Some(b". ")
+    digits > 0 && matches!(line.as_bytes().get(digits..digits + 2), Some(b". ") | Some(b") "))
 }
 
 fn is_list_line(line: &str) -> bool {
-    line.starts_with("- ") || line.starts_with("* ") || is_ordered_list_item(line)
+    line.starts_with("- ") || line.starts_with("* ") || line.starts_with("+ ") || is_ordered_list_item(line)
 }
 
 fn is_plain_para_line(line: &str, in_references: bool) -> bool {
@@ -2158,14 +2172,75 @@ fn compare_listed_vs_pdf_pages(
     Ok(())
 }
 
+/// Fails loudly if derived bullet list IDs drift from the numbering tables WordCraft built
+/// (for instance leaving an `Arial` bullet level or overwriting an ordered list with `Inter`).
+fn audit_bullet_numbering(edition_name: &str, doc: &Value, expected_lists: usize) -> Result<(), String> {
+    let numbering = doc
+        .get("numbering")
+        .ok_or_else(|| format!("{edition_name}: missing numbering object in audit dump"))?;
+    let nums = numbering
+        .get("nums")
+        .and_then(Value::as_array)
+        .ok_or_else(|| format!("{edition_name}: missing numbering.nums array in audit dump"))?;
+    if nums.len() != expected_lists {
+        return Err(format!(
+            "{edition_name}: derived {expected_lists} Markdown lists but WordCraft built {} numbering entries",
+            nums.len()
+        ));
+    }
+    let abstracts = numbering
+        .get("abstracts")
+        .and_then(Value::as_array)
+        .ok_or_else(|| format!("{edition_name}: missing numbering.abstracts array in audit dump"))?;
+    for num in nums {
+        let num_id = num.get("id").and_then(Value::as_u64).unwrap_or(0);
+        let abstract_id = num
+            .get("abstractId")
+            .and_then(Value::as_u64)
+            .ok_or_else(|| format!("{edition_name}: numbering entry {num_id} missing abstractId"))?;
+        let abs = abstracts
+            .iter()
+            .find(|a| a.get("id").and_then(Value::as_u64) == Some(abstract_id))
+            .ok_or_else(|| format!("{edition_name}: missing abstractId {abstract_id} for numId {num_id}"))?;
+        let levels = abs
+            .get("levels")
+            .and_then(Value::as_array)
+            .ok_or_else(|| format!("{edition_name}: missing levels for abstractId {abstract_id}"))?;
+        let top_fmt = levels.first().and_then(|l| l.get("format")).and_then(Value::as_str);
+        for (idx, lvl) in levels.iter().enumerate() {
+            let fmt = lvl.get("format").and_then(Value::as_str);
+            let font = lvl.get("chr").and_then(|c| c.get("font")).and_then(Value::as_str);
+            if fmt == Some("bullet") && font != Some("Inter") {
+                return Err(format!(
+                    "{edition_name}: bullet numbering numId={num_id} level {idx} uses {font:?} instead of `Inter`"
+                ));
+            }
+            if top_fmt != Some("bullet") && font == Some("Inter") {
+                return Err(format!(
+                    "{edition_name}: ordered numbering numId={num_id} level {idx} was overwritten with `Inter`"
+                ));
+            }
+        }
+    }
+    Ok(())
+}
+
 /// Verifies that every page number listed in Contents and List of Figures matches its actual
 /// heading or figure caption page in the rendered PDF, and that entries keep dot-leader tabs.
-fn audit_page_numbers(edition: &Edition, wordcraft: &WordCraft, docx: &Path, pdf: &[u8], dump_path: &Path) -> Result<(), String> {
+fn audit_page_numbers(
+    edition: &Edition,
+    wordcraft: &WordCraft,
+    docx: &Path,
+    pdf: &[u8],
+    dump_path: &Path,
+    expected_lists: usize,
+) -> Result<(), String> {
     let raw = wordcraft
         .run(&["convert", &docx.to_string_lossy(), &dump_path.to_string_lossy()])
         .and_then(|_| fs::read_to_string(dump_path).map_err(|e| format!("{}: {e}", dump_path.display())));
     let _ = fs::remove_file(dump_path);
     let doc: Value = serde_json::from_str(&raw?).map_err(|e| format!("{}: {e}", dump_path.display()))?;
+    audit_bullet_numbering(&edition.file_name, &doc, expected_lists)?;
     let listed = parse_doc_listed_entries(&doc)?;
     let tree = PdfStructTree::parse(pdf)?;
     let outline = extract_pdf_outline(&tree)?;
@@ -2581,9 +2656,46 @@ mod tests {
     }
 
     #[test]
-    fn bullet_list_ids_tracks_markdown_lists_across_fences_and_blanks() {
-        let md = "1. Ord\n2. Ord\n\n- B1\n  - B1 sub\n\n```\n- inside fence\n```\n\n- B2\n1. Ord2\n";
+    fn bullet_list_ids_tracks_markdown_lists_across_fences_blanks_and_sublists() {
+        let md = "1. Ord\n2) Ord2\n\n- B1\n\n- Loose B1\n  1. Ordered sublist\n\n```\n- inside fence\n```\n\nPara breaks list.\n\n+ B2\n1. Ord2\n";
+        let summary = markdown_list_summary(md);
+        assert_eq!(summary.bullet_ids, vec![2, 3]);
+        assert_eq!(summary.total, 4);
         assert_eq!(bullet_list_ids(md), vec![2, 3]);
+    }
+
+    #[test]
+    fn audit_bullet_numbering_catches_count_drift_arial_and_ordered_override() {
+        let valid = json!({
+            "numbering": {
+                "nums": [
+                    {"id": 1, "abstractId": 0},
+                    {"id": 2, "abstractId": 1}
+                ],
+                "abstracts": [
+                    {"id": 0, "levels": [{"format": "bullet", "chr": {"font": "Inter"}}]},
+                    {"id": 1, "levels": [{"format": "decimal", "chr": {}}]}
+                ]
+            }
+        });
+        audit_bullet_numbering("book", &valid, 2).unwrap();
+        assert!(audit_bullet_numbering("book", &valid, 3).is_err());
+
+        let missed_arial = json!({
+            "numbering": {
+                "nums": [{"id": 1, "abstractId": 0}],
+                "abstracts": [{"id": 0, "levels": [{"format": "bullet", "chr": {"font": "Arial"}}]}]
+            }
+        });
+        assert!(audit_bullet_numbering("book", &missed_arial, 1).is_err());
+
+        let hit_ordered = json!({
+            "numbering": {
+                "nums": [{"id": 1, "abstractId": 0}],
+                "abstracts": [{"id": 0, "levels": [{"format": "decimal", "chr": {"font": "Inter"}}]}]
+            }
+        });
+        assert!(audit_bullet_numbering("book", &hit_ordered, 1).is_err());
     }
 
     #[test]
