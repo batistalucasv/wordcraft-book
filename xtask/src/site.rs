@@ -485,6 +485,9 @@ fn render_with_figure_prefix(
             *topic_id += 1;
             *chapter_topic += 1;
             source.push_str(&format!("## {chapter_num}.{chapter_topic} {rest} {{#t{topic_id}}}\n"));
+        } else if let Some(callout) = normalize_callout_line(line) {
+            source.push_str(&callout);
+            source.push('\n');
         } else {
             source.push_str(line);
             source.push('\n');
@@ -492,6 +495,22 @@ fn render_with_figure_prefix(
     }
     push_markdown(&mut out, &source);
     out
+}
+
+fn normalize_callout_line(line: &str) -> Option<String> {
+    for (prefix, bold_prefix) in [
+        ("Tip: ", "**Tip:** "),
+        ("Dica: ", "**Dica:** "),
+        ("Note: ", "**Note:** "),
+        ("Nota: ", "**Nota:** "),
+        ("Warning: ", "**Warning:** "),
+        ("Aviso: ", "**Aviso:** "),
+    ] {
+        if let Some(rest) = line.strip_prefix(prefix) {
+            return Some(format!("> {bold_prefix}{rest}"));
+        }
+    }
+    None
 }
 
 fn markdown_blocks(markdown: &str) -> Vec<String> {
@@ -856,6 +875,27 @@ mod tests {
         assert!(READ_STYLE.contains("--th-bg:#2e3a66;--th-ink:#eee"));
         assert!(STYLE.contains("--code-bg:#dde3f8") && STYLE.contains("code{font:"));
         assert!(READ_STYLE.contains("--code-bg:#2e3a66") && READ_STYLE.contains(".sheet-body code{font:"));
+
+        let unquoted = render(
+            "Tip: Inline tip.\n\nDica: Dica direta.\n\nNote: Inline note.\n\nAviso: Aviso direto.\n",
+            1,
+        );
+        assert!(
+            unquoted.contains("<blockquote class=\"callout-tip\">\n<p><strong>Tip:</strong> Inline tip.</p>"),
+            "{unquoted}"
+        );
+        assert!(
+            unquoted.contains("<blockquote class=\"callout-tip\">\n<p><strong>Dica:</strong> Dica direta.</p>"),
+            "{unquoted}"
+        );
+        assert!(
+            unquoted.contains("<blockquote>\n<p><strong>Note:</strong> Inline note.</p>"),
+            "{unquoted}"
+        );
+        assert!(
+            unquoted.contains("<blockquote class=\"callout-warn\">\n<p><strong>Aviso:</strong> Aviso direto.</p>"),
+            "{unquoted}"
+        );
     }
 
     #[test]
