@@ -12,7 +12,7 @@ The tab has ten groups, from left to right: **Proofing**, **Speech**, **Accessib
 
 The **Proofing** group helps you catch typos, pick better words and measure the length of your draft.
 
-![The Spelling and Grammar pane with suggestions for a misspelled word](figures/proofing-pane.png "A document page with a red wavy underline on misspelled words and the Proofing pane open showing suggestions, Ignore Once, Ignore All and Add to Dictionary")
+![The Proofing pane with spelling suggestions for a misspelled word](figures/proofing-pane.png "A document page with a red wavy underline on misspelled words and the Proofing pane open showing suggestions, Ignore Once, Ignore All and Add to Dictionary")
 
 ### Check spelling and grammar
 
@@ -70,7 +70,7 @@ The **Language** group has a **Translate** button. In WordCraft 0.21.0 this feat
 
 Comments let reviewers ask questions and leave notes in the margin without editing the document text itself.
 
-![A document with a threaded comment open in the Comments pane](figures/comments-pane.png "A document page with highlighted text linked to a comment thread in the Comments pane, showing Go to, Reply, Resolve and Delete controls")
+![A document with comments open in the Comments pane](figures/comments-pane.png "A document page with highlighted text linked to comments in the Comments pane, showing Go to, Reply, Resolve and Delete controls")
 
 ### Add, reply to and resolve comments
 
@@ -95,7 +95,7 @@ Use **Previous** and **Next** in **Review** > **Comments** to step from one comm
 
 When several people revise a document, *Track Changes* records every insertion, deletion and formatting change so the author can review each edit before making it permanent.
 
-![Tracked insertions, deletions and the Reviewing Pane](figures/track-changes.png "A document page with underlined insertions and struck-through deletions in color, changed lines in the margin, and Track Changes active on the Review tab")
+![Tracked insertions, deletions and changed lines in the margin](figures/track-changes.png "A document page with underlined insertions and struck-through deletions in color, changed lines in the margin, and Track Changes active on the Review tab")
 
 ### Turn tracking on and choose how markup appears
 
