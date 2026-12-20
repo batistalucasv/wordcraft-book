@@ -37,5 +37,17 @@ One row per figure and per text adapted from someone else.
 | `chapters/03-file/figures/pt-br/file-print.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 | `chapters/03-file/figures/pt-br/file-export.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 | `chapters/03-file/figures/pt-br/file-options.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/12-objects/figures/table-tabs.png` | English screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/12-objects/figures/picture-format.png` | English screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/12-objects/figures/shape-format.png` | English screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/12-objects/figures/diagrams-decorative.png` | English screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/12-objects/figures/equation-tab.png` | English screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/12-objects/figures/chart-design.png` | English screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/12-objects/figures/pt-br/table-tabs.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/12-objects/figures/pt-br/picture-format.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/12-objects/figures/pt-br/shape-format.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/12-objects/figures/pt-br/diagrams-decorative.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/12-objects/figures/pt-br/equation-tab.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/12-objects/figures/pt-br/chart-design.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 
 ArtCraft, WordCraft and the names, logos and icons of the Craft Apps are trademarks of ArtCraft and are not covered by this book's licence.

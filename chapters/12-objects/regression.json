@@ -22,7 +22,14 @@
     "2 12.7 Summary"
   ],
   "tables": [],
-  "figures": [],
+  "figures": [
+    "A WordCraft window with the caret inside a styled table showing the Table Design and Table Layout tabs",
+    "A document page with a picture selected showing Picture Format groups Adjust, Picture Styles, Accessibility and Size",
+    "A document page with connected shapes and a text box showing the Shape Format tab",
+    "A document page showing a multi-step process diagram alongside a decorative text title",
+    "A document with a formatted mathematical formula selected and the Equation tab showing Structures, Symbols and Conversions",
+    "A document page showing a chart with title and legend, with the Chart Design tab open"
+  ],
   "list_items": 46,
   "commands": {
     "canvas.expand": {
