@@ -6,13 +6,13 @@ The tab has ten groups, from left to right: **Proofing**, **Speech**, **Accessib
 
 > **Note:** In the shortcuts of this chapter, `Ctrl` is the Command key on macOS.
 
-![The Review tab of the ribbon with its groups from left to right](missing/review-tab.png "The WordCraft 0.21.0 window in the light theme with the Review tab open showing Proofing, Speech, Accessibility, Language, Comments, Tracking, Changes, Compare, Protect and Ink")
+![The Review tab of the ribbon with its groups from left to right](figures/review-tab.png "The WordCraft 0.21.0 window in the light theme with the Review tab open showing Proofing, Speech, Accessibility, Language, Comments, Tracking, Changes, Compare, Protect and Ink")
 
 ## Spelling and grammar
 
 The **Proofing** group helps you catch typos, pick better words and measure the length of your draft.
 
-![The Spelling and Grammar pane with suggestions for a misspelled word](missing/proofing-pane.png "A document page with a wavy underline on a misspelled word and the Spelling & Grammar pane open showing suggestions, Ignore All and Add to Dictionary")
+![The Spelling and Grammar pane with suggestions for a misspelled word](figures/proofing-pane.png "A document page with a red wavy underline on misspelled words and the Proofing pane open showing suggestions, Ignore Once, Ignore All and Add to Dictionary")
 
 ### Check spelling and grammar
 
@@ -70,7 +70,7 @@ The **Language** group has a **Translate** button. In WordCraft 0.21.0 this feat
 
 Comments let reviewers ask questions and leave notes in the margin without editing the document text itself.
 
-![A document with a threaded comment open in the Comments pane](missing/comments-pane.png "A document page with highlighted text linked to a comment thread in the Comments pane, showing Reply, Resolve and Delete controls")
+![A document with a threaded comment open in the Comments pane](figures/comments-pane.png "A document page with highlighted text linked to a comment thread in the Comments pane, showing Go to, Reply, Resolve and Delete controls")
 
 ### Add, reply to and resolve comments
 
@@ -95,7 +95,7 @@ Use **Previous** and **Next** in **Review** > **Comments** to step from one comm
 
 When several people revise a document, *Track Changes* records every insertion, deletion and formatting change so the author can review each edit before making it permanent.
 
-![Tracked insertions, deletions and the Reviewing Pane](missing/track-changes.png "A document page with underlined insertions and struck-through deletions in color, changed lines in the margin, and the Reviewing Pane open")
+![Tracked insertions, deletions and the Reviewing Pane](figures/track-changes.png "A document page with underlined insertions and struck-through deletions in color, changed lines in the margin, and Track Changes active on the Review tab")
 
 ### Turn tracking on and choose how markup appears
 
@@ -120,7 +120,7 @@ The **Changes** group lets you decide the fate of each tracked edit one by one o
 
 When someone sends back an edited copy without turning on Track Changes, you can still see every difference by comparing the two files.
 
-![Two versions compared with differences marked as tracked changes](missing/compare-documents.png "A compared document showing differences between an original and a revised file as tracked insertions and deletions")
+![Two versions compared with differences marked as tracked changes](figures/compare-documents.png "A compared document showing differences between an original and a revised file as tracked insertions and deletions with changed lines in the margin")
 
 ### Compare or combine two documents
 

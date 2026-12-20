@@ -26,7 +26,13 @@
     "2 10.9 Summary"
   ],
   "tables": [],
-  "figures": [],
+  "figures": [
+    "The WordCraft 0.21.0 window in the light theme with the Review tab open showing Proofing, Speech, Accessibility, Language, Comments, Tracking, Changes, Compare, Protect and Ink",
+    "A document page with a red wavy underline on misspelled words and the Proofing pane open showing suggestions, Ignore Once, Ignore All and Add to Dictionary",
+    "A document page with highlighted text linked to a comment thread in the Comments pane, showing Go to, Reply, Resolve and Delete controls",
+    "A document page with underlined insertions and struck-through deletions in color, changed lines in the margin, and Track Changes active on the Review tab",
+    "A compared document showing differences between an original and a revised file as tracked insertions and deletions with changed lines in the margin"
+  ],
   "list_items": 37,
   "commands": {
     "file.accessibility": {
