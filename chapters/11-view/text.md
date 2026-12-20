@@ -6,13 +6,13 @@ The tab holds nine groups, from left to right: **Views**, **Immersive**, **Page 
 
 > **Note:** In the shortcuts of this chapter, `Ctrl` is the Command key on macOS.
 
-![The View tab of the ribbon with its groups from left to right](missing/view-tab.png "The WordCraft 0.21.0 window in the light theme with the View tab open showing Views, Immersive, Page Movement, Show, Zoom, Dark Mode, Window, Macros and Templates")
+![The View tab of the ribbon with its groups from left to right](figures/view-tab.png "The WordCraft 0.21.0 window in the light theme with the View tab open showing Views, Immersive, Page Movement, Show, Zoom, Dark Mode, Window, Macros and Templates")
 
 ## Views
 
 Different stages of writing call for different views. WordCraft lets you move between layout, reading, outline and plain-source views at any time.
 
-![Read Mode showing the reading bar and clean page columns](missing/read-mode.png "A document open in Read Mode with the top reading bar displaying Reading Column Width, Reading Text Size, Reading Line Spacing, Reading Page Color and Navigation Pane")
+![Read Mode showing the reading bar and clean page columns](figures/read-mode.png "A document open in Read Mode with the top reading bar displaying Column width, Text size, Line spacing, Page color and Navigation Pane, and three page columns")
 
 ### Choose a document view
 
@@ -56,7 +56,7 @@ You can also drag the zoom slider or click the percentage at the right end of th
 
 The **Show** group toggles on-screen guides and navigation panels that help you lay out and inspect a document.
 
-![The Navigation Pane showing Headings, Pages and Results beside the page](missing/navigation-pane.png "A document window with Ruler, Gridlines and the Navigation Pane enabled under View > Show")
+![The Navigation Pane showing Headings, Pages and Results beside the page](figures/navigation-pane.png "A document window with Ruler, Gridlines and the Navigation Pane enabled under View > Show, showing Headings, Pages and Results")
 
 ### Toggle guides, panes and field codes
 
@@ -96,7 +96,7 @@ Two extra groups sit at the right end of **View**:
 
 **Outline** view turns your document into a collapsible tree of headings and body paragraphs so you can see the whole structure at a glance and reorganize sections without cutting and pasting.
 
-![Outline view with collapsed sections and the Outlining tab open](missing/outlining-tab.png "A document in Outline view showing heading level markers, collapsed subheadings and the Outlining tab with Outline Tools")
+![Outline view with collapsed sections and the Outlining tab open](figures/outlining-tab.png "A document in Outline view showing heading level markers, collapsed subheadings and the Outlining tab with Outline Tools")
 
 ### Promote, demote and move sections
 
