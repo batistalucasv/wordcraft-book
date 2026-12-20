@@ -69,5 +69,9 @@ One row per figure and per text adapted from someone else.
 | `chapters/05-insert/figures/pt-br/insert-header-edit.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 | `chapters/05-insert/figures/pt-br/insert-decorative-text.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 | `chapters/05-insert/figures/pt-br/insert-symbol-dialog.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/07-layout/figures/layout-tab.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/07-layout/figures/arrange-group.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/07-layout/figures/pt-br/layout-tab.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/07-layout/figures/pt-br/arrange-group.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 
 ArtCraft, WordCraft and the names, logos and icons of the Craft Apps are trademarks of ArtCraft and are not covered by this book's licence.
