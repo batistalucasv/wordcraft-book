@@ -12,7 +12,7 @@ One idea runs through the whole chapter: most page settings do not belong to the
 
 A page has a size, a direction and four margins. You find the three tools for them side by side in **Layout** > **Page Setup**. They change the section that holds the cursor. In a document with no section breaks, that is the whole document.
 
-![The Layout tab, with the Page Setup, Paragraph and Arrange groups](missing/layout-tab.png "The WordCraft 0.21.0 window with the Layout tab open: the Page Setup group (Text Direction, Margins, Orientation, Size, Columns, Breaks, Line Numbers, Hyphenation, Fit One Page), the Paragraph group and the Arrange group")
+![The Layout tab, with the Page Setup, Paragraph and Arrange groups](figures/layout-tab.png "The WordCraft 0.21.0 window in the light theme with the Layout tab open: the Page Setup group (Text Direction, Margins, Orientation, Size, Columns, Breaks, Line Numbers, Hyphenation, Fit One Page), the Paragraph group and the Arrange group")
 
 ### Set the white space around the text
 
@@ -329,7 +329,7 @@ The **Arrange** group works on pictures, shapes and text boxes. Click an object 
 
 An object can sit **in line** with the text, as if it were a big letter. Or it can **float**, which means it has its own place on the page and the text moves around it. The group also sets the order in which objects overlap.
 
-![The Arrange group of the Layout tab with a shape selected](missing/arrange-group.png "The Layout tab with a rectangle selected in the document and the Arrange group in view: Position, Wrap Text, Bring Forward, Send Backward, Selection Pane, Align, Group and Rotate")
+![The Arrange group of the Layout tab with a shape selected](figures/arrange-group.png "The Layout tab with a rectangle selected in the document and the Arrange group active: Position, Wrap Text, Bring Forward, Send Backward, Selection Pane, Align, Group and Rotate")
 
 ### Place an object on the page
 

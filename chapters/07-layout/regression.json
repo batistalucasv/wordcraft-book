@@ -30,7 +30,10 @@
   "tables": [
     "7x3"
   ],
-  "figures": [],
+  "figures": [
+    "The WordCraft 0.21.0 window in the light theme with the Layout tab open: the Page Setup group (Text Direction, Margins, Orientation, Size, Columns, Breaks, Line Numbers, Hyphenation, Fit One Page), the Paragraph group and the Arrange group",
+    "The Layout tab with a rectangle selected in the document and the Arrange group active: Position, Wrap Text, Bring Forward, Send Backward, Selection Pane, Align, Group and Rotate"
+  ],
   "list_items": 98,
   "commands": {
     "arrange.align": {

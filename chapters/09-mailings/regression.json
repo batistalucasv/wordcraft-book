@@ -19,7 +19,13 @@
     "2 9.6 Summary"
   ],
   "tables": [],
-  "figures": [],
+  "figures": [
+    "The WordCraft 0.21.0 window in the light theme with the Mailings tab open: Create, Start Mail Merge, Write & Insert Fields, Preview Results and Finish",
+    "The Edit Recipient List window in the light theme showing a table of recipients with column headers, Filter and Sort controls",
+    "A document page showing merge fields such as «First Name», an Address Block, a Greeting Line and a shaded IF rule, with Mailings > Write & Insert Fields visible",
+    "The Mailings tab with Preview Results active showing record 1 filled with real recipient data, and the First, Previous, Next, Last, Go to Record and Finish & Merge buttons",
+    "A document page showing a formatted Envelope #10 or A4 label grid created from Mailings > Create"
+  ],
   "list_items": 44,
   "commands": {
     "mailings.addressBlock": {

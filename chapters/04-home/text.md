@@ -2,7 +2,7 @@
 
 The Home tab is the one you use most. It holds the buttons for the everyday work of writing: moving text around, changing how letters look, and shaping paragraphs. When a document opens, this tab is already in front of you.
 
-![The Home tab of the ribbon, with its groups from left to right](missing/home-tab.png "The whole ribbon in the light theme with the Home tab open: the Clipboard, Font and Paragraph groups visible, the pointer resting on no button")
+![The Home tab of the ribbon, with its groups from left to right](figures/home-tab.png "The WordCraft ribbon in the light theme with the Home tab open, showing Clipboard, Font, Paragraph, Paragraph Tools, Styles, Editing, Voice and Editor")
 
 The tab is a row of groups. Each group has a name under its buttons. Some groups have a small arrow at a corner. This arrow is the **dialog launcher**: it opens a window or a pane with the settings of that group. The three groups described here come first, in this order:
 
@@ -87,7 +87,7 @@ WordCraft remembers the items that you copy or cut during the session. The *Clip
 
 To open it, press the dialog launcher in the corner of the Clipboard group. The pane opens at the side of the page.
 
-![The Clipboard pane](missing/clipboard-pane.png "The Clipboard pane open at the left of a document, showing a Paste All and a Clear All button above a list of three collected items, each with a small close button")
+![The Clipboard pane](figures/clipboard-pane.png "The Clipboard pane open at the left of a document, showing Paste All and Clear All above three collected items with individual close buttons")
 
 The pane has these parts:
 
@@ -285,7 +285,7 @@ The *Font* window holds the character settings of the group in one place. It is 
 
 To open it, press the dialog launcher of the Font group, choose **More Underlines…** in the Underline menu, or press Ctrl+D.
 
-![The Font window](missing/font-dialog.png "The Font window open over a document with a word selected, showing the font, size, color and spacing boxes, the Effects box with nine check boxes, and the Preview box")
+![The Font window](figures/font-dialog.png "The Font window open over a document with one word selected, showing font, size, color, spacing, Effects check boxes and Preview")
 
 The window has these parts:
 
@@ -413,7 +413,7 @@ The *Paragraph* window gathers the paragraph settings in one place, with exact n
 
 To open it, press the dialog launcher of the Paragraph group, or choose **Line Spacing Options…** in the Line and Paragraph Spacing menu.
 
-![The Paragraph window](missing/paragraph-dialog.png "The Paragraph window on its Indents and Spacing tab, with a paragraph selected, showing the alignment, indentation, spacing and line spacing boxes and the Preview")
+![The Paragraph window](figures/paragraph-dialog.png "The Paragraph window on its Indents and Spacing tab with a paragraph selected, showing alignment, indentation, spacing, line spacing and Preview")
 
 The window has three tabs. If more than one paragraph is selected and they differ in a setting, that box starts empty. A box that you do not touch leaves each paragraph as it was.
 
@@ -490,7 +490,7 @@ A list turns a run of paragraphs into clear points or steps. The three list butt
 
 Each button has two parts. Pressing the button itself turns that kind of list on or off for the selected paragraphs. Pressing the small arrow beside it opens a menu of styles and list tools.
 
-![A multilevel list on the page with the Multilevel List menu open](missing/home-lists.png "The document page showing a three-level list in the light theme, with the Multilevel List menu open under Home > Paragraph")
+![A multilevel list on the page with the Multilevel List menu open](figures/home-lists.png "The WordCraft document page in the light theme showing a three-level list with the Multilevel List dropdown menu open under Home > Paragraph")
 
 ### Bulleted lists
 
@@ -534,7 +534,7 @@ To move an item to another level, open the **Multilevel List** menu and choose *
 
 A style is a named bundle of formatting. Instead of setting font, size, bold and spacing by hand on every heading, you apply one style, and every paragraph with that style stays consistent.
 
-![The Styles gallery on the Home tab and the Styles pane open beside the page](missing/home-styles.png "The WordCraft window in the light theme with Home > Styles visible and the Styles pane docked on the right")
+![The Styles gallery on the Home tab and the Styles pane open beside the page](figures/home-styles.png "The WordCraft window in the light theme with the Home > Styles gallery visible at the top and the Styles pane docked on the right")
 
 ### Apply a style from the gallery
 
@@ -597,7 +597,7 @@ The pane splits into **Paragraph** and **Characters**. Each section shows the ap
 
 The **Editing** group at the right end of **Home** holds tools to search for text, replace it, jump to a place in the document and select text.
 
-![The Find and Replace window on the Replace tab with Search Options open](missing/home-find-replace.png "The Find and Replace window in the light theme on the Replace tab, with Search Options expanded")
+![The Find and Replace window on the Replace tab with Search Options open](figures/home-find-replace.png "The Find and Replace window in the light theme on the Replace tab with Search Options expanded")
 
 ### Find text in the Navigation pane
 

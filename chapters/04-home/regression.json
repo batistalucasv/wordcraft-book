@@ -59,7 +59,15 @@
     "10x2",
     "5x2"
   ],
-  "figures": [],
+  "figures": [
+    "The WordCraft ribbon in the light theme with the Home tab open, showing Clipboard, Font, Paragraph, Paragraph Tools, Styles, Editing, Voice and Editor",
+    "The Clipboard pane open at the left of a document, showing Paste All and Clear All above three collected items with individual close buttons",
+    "The Font window open over a document with one word selected, showing font, size, color, spacing, Effects check boxes and Preview",
+    "The Paragraph window on its Indents and Spacing tab with a paragraph selected, showing alignment, indentation, spacing, line spacing and Preview",
+    "The WordCraft document page in the light theme showing a three-level list with the Multilevel List dropdown menu open under Home > Paragraph",
+    "The WordCraft window in the light theme with the Home > Styles gallery visible at the top and the Styles pane docked on the right",
+    "The Find and Replace window in the light theme on the Replace tab with Search Options expanded"
+  ],
   "list_items": 120,
   "commands": {
     "edit.advancedFind": {

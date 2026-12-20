@@ -10,7 +10,7 @@ This chapter covers those contextual tabs: **Table Design** and **Table Layout**
 
 When the caret is inside a table, two tabs appear at the right end of the tab strip: **Table Design** (colors, borders and table styles) and **Table Layout** (rows, columns, cell sizes, alignment and formulas).
 
-![The Table Design and Table Layout tabs with a styled table selected](missing/table-tabs.png "A WordCraft window with the caret inside a styled table showing the Table Design and Table Layout tabs")
+![The Table Design tab open with a styled Quarterly Project Budget table selected and Table Layout beside it in the tab strip](figures/table-tabs.png "A WordCraft window with the caret inside a styled table showing the Table Design and Table Layout tabs")
 
 ### Style a table, shade cells and draw borders
 
@@ -46,7 +46,7 @@ The remaining groups of **Table Layout** control text inside cells and table-wid
 
 Selecting any picture opens the **Picture Format** tab, with tools to adjust lighting and colors, crop edges, add frames and set exact dimensions.
 
-![The Picture Format tab with a cropped and framed picture selected](missing/picture-format.png "A document page with a picture selected showing Picture Format groups Adjust, Picture Styles, Accessibility and Size")
+![The Picture Format tab showing Adjust, Picture Styles, Accessibility, Arrange and Size with a cropped and framed landscape picture selected](figures/picture-format.png "A document page with a picture selected showing Picture Format groups Adjust, Picture Styles, Accessibility and Size")
 
 ### Adjust brightness, color, effects and background
 
@@ -74,7 +74,7 @@ For positioning, wrapping text around a picture, stacking, aligning and rotating
 
 Selecting a shape, connector, text box or drawing canvas opens **Shape Format**.
 
-![The Shape Format tab with shapes and connectors on a page](missing/shape-format.png "A document page with connected shapes and a text box showing the Shape Format tab")
+![Two rounded-rectangle shapes joined by a connector arrow above a callout text box with the Shape Format tab open](figures/shape-format.png "A document page with connected shapes and a text box showing the Shape Format tab")
 
 ### Change shapes, style fills and connect objects
 
@@ -105,7 +105,7 @@ When shapes sit inside a **drawing canvas** (**Shape Format** > **Drawing Canvas
 
 WordCraft provides dedicated tools for structured visual diagrams and stylized display headings.
 
-![A process diagram and a decorative heading on the page](missing/diagrams-decorative.png "A document page showing a multi-step process diagram alongside a decorative text title")
+![An arched decorative heading above a four-step process diagram with the Diagram Design tab open](figures/diagrams-decorative.png "A document page showing a multi-step process diagram alongside a decorative text title")
 
 ### Edit diagrams and change layouts
 
@@ -129,7 +129,7 @@ When decorative text (inserted from **Insert** > **Text** > **Decorative Text**)
 
 Whenever the caret is inside an equation (inserted via **Insert** > **Symbols** > **Equation** or `Alt+=`), the **Equation** tab appears.
 
-![The Equation tab with structures, symbols and a display equation](missing/equation-tab.png "A document with a formatted mathematical formula selected and the Equation tab showing Structures, Symbols and Conversions")
+![Two display equations with the quadratic formula focused and the Equation tab open showing Tools, Symbols and Structures](figures/equation-tab.png "A document with a formatted mathematical formula selected and the Equation tab showing Structures, Symbols and Conversions")
 
 ### Build formulas with structures, symbols and LaTeX
 
@@ -148,7 +148,7 @@ Note that **Ink Equation** (drawing a formula with a pen or pointer) is only ava
 
 Selecting a chart created in WordCraft opens **Chart Design**, where you can change the chart type, update numbers and toggle labels.
 
-![The Chart Design tab with a column chart and data labels](missing/chart-design.png "A document page showing a chart with title and legend, with the Chart Design tab open")
+![A column chart with title, bottom legend and data labels selected under the Chart Design tab](figures/chart-design.png "A document page showing a chart with title and legend, with the Chart Design tab open")
 
 ### Change chart type, data and labels
 

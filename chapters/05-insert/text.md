@@ -6,7 +6,7 @@ The tab has eight groups: **Pages**, **Tables**, **Illustrations**, **Links**, *
 
 This chapter is only about putting things *in*. When a table, picture, shape, equation or chart is already in the document, you change how it looks with the tabs that appear for it. Chapter 12 explains those. Tables of contents, notes and captions are in chapter 8.
 
-![The Insert tab, with its eight groups from Pages to Symbols](missing/insert-tab.png "The WordCraft 0.21.0 window in the light theme with the Insert tab open, so that all eight groups are visible: Pages, Tables, Illustrations, Links, Comments, Header & Footer, Text and Symbols")
+![The Insert tab, with its eight groups from Pages to Symbols](figures/insert-tab.png "The WordCraft 0.21.0 window in the light theme with the Insert tab open, showing all eight groups: Pages, Tables, Illustrations, Links, Comments, Header & Footer, Text and Symbols")
 
 Two things are true for almost every button in this chapter. First, an insert goes where the caret is. If text is selected, some buttons replace it and some keep it. The sections say which. Second, every insert is one undo step, so **Ctrl+Z** takes it back at once.
 
@@ -33,7 +33,7 @@ The caret ends at the top of the cover page. Move the caret yourself if you want
 
 Limits in this version: there is only one cover design. Choosing it twice adds a second cover. The empty lines that place the title are real empty paragraphs, so a very long title pushes the rest of the cover down.
 
-![The Cover Page menu open over a new document](missing/insert-cover-page.png "The Insert tab with the Cover Page menu open and the Studio cover design under the pointer, over a document that has a few lines of text")
+![The Cover Page menu open over a new document](figures/insert-cover-page.png "The Insert tab with the Cover Page menu open and the Studio cover item highlighted, over a document with headings and body text")
 
 ### Add a blank page
 
@@ -135,7 +135,7 @@ The opposite command, *Convert to Text*, is on the **Table Layout** tab.
 
 These are samples to change, not live tools. Replace the text with your own. In this version the calendar always shows the same 31 days, in the same order. It does not look at the real month. If you need a true month, type the numbers yourself.
 
-![The Table menu open, with a grid of four columns and three rows highlighted](missing/insert-table-grid.png "The Insert tab with the Table menu open: the size grid with a 4 by 3 block of squares highlighted, the items Insert Table, Draw Table, Convert Text to Table and Quick Tables under it, and the preview table on the page behind the menu")
+![The Table menu open, with a grid of four columns and three rows highlighted](figures/insert-table-grid.png "The Insert tab with the Table menu open: the size grid with a 4 by 3 block of squares highlighted, Insert Table, Draw Table, Convert Text to Table and Quick Tables below it, and the preview table on the page")
 
 ## Illustrations
 
@@ -175,7 +175,7 @@ Below the grid, the menu has more items:
 
 A *drawing canvas* is a frame, 6 inches wide and 3 inches high at the start. While a canvas is selected, every shape, picture or text box that you insert goes *inside* it and stays selected. This keeps a whole drawing together, so that you can move it as one thing.
 
-![The Shapes menu with the nine shapes, the canvas item and the connectors](missing/insert-shapes-menu.png "The Insert tab with the Shapes menu open: the grid of nine shapes, then New Drawing Canvas and the six connectors under a divider")
+![The Shapes menu with the nine shapes, the canvas item and the connectors](figures/insert-shapes-menu.png "The Insert tab with the Shapes menu open, showing the grid of nine shapes, a divider, New Drawing Canvas and the six connectors")
 
 ### Add a small icon
 
@@ -246,7 +246,7 @@ The linked text takes the *Hyperlink* style, which makes it look like a link. Wh
 
 To follow a link, hold **Ctrl** and click it. A link to a place in the document moves the caret there. A web or email link opens in your browser or mail program. WordCraft follows only web (http and https) and email (mailto) links. It does not open any other kind, such as a link to a file or a program. This is on purpose, so that a document cannot start things on your computer.
 
-![The Insert Hyperlink dialog with Place in This Document chosen](missing/insert-link-dialog.png "The Insert Hyperlink dialog opened on a selected word, with Place in This Document chosen and the list showing the groups Headings and Bookmarks, and Text to display filled in")
+![The Insert Hyperlink dialog with Place in This Document chosen](figures/insert-link-dialog.png "The Insert Hyperlink dialog opened on a selected word, with Place in This Document chosen, Text to display filled in, and the list showing Top of the Document, Headings and Bookmarks")
 
 > **Tip:** A link to a heading or a bookmark stays correct when you move the text, because it points to the place and not to a page number.
 
@@ -298,7 +298,7 @@ The note shows your name and the date. It belongs to the words you selected, so 
 
 You can come back to a comment and edit it in the same box. Each card in the pane also has the buttons *Go to*, *Reply*, *Resolve* and *Delete*. The **Review** tab has the full tools.
 
-![The Comments pane next to a page, with a new comment being typed](missing/insert-comment-pane.png "The WordCraft window with a word selected on the page, the Comments pane open at the right, and a new comment card with the text box that shows the placeholder Add a comment")
+![The Comments pane next to a page, with a new comment being typed](figures/insert-comment-pane.png "The WordCraft window with a word selected on the page, the Comments pane open at the right, and a new comment card whose text box shows the placeholder Add a comment")
 
 ## Headers and footers
 
@@ -331,7 +331,7 @@ Choosing a design *replaces* what the header or footer holds. If you want to kee
 
 There is a faster way to enter: in Print Layout view, double-click in the top or bottom margin of a page. If the page has no header or footer yet, WordCraft makes one. If you leave it empty, the empty one is taken away again when you go back to the text, and it is never saved. To go back to the text, press **Esc** or double-click in the body of the page.
 
-![A page with its header being edited and the main text dimmed](missing/insert-header-edit.png "A page in Print Layout view with the caret in the header at the top, the text Quarterly report in it, and the Insert tab with the Header menu open showing Blank, Blank (Three Columns), Document Title, Edit Header and Remove Header")
+![A page with its header being edited and the main text dimmed](figures/insert-header-edit.png "A page in Print Layout view with the header open at the top showing Quarterly report, the main text dimmed, and the Insert tab with the Header menu open listing Blank, Blank (Three Columns), Document Title, Edit Header and Remove Header")
 
 > **Note:** If the document has sections, a header or footer that you add to the first section shows in all the sections that follow, unless you give them their own. Whether the first page or the even pages have different headers is chosen in the page setup, on the **Layout** tab.
 
@@ -390,7 +390,7 @@ You find it at **Insert** > **Text** > **Decorative Text**.
 
 The text is 36 points, bold, and centered. It sits in a frame that floats in front of the text, centered between the margins. The colors come from the theme of the document, so they change when you change the theme. To bend the text into an arch or a wave, or to change the fill and the outline, use the **Shape Format** tab.
 
-![The Decorative Text gallery with eight styles](missing/insert-decorative-text.png "The Insert tab with the Decorative Text menu open: a grid of eight style samples with their names")
+![The Decorative Text gallery with eight styles](figures/insert-decorative-text.png "The Insert tab with the Decorative Text menu open, showing a four-by-two grid of eight style samples")
 
 ### Make a drop cap
 
@@ -520,7 +520,7 @@ On the *Special Characters* tab, you get a table with the character, its name, a
 
 A symbol from a symbol font, such as Wingdings, remembers its font. If you change the font of the text later, the symbol stays the same.
 
-![The Symbol dialog on the Symbols tab with a grid of characters](missing/insert-symbol-dialog.png "The Symbol dialog open on the Symbols tab: the Font box, the Subset box, a grid of characters with one selected, the Recently used symbols row, the Character code box and the Insert and Close buttons")
+![The Symbol dialog on the Symbols tab with a grid of characters](figures/insert-symbol-dialog.png "The Symbol dialog open on the Symbols tab: the Font box, Subset box, character grid with one symbol selected, Recently used symbols row, Character code box, and Insert and Close buttons")
 
 ### Type a special character with the keyboard
 
