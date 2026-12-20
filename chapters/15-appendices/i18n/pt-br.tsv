@@ -651,7 +651,7 @@
 	Orientation	Orientação
 	Page direction: **Portrait** (taller than wide) or **Landscape** (wider than tall).	Direção da página: **Retrato** (mais alta do que larga) ou **Paisagem** (mais larga do que alta).
 	Outline view	Exibição Estrutura de tópicos
-	A structural view (**Ctrl+Alt+O**) showing headings as a collapsible hierarchy so sections can be promoted, demoted or reordered.	Uma exibição estrutural (**Ctrl+Alt+O**) que mostra os títulos como uma hierarquia recolhível para promover, rebaixar ou reordenar seções.
+	A structural view (`Ctrl+Alt+O`) showing headings as a collapsible hierarchy so sections can be promoted, demoted or reordered.	Uma exibição estrutural (`Ctrl+Alt+O`) que mostra os títulos como uma hierarquia recolhível para promover, rebaixar ou reordenar seções.
 	Overtype mode	Modo sobrescrever
 	An editing mode where newly typed characters overwrite existing characters to the right of the caret instead of pushing them forward.	Um modo de edição no qual os caracteres recém-digitados sobrescrevem os caracteres à direita do cursor em vez de empurrá-los para a frente.
 	Page break	Quebra de página

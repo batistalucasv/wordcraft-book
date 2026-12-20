@@ -394,7 +394,7 @@ This glossary explains the core document, formatting and open-source terms used 
 | ODT | OpenDocument Text (`.odt`), an open XML document format supported by WordCraft for opening and saving. |
 | Open source | Software whose source code is published under a license allowing anyone to read, modify and redistribute it within the license terms. |
 | Orientation | Page direction: **Portrait** (taller than wide) or **Landscape** (wider than tall). |
-| Outline view | A structural view (**Ctrl+Alt+O**) showing headings as a collapsible hierarchy so sections can be promoted, demoted or reordered. |
+| Outline view | A structural view (`Ctrl+Alt+O`) showing headings as a collapsible hierarchy so sections can be promoted, demoted or reordered. |
 | Overtype mode | An editing mode where newly typed characters overwrite existing characters to the right of the caret instead of pushing them forward. |
 | Page break | A manual break (`Ctrl+Enter`) that ends the current page at the caret and starts the next page. |
 | Paragraph mark (`¶`) | Also called a pilcrow; the invisible character at the end of a paragraph that stores its paragraph formatting. |
