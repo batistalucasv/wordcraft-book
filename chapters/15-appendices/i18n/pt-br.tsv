@@ -702,7 +702,7 @@
 	A review mode (`Ctrl+Shift+E`) that records insertions, deletions and formatting edits by author so each change can be accepted or rejected.	Um modo de revisão (`Ctrl+Shift+E`) que registra inserções, exclusões e edições de formatação por autor para que cada alteração possa ser aceita ou rejeitada.
 	Unicode	Unicode
 	The international standard assigning a unique hexadecimal code point to every character; toggled from hex at the caret with `Alt+X`.	O padrão internacional que atribui um código hexadecimal único a cada caractere; alternado a partir do hexadecimal no cursor com `Alt+X`.
-	Pale background text placed behind every page in a section, such as `DRAFT` or `CONFIDENTIAL`.	Texto claro de fundo colocado atrás de cada página de uma seção, como `DRAFT` ou `CONFIDENTIAL`.
+	Pale background text placed behind every page in a section, such as `DRAFT` or `CONFIDENTIAL`.	Texto claro de fundo colocado atrás de cada página de uma seção, como `RASCUNHO` ou `CONFIDENCIAL`.
 	Widow and orphan control	Controle de linhas órfãs e viúvas
 	A paragraph pagination rule that prevents a single first or last line of a paragraph from sitting alone at the bottom or top of a page.	Uma regra de paginação de parágrafo que impede que uma única primeira ou última linha fique sozinha no fim ou no topo de uma página.
 	Wrap text	Quebra automática de texto
