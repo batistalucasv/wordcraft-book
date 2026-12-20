@@ -80,6 +80,7 @@ pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<Pa
     let mut deferred_headings = BTreeSet::new();
     let mut last_short_starts = Vec::new();
     let mut last_short_headings = Vec::new();
+    let mut last_pdf = Vec::new();
     let mut converged = false;
     for _pass in 0..MAX_DEFERRAL_PASSES {
         let (markdown, mut commands, expected_tables, expected_headings) = script_with_deferred(edition, &deferred_tables, &deferred_headings);
@@ -90,7 +91,8 @@ pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<Pa
         wordcraft.run(&["run", "--script", &job.to_string_lossy()])?;
         wordcraft.run(&["validate", &docx.to_string_lossy()])?;
         wordcraft.run(&["convert", "--strict", &docx.to_string_lossy(), &pdf.to_string_lossy()])?;
-        let audit = audit_pdf_tables(&fs::read(&pdf).map_err(|e| format!("{}: {e}", pdf.display()))?)?;
+        let pdf_bytes = fs::read(&pdf).map_err(|e| format!("{}: {e}", pdf.display()))?;
+        let audit = audit_pdf_tables(&pdf_bytes)?;
         last_short_starts.clone_from(&audit.short_starts);
         last_short_headings.clone_from(&audit.short_headings);
         if next_deferral_step(
@@ -101,6 +103,7 @@ pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<Pa
             &mut deferred_tables,
             &mut deferred_headings,
         )? {
+            last_pdf = pdf_bytes;
             converged = true;
             break;
         }
@@ -112,6 +115,8 @@ pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<Pa
         ));
     }
     nothing_lost(edition, &wordcraft.run(&["text", &docx.to_string_lossy()])?)?;
+    let audit_dump = work.join(format!("{}.page-audit.json", edition.file_name));
+    audit_page_numbers(edition, wordcraft, &docx, &last_pdf, &audit_dump)?;
     Ok(docx)
 }
 
@@ -907,7 +912,7 @@ fn script_with_deferred(
                 json!({
                     "style": "ListEntry",
                     "chr": {"font": "Inter", "size": 9.5, "color": "#2B47B5"},
-                    "para": {"spaceBefore": 1.0, "spaceAfter": 0.5}
+                    "para": {"indentRight": 36.0, "spaceBefore": 1.0, "spaceAfter": 0.5}
                 }),
             ),
         ]);
@@ -920,6 +925,9 @@ fn script_with_deferred(
         command("references.updateToc", json!({})),
         command("references.updateFields", json!({"all": true})),
     ]);
+    if has_figures {
+        commands.push(command("references.updateFigures", json!({})));
+    }
     for (fig_num, visible_caption) in figure_bookmarks {
         let entry = format!("{} {}: {}", edition.labels.figure, fig_num, visible_caption);
         commands.extend([
@@ -1730,6 +1738,42 @@ fn walk_struct_layout(
     }
 }
 
+struct PdfStructTree {
+    objects: HashMap<u32, String>,
+    struct_root: u32,
+    page_num_by_id: HashMap<u32, usize>,
+}
+
+impl PdfStructTree {
+    fn parse(pdf: &[u8]) -> Result<Self, String> {
+        let objects = parse_pdf_objects(pdf);
+        if objects.values().any(|d| has_pdf_name(d, "/Type", "/ObjStm")) {
+            return Err("PDF uses compressed /ObjStm object streams, which are unsupported by PDF audit".into());
+        }
+        let pages_root = objects
+            .iter()
+            .find(|(_, d)| has_pdf_name(d, "/Type", "/Pages") && !d.contains("/Parent"))
+            .map(|(&id, _)| id)
+            .ok_or_else(|| "PDF is missing an uncompressed root /Pages object".to_owned())?;
+        let struct_root = objects
+            .iter()
+            .find(|(_, d)| has_pdf_name(d, "/Type", "/StructTreeRoot"))
+            .map(|(&id, _)| id)
+            .ok_or_else(|| "PDF is missing /StructTreeRoot (untagged PDF)".to_owned())?;
+        let mut page_ids = Vec::new();
+        collect_page_ids(pages_root, &objects, &mut HashSet::new(), &mut page_ids);
+        if page_ids.is_empty() {
+            return Err("PDF /Pages tree yielded zero page objects".into());
+        }
+        let page_num_by_id = page_ids.into_iter().enumerate().map(|(idx, id)| (id, idx + 1)).collect();
+        Ok(Self {
+            objects,
+            struct_root,
+            page_num_by_id,
+        })
+    }
+}
+
 #[derive(Debug)]
 struct PdfTableAudit {
     table_count: usize,
@@ -1742,29 +1786,17 @@ struct PdfTableAudit {
 /// 1-based indices of multi-page tables whose first page holds `<= header + 1 row`, and 1-based
 /// indices of headings stranded at a page foot with `<= 3` MCIDs before continuing on the next page.
 fn audit_pdf_tables(pdf: &[u8]) -> Result<PdfTableAudit, String> {
-    let objects = parse_pdf_objects(pdf);
-    if objects.values().any(|d| has_pdf_name(d, "/Type", "/ObjStm")) {
-        return Err("PDF uses compressed /ObjStm object streams, which are unsupported by table pagination audit".into());
-    }
-    let pages_root = objects
-        .iter()
-        .find(|(_, d)| has_pdf_name(d, "/Type", "/Pages") && !d.contains("/Parent"))
-        .map(|(&id, _)| id)
-        .ok_or_else(|| "PDF is missing an uncompressed root /Pages object".to_owned())?;
-    let struct_root = objects
-        .iter()
-        .find(|(_, d)| has_pdf_name(d, "/Type", "/StructTreeRoot"))
-        .map(|(&id, _)| id)
-        .ok_or_else(|| "PDF is missing /StructTreeRoot (untagged PDF)".to_owned())?;
-    let mut page_ids = Vec::new();
-    collect_page_ids(pages_root, &objects, &mut HashSet::new(), &mut page_ids);
-    if page_ids.is_empty() {
-        return Err("PDF /Pages tree yielded zero page objects".into());
-    }
-    let page_num_by_id: HashMap<u32, usize> = page_ids.into_iter().enumerate().map(|(idx, id)| (id, idx + 1)).collect();
+    let tree = PdfStructTree::parse(pdf)?;
     let mut tables = Vec::new();
     let mut items = Vec::new();
-    walk_struct_layout(struct_root, &objects, &page_num_by_id, &mut HashSet::new(), &mut tables, &mut items);
+    walk_struct_layout(
+        tree.struct_root,
+        &tree.objects,
+        &tree.page_num_by_id,
+        &mut HashSet::new(),
+        &mut tables,
+        &mut items,
+    );
     let mut short_starts = Vec::new();
     for (idx, row_pages) in tables.iter().enumerate() {
         let Some(&first) = row_pages.first() else {
@@ -1811,6 +1843,243 @@ fn audit_pdf_tables(pdf: &[u8]) -> Result<PdfTableAudit, String> {
         short_starts,
         short_headings,
     })
+}
+
+#[derive(Clone, Copy)]
+enum OutlineTag {
+    H1(Option<usize>),
+    H2(Option<usize>),
+    Figure(Option<usize>),
+    Para(Option<usize>),
+}
+
+fn walk_struct_outline(oid: u32, tree: &PdfStructTree, visited: &mut HashSet<u32>, out: &mut Vec<OutlineTag>) {
+    if !visited.insert(oid) {
+        return;
+    }
+    let Some(dict) = tree.objects.get(&oid) else {
+        return;
+    };
+    let tag = if has_pdf_name(dict, "/S", "/H1") {
+        Some(OutlineTag::H1(first_page_of(oid, &tree.objects, &tree.page_num_by_id, 0)))
+    } else if has_pdf_name(dict, "/S", "/H2") {
+        Some(OutlineTag::H2(first_page_of(oid, &tree.objects, &tree.page_num_by_id, 0)))
+    } else if has_pdf_name(dict, "/S", "/Figure") {
+        Some(OutlineTag::Figure(first_page_of(oid, &tree.objects, &tree.page_num_by_id, 0)))
+    } else if has_pdf_name(dict, "/S", "/P") {
+        Some(OutlineTag::Para(first_page_of(oid, &tree.objects, &tree.page_num_by_id, 0)))
+    } else {
+        None
+    };
+    if let Some(t) = tag {
+        out.push(t);
+    }
+    for child in extract_array_or_single_refs(dict, "/K") {
+        walk_struct_outline(child, tree, visited, out);
+    }
+}
+
+#[derive(Debug)]
+struct PdfOutline {
+    headings: Vec<(u8, usize)>,
+    caption_pages: Vec<usize>,
+}
+
+/// Extracts `(level, pdf_page)` headings and chapter caption PDF pages from `/StructTreeRoot`.
+fn extract_pdf_outline(tree: &PdfStructTree) -> Result<PdfOutline, String> {
+    let mut tags = Vec::new();
+    walk_struct_outline(tree.struct_root, tree, &mut HashSet::new(), &mut tags);
+    let mut headings = Vec::new();
+    for tag in &tags {
+        match *tag {
+            OutlineTag::H1(Some(p)) => headings.push((1, p)),
+            OutlineTag::H2(Some(p)) => headings.push((2, p)),
+            OutlineTag::H1(None) | OutlineTag::H2(None) => return Err("PDF heading lacked a resolved /Pg page".into()),
+            OutlineTag::Figure(_) | OutlineTag::Para(_) => {}
+        }
+    }
+    let ch1_pdf_page = headings
+        .iter()
+        .find(|&&(lvl, _)| lvl == 1)
+        .map(|&(_, pg)| pg)
+        .ok_or_else(|| "PDF /StructTreeRoot has no /H1 chapter heading".to_owned())?;
+    let mut caption_pages = Vec::new();
+    for (idx, tag) in tags.iter().enumerate() {
+        let OutlineTag::Figure(fig_opt) = *tag else {
+            continue;
+        };
+        let fig_pg = fig_opt.ok_or_else(|| "PDF /Figure lacked a resolved /Pg page".to_owned())?;
+        if fig_pg < ch1_pdf_page {
+            continue;
+        }
+        let cap_pg = match tags.get(idx + 1).copied() {
+            Some(OutlineTag::Para(Some(p))) => p,
+            _ => return Err(format!("PDF /Figure on page {fig_pg} was not immediately followed by a /P caption")),
+        };
+        caption_pages.push(cap_pg);
+    }
+    Ok(PdfOutline { headings, caption_pages })
+}
+
+#[derive(Debug, PartialEq, Eq)]
+struct ListedEntry {
+    level: u8,
+    label: String,
+    page: usize,
+}
+
+#[derive(Debug, Default)]
+struct ListedNavigation {
+    toc: Vec<ListedEntry>,
+    lof: Vec<ListedEntry>,
+}
+
+fn has_right_dot_tab(block: &Value) -> bool {
+    block["props"]["tabs"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .any(|tab| tab["align"] == "right" && tab["leader"] == "dot")
+}
+
+fn extract_listed_page(block: &Value) -> Option<usize> {
+    let field_page = |only_pageref: bool| {
+        block["objects"].as_array().into_iter().flatten().find_map(|obj| {
+            if obj["type"] != "field" {
+                return None;
+            }
+            let is_pageref = obj["instr"].as_str().is_some_and(|s| s.trim_start().starts_with("PAGEREF"));
+            if only_pageref && !is_pageref {
+                return None;
+            }
+            obj["result"].as_str().and_then(|s| s.trim().parse::<usize>().ok())
+        })
+    };
+    if let Some(p) = field_page(true).or_else(|| field_page(false)) {
+        return Some(p);
+    }
+    let clean = block["text"].as_str().unwrap_or_default().replace('\u{fffc}', "");
+    let (_, page_str) = clean.rsplit_once('\t')?;
+    page_str.trim().parse::<usize>().ok()
+}
+
+fn extract_entry_label(block: &Value) -> String {
+    block["text"]
+        .as_str()
+        .unwrap_or_default()
+        .replace('\u{fffc}', "")
+        .split('\t')
+        .next()
+        .unwrap_or_default()
+        .trim()
+        .to_owned()
+}
+
+fn parse_doc_listed_entries(doc: &Value) -> Result<ListedNavigation, String> {
+    let mut nav = ListedNavigation::default();
+    for block in doc["body"].as_array().into_iter().flatten() {
+        if block["kind"] != "para" {
+            continue;
+        }
+        let style = block["props"]["style"].as_str().unwrap_or_default();
+        let level = match style {
+            "TOC1" => 1,
+            "TOC2" => 2,
+            "ListEntry" => 0,
+            _ => continue,
+        };
+        let label = extract_entry_label(block);
+        if !has_right_dot_tab(block) {
+            return Err(format!("{style} entry `{label}` is missing a right-aligned dot-leader tab stop"));
+        }
+        let page = extract_listed_page(block).ok_or_else(|| format!("{style} entry `{label}` is missing a numeric page number"))?;
+        let entry = ListedEntry { level, label, page };
+        if level == 0 {
+            nav.lof.push(entry);
+        } else {
+            nav.toc.push(entry);
+        }
+    }
+    Ok(nav)
+}
+
+fn compare_listed_vs_pdf_pages(
+    edition_name: &str,
+    listed: &ListedNavigation,
+    pdf_headings: &[(u8, usize)],
+    pdf_captions: &[usize],
+) -> Result<(), String> {
+    let ch1_pdf_page = pdf_headings
+        .iter()
+        .find(|&&(lvl, _)| lvl == 1)
+        .map(|&(_, pg)| pg)
+        .ok_or_else(|| format!("{edition_name}: PDF /StructTreeRoot has no /H1 chapter heading"))?;
+    let arabic_page = |pdf_pg: usize| -> Result<usize, String> {
+        pdf_pg
+            .checked_sub(ch1_pdf_page - 1)
+            .filter(|&p| p >= 1)
+            .ok_or_else(|| format!("{edition_name}: PDF page {pdf_pg} precedes chapter 1 (PDF p. {ch1_pdf_page})"))
+    };
+    if listed.toc.len() != pdf_headings.len() {
+        return Err(format!(
+            "{edition_name}: Contents has {} entries but rendered PDF has {} H1/H2 headings",
+            listed.toc.len(),
+            pdf_headings.len()
+        ));
+    }
+    for (entry, &(pdf_lvl, pdf_pg)) in listed.toc.iter().zip(pdf_headings) {
+        if entry.level != pdf_lvl {
+            return Err(format!(
+                "{edition_name}: Contents entry `{}` has level {} but PDF has H{pdf_lvl}",
+                entry.label, entry.level
+            ));
+        }
+        let actual = arabic_page(pdf_pg)?;
+        if entry.page != actual {
+            return Err(format!(
+                "{edition_name}: Contents mismatch for `{}`: listed p. {}, rendered PDF p. {actual}",
+                entry.label, entry.page
+            ));
+        }
+    }
+    if listed.lof.len() != pdf_captions.len() {
+        return Err(format!(
+            "{edition_name}: List of Figures has {} entries but rendered PDF has {} chapter figure captions",
+            listed.lof.len(),
+            pdf_captions.len()
+        ));
+    }
+    for (entry, &cap_pdf_pg) in listed.lof.iter().zip(pdf_captions) {
+        let actual = arabic_page(cap_pdf_pg)?;
+        if entry.page != actual {
+            return Err(format!(
+                "{edition_name}: List of Figures mismatch for `{}`: listed p. {}, rendered PDF p. {actual}",
+                entry.label, entry.page
+            ));
+        }
+    }
+    Ok(())
+}
+
+/// Verifies that every page number listed in Contents and List of Figures matches its actual
+/// heading or figure caption page in the rendered PDF, and that entries keep dot-leader tabs.
+fn audit_page_numbers(edition: &Edition, wordcraft: &WordCraft, docx: &Path, pdf: &[u8], dump_path: &Path) -> Result<(), String> {
+    let raw = wordcraft
+        .run(&["convert", &docx.to_string_lossy(), &dump_path.to_string_lossy()])
+        .and_then(|_| fs::read_to_string(dump_path).map_err(|e| format!("{}: {e}", dump_path.display())));
+    let _ = fs::remove_file(dump_path);
+    let doc: Value = serde_json::from_str(&raw?).map_err(|e| format!("{}: {e}", dump_path.display()))?;
+    let listed = parse_doc_listed_entries(&doc)?;
+    let tree = PdfStructTree::parse(pdf)?;
+    let outline = extract_pdf_outline(&tree)?;
+    compare_listed_vs_pdf_pages(&edition.file_name, &listed, &outline.headings, &outline.caption_pages)?;
+    println!(
+        "{}: Contents ({}) and List of Figures ({}) match rendered PDF",
+        edition.file_name,
+        listed.toc.len(),
+        listed.lof.len()
+    );
+    Ok(())
 }
 
 /// Validates PDF-to-Markdown table/heading alignment and advances deferral sets; returns `Ok(true)` once converged.
@@ -1993,6 +2262,21 @@ mod tests {
         assert!(
             xml.contains("w:styleId=\"Hyperlink\"") && xml.contains("w:color w:val=\"2B47B5\""),
             "Hyperlink must use #2B47B5"
+        );
+        let list_entry_style = styles_xml
+            .split("w:styleId=\"ListEntry\"")
+            .nth(1)
+            .and_then(|rest| rest.split("</w:style>").next())
+            .unwrap();
+        let right_dxa = list_entry_style
+            .split("w:right=\"")
+            .nth(1)
+            .and_then(|rest| rest.split('"').next())
+            .and_then(|v| v.parse::<u32>().ok())
+            .unwrap_or(0);
+        assert!(
+            right_dxa >= 600,
+            "ListEntry must keep >= 30pt right indent for dot leaders on wrapped lines (got {right_dxa} dxa): {list_entry_style}"
         );
         let doc_xml = xml
             .split("pkg:name=\"/word/document.xml\"")
@@ -2484,6 +2768,87 @@ Lead-in C:
         let lead_in = blocks.iter().find(|b| b["text"] == "Lead-in line:").unwrap();
         assert_ne!(lead_in["props"]["pageBreakBefore"], true, "lead-in should not also break: {lead_in}");
         let _ = fs::remove_dir_all(&dist);
+    }
+
+    #[test]
+    fn page_number_audit_catches_stale_contents_and_list_of_figures_entries() {
+        let doc = json!({
+            "body": [
+                {
+                    "kind": "para",
+                    "text": "1. Intro\t\u{fffc}",
+                    "props": {"style": "TOC1", "tabs": [{"align": "right", "leader": "dot", "pos": 462.8}]},
+                    "objects": [{"type": "field", "instr": "PAGEREF _Toc1 \\h", "result": "1"}]
+                },
+                {
+                    "kind": "para",
+                    "text": "1.1 First \u{fffc} topic\t\u{fffc}",
+                    "props": {"style": "TOC2", "tabs": [{"align": "right", "leader": "dot", "pos": 462.8}]},
+                    "objects": [
+                        {"type": "field", "instr": "REF _Other", "result": "99"},
+                        {"type": "field", "instr": "PAGEREF _Toc2 \\h", "result": "2"}
+                    ]
+                },
+                {
+                    "kind": "para",
+                    "text": "Figure 1: Window\t4",
+                    "props": {"style": "ListEntry", "tabs": [{"align": "right", "leader": "dot", "pos": 462.8}]}
+                }
+            ]
+        });
+        let listed = parse_doc_listed_entries(&doc).unwrap();
+        let pdf_headings = vec![(1, 10), (2, 11)];
+        let pdf_captions = vec![13];
+        compare_listed_vs_pdf_pages("en", &listed, &pdf_headings, &pdf_captions).unwrap();
+
+        let shifted_lof = compare_listed_vs_pdf_pages("en", &listed, &pdf_headings, &[15]).unwrap_err();
+        assert!(
+            shifted_lof.contains("List of Figures mismatch") && shifted_lof.contains("listed p. 4, rendered PDF p. 6"),
+            "{shifted_lof}"
+        );
+
+        let shifted_toc = compare_listed_vs_pdf_pages("en", &listed, &[(1, 10), (2, 12)], &pdf_captions).unwrap_err();
+        assert!(
+            shifted_toc.contains("Contents mismatch") && shifted_toc.contains("listed p. 2, rendered PDF p. 3"),
+            "{shifted_toc}"
+        );
+    }
+
+    #[test]
+    fn page_number_audit_requires_right_dot_leader_tabs() {
+        let missing_dots = json!({
+            "body": [
+                {
+                    "kind": "para",
+                    "text": "Figure 2: Long wrapped caption\t13",
+                    "props": {"style": "ListEntry", "tabs": []}
+                }
+            ]
+        });
+        let err = parse_doc_listed_entries(&missing_dots).unwrap_err();
+        assert!(err.contains("missing a right-aligned dot-leader tab stop"), "{err}");
+    }
+
+    #[test]
+    fn pdf_outline_walker_skips_cover_figure_and_maps_chapter_captions() {
+        let pdf = concat!(
+            "1 0 obj\n<< /Type /Pages /Kids [10 0 R 11 0 R 12 0 R] /Count 3 >>\nendobj\n",
+            "10 0 obj\n<< /Type /Page /Parent 1 0 R >>\nendobj\n",
+            "11 0 obj\n<< /Type /Page /Parent 1 0 R >>\nendobj\n",
+            "12 0 obj\n<< /Type /Page /Parent 1 0 R >>\nendobj\n",
+            "2 0 obj\n<< /Type /StructTreeRoot /K [20 0 R 21 0 R 22 0 R 23 0 R 24 0 R] >>\nendobj\n",
+            // Cover figure on page 1 (before H1 on page 2) must be ignored.
+            "20 0 obj\n<< /S /Figure /Pg 10 0 R >>\nendobj\n",
+            "21 0 obj\n<< /S /H1 /Pg 11 0 R >>\nendobj\n",
+            "22 0 obj\n<< /S /H2 /Pg 11 0 R >>\nendobj\n",
+            // Chapter figure starts on page 2, caption P lands on page 3.
+            "23 0 obj\n<< /S /Figure /Pg 11 0 R >>\nendobj\n",
+            "24 0 obj\n<< /S /P /Pg 12 0 R >>\nendobj\n",
+        );
+        let tree = PdfStructTree::parse(pdf.as_bytes()).unwrap();
+        let outline = extract_pdf_outline(&tree).unwrap();
+        assert_eq!(outline.headings, vec![(1, 2), (2, 2)]);
+        assert_eq!(outline.caption_pages, vec![3]);
     }
 
     #[test]
