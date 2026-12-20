@@ -6,7 +6,7 @@ The tab has five groups, from left to right: **Create**, **Start Mail Merge**, *
 
 > **Note:** In the shortcuts of this chapter, `Ctrl` is the Command key on macOS.
 
-![The Mailings tab of the ribbon with its groups from left to right](missing/mailings-tab.png "The WordCraft 0.21.0 window in the light theme with the Mailings tab open: Create, Start Mail Merge, Write & Insert Fields, Preview Results and Finish")
+![The Mailings tab of the ribbon showing Create, Start Mail Merge, Write & Insert Fields, Preview Results and Finish](figures/mailings-tab.png "The WordCraft 0.21.0 window in the light theme with the Mailings tab open: Create, Start Mail Merge, Write & Insert Fields, Preview Results and Finish")
 
 ## Mail merge
 
@@ -35,7 +35,7 @@ The choices are:
 
 Before WordCraft can fill in names or filter records, you must connect a list of recipients to the document.
 
-![The Edit Recipient List dialog showing rows, filter rules and sort order](missing/recipient-list.png "The Edit Recipient List window in the light theme showing a table of recipients with column headers, checkboxes, Filter and Sort controls")
+![The Edit Recipient List dialog showing recipient rows, merge-order numbers, filter and sort rules, and the Show only records that will be merged option](figures/recipient-list.png "The Edit Recipient List window in the light theme showing a table of recipients with column headers, checkboxes, Filter and Sort controls")
 
 ### Connect a list of recipients
 
@@ -65,7 +65,7 @@ Only the records that match your filter rules are used by **Preview Results**, *
 
 Once a recipient list is connected, the **Write & Insert Fields** group turns active so you can place data columns and conditional logic inside the document.
 
-![A letter with highlighted merge fields and an IF rule](missing/merge-fields.png "A document page showing highlighted merge fields such as «First Name», an Address Block and a Greeting Line, with Mailings > Write & Insert Fields visible")
+![A letter showing AddressBlock, GreetingLine, First Name and Company merge fields and an IF rule with Mailings > Write & Insert Fields open](figures/merge-fields.png "A document page showing highlighted merge fields such as «First Name», an Address Block and a Greeting Line, with Mailings > Write & Insert Fields visible")
 
 ### Insert individual fields, blocks and greetings
 
@@ -102,7 +102,7 @@ The five rules are:
 
 Before you produce dozens or hundreds of merged pages, check how real rows look in the layout and run an error check.
 
-![Preview Results active on a letter with record navigation controls](missing/preview-results.png "The Mailings tab with Preview Results active showing record 1 filled with real recipient data, and the First, Previous, Next, Last, Go to Record and Finish & Merge buttons")
+![Preview Results active on a letter showing record 1 filled with recipient data, record navigation controls and Finish & Merge](figures/preview-results.png "The Mailings tab with Preview Results active showing record 1 filled with real recipient data, and the First, Previous, Next, Last, Go to Record and Finish & Merge buttons")
 
 ### Preview records and find a recipient
 
@@ -128,7 +128,7 @@ The **Finish** group validates the fields and produces the final output.
 
 You do not need a full mail merge just to print one envelope or a sheet of return-address labels. The **Create** group on the left of **Mailings** builds both directly.
 
-![The Envelopes and Labels setup showing delivery address and label layout](missing/envelopes-labels.png "A document page showing a formatted Envelope #10 or A4 label grid created from Mailings > Create")
+![A formatted Envelope #10 document created from Mailings > Create showing return and delivery addresses](figures/envelopes-labels.png "A document page showing a formatted Envelope #10 or A4 label grid created from Mailings > Create")
 
 ### Print or add an envelope
 
