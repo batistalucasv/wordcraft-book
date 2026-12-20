@@ -63,6 +63,8 @@ impl WordCraft {
     }
 }
 
+const MAX_DEFERRAL_PASSES: usize = 8;
+
 /// Builds `<dist>/<file name>.docx` and `.pdf`, checks them and returns the docx.
 pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<PathBuf, String> {
     let work = dist.join(".work");
@@ -74,8 +76,10 @@ pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<Pa
     let docx = dist.join(format!("{}.docx", edition.file_name));
     let pdf = dist.join(format!("{}.pdf", edition.file_name));
     let mut deferred_tables = BTreeSet::new();
-    for _pass in 0..8 {
-        let (markdown, mut commands) = script_with_deferred(edition, &deferred_tables);
+    let mut last_short_starts = Vec::new();
+    let mut converged = false;
+    for _pass in 0..MAX_DEFERRAL_PASSES {
+        let (markdown, mut commands, expected_tables) = script_with_deferred(edition, &deferred_tables);
         let source = write("md", markdown)?;
         let mut steps = vec![json!({"command": "layout.size", "params": {"name": "A4"}})];
         steps.append(&mut commands);
@@ -83,11 +87,18 @@ pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<Pa
         wordcraft.run(&["run", "--script", &job.to_string_lossy()])?;
         wordcraft.run(&["validate", &docx.to_string_lossy()])?;
         wordcraft.run(&["convert", "--strict", &docx.to_string_lossy(), &pdf.to_string_lossy()])?;
-        let short_starts = short_start_tables(&fs::read(&pdf).map_err(|e| format!("{}: {e}", pdf.display()))?);
-        let added = short_starts.into_iter().filter(|t| deferred_tables.insert(*t)).count();
-        if added == 0 {
+        let audit = audit_pdf_tables(&fs::read(&pdf).map_err(|e| format!("{}: {e}", pdf.display()))?)?;
+        last_short_starts.clone_from(&audit.short_starts);
+        if next_deferral_step(&edition.file_name, expected_tables, &audit, &mut deferred_tables)? {
+            converged = true;
             break;
         }
+    }
+    if !converged {
+        return Err(format!(
+            "{}: table deferral did not converge within {MAX_DEFERRAL_PASSES} passes; remaining short-start tables: {last_short_starts:?}",
+            edition.file_name
+        ));
     }
     nothing_lost(edition, &wordcraft.run(&["text", &docx.to_string_lossy()])?)?;
     Ok(docx)
@@ -96,12 +107,14 @@ pub fn build(edition: &Edition, wordcraft: &WordCraft, dist: &Path) -> Result<Pa
 /// The Markdown WordCraft opens, and the commands that finish the book.
 #[cfg(test)]
 fn script(edition: &Edition) -> (String, Vec<Value>) {
-    script_with_deferred(edition, &BTreeSet::new())
+    let (markdown, commands, _) = script_with_deferred(edition, &BTreeSet::new());
+    (markdown, commands)
 }
 
 /// Like [`script`], deferring tables in `deferred_tables` onto the next page with their lead-in
 /// block so `wordcraft-cli 0.21.0` does not start them at a page foot with only `header + 1 row`.
-fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) -> (String, Vec<Value>) {
+/// Also returns the number of Markdown tables emitted so `build` can assert parity with `/S/Table`.
+fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) -> (String, Vec<Value>, usize) {
     let select = |marker: &str| json!({"command": "select.text", "params": {"text": marker}});
     let command = |id: &str, params: Value| json!({"command": id, "params": params});
     let cover_footer = edition.cover_footer();
@@ -868,7 +881,7 @@ fn script_with_deferred(edition: &Edition, deferred_tables: &BTreeSet<usize>) ->
             command("format.color", json!({"color": "2B47B5"})),
         ]);
     }
-    (markdown, commands)
+    (markdown, commands, tables)
 }
 
 struct CoverLayout {
@@ -1223,6 +1236,7 @@ fn chapter_table_break_targets(
             in_table = true;
         } else if line.starts_with("> ") || text::figure(line).is_some() || is_list_line(line) || (in_references && line.starts_with('[')) {
             in_table = false;
+            paras_since_heading += 1;
             last_heading = None;
             last_plain_para = None;
         } else {
@@ -1236,6 +1250,39 @@ fn chapter_table_break_targets(
 
 fn is_pdf_delim(b: u8) -> bool {
     b.is_ascii_whitespace() || matches!(b, b'/' | b'<' | b'>' | b'[' | b']' | b'(' | b')')
+}
+
+fn parse_stream_length(dict: &str) -> Option<usize> {
+    let after_key = find_pdf_key(dict, "/Length")?;
+    let mut tokens = dict[after_key..].split_whitespace();
+    let len_tok = tokens.next()?;
+    let second = tokens.next();
+    let third = tokens.next();
+    if second == Some("0") && third.is_some_and(|t| t.starts_with('R')) {
+        return None;
+    }
+    len_tok.parse::<usize>().ok()
+}
+
+fn find_line_token(haystack: &[u8], token: &[u8]) -> Option<(usize, usize)> {
+    let mut i = 0;
+    while i + token.len() <= haystack.len() {
+        let line_start = i == 0 || haystack[i - 1] == b'\n' || haystack[i - 1] == b'\r';
+        if line_start && haystack[i..].starts_with(token) {
+            let after = i + token.len();
+            if haystack.get(after) == Some(&b'\n') {
+                return Some((i, after + 1));
+            }
+            if haystack.get(after..after + 2) == Some(b"\r\n") {
+                return Some((i, after + 2));
+            }
+            if after == haystack.len() {
+                return Some((i, after));
+            }
+        }
+        i += 1;
+    }
+    None
 }
 
 /// Parses indirect object dictionaries from an uncompressed-object-stream PDF.
@@ -1260,32 +1307,41 @@ fn parse_pdf_objects(pdf: &[u8]) -> HashMap<u32, String> {
             i = j + 1;
             continue;
         };
-        let header_tail = pdf.get(j..).and_then(|rest| {
-            if rest.starts_with(b" 0 obj\n") {
-                Some(j + 7)
-            } else if rest.starts_with(b" 0 obj\r\n") {
-                Some(j + 8)
-            } else {
-                None
-            }
-        });
-        let Some(body_start) = header_tail else {
+        let body_start = if pdf.get(j..).is_some_and(|r| r.starts_with(b" 0 obj\n")) {
+            j + 7
+        } else if pdf.get(j..).is_some_and(|r| r.starts_with(b" 0 obj\r\n")) {
+            j + 8
+        } else {
             i = j + 1;
             continue;
         };
-        let Some(end_rel) = find_subslice(&pdf[body_start..], b"\nendobj") else {
-            break;
-        };
-        let body_end = body_start + end_rel;
-        let dict_end = find_subslice(&pdf[body_start..body_end], b"\nstream").map_or(body_end, |s| body_start + s);
-        objects.insert(id, String::from_utf8_lossy(&pdf[body_start..dict_end]).into_owned());
-        i = body_end + 7;
+        let stream_pos = find_line_token(&pdf[body_start..], b"stream");
+        let endobj_pos = find_line_token(&pdf[body_start..], b"endobj");
+        match (stream_pos, endobj_pos) {
+            (Some((s_rel, payload_rel)), Some((e_rel, _))) if s_rel < e_rel => {
+                let dict_str = String::from_utf8_lossy(&pdf[body_start..body_start + s_rel]).into_owned();
+                let payload_start = body_start + payload_rel;
+                let search_from = parse_stream_length(&dict_str)
+                    .and_then(|len| payload_start.checked_add(len))
+                    .filter(|&pos| pos <= pdf.len())
+                    .unwrap_or(payload_start);
+                let Some((_, endstream_after)) = find_line_token(&pdf[search_from..], b"endstream") else {
+                    break;
+                };
+                let Some((_, endobj_after)) = find_line_token(&pdf[search_from + endstream_after..], b"endobj") else {
+                    break;
+                };
+                objects.insert(id, dict_str);
+                i = search_from + endstream_after + endobj_after;
+            }
+            (_, Some((e_rel, e_after))) => {
+                objects.insert(id, String::from_utf8_lossy(&pdf[body_start..body_start + e_rel]).into_owned());
+                i = body_start + e_after;
+            }
+            _ => break,
+        }
     }
     objects
-}
-
-fn find_subslice(haystack: &[u8], needle: &[u8]) -> Option<usize> {
-    haystack.windows(needle.len()).position(|w| w == needle)
 }
 
 fn find_pdf_key(dict: &str, key: &str) -> Option<usize> {
@@ -1404,35 +1460,78 @@ fn walk_struct_tables(
     }
 }
 
-/// Returns 1-based table indices for multi-page tables whose first page holds at most `header + 1 row`.
-fn short_start_tables(pdf: &[u8]) -> Vec<usize> {
+#[derive(Debug)]
+struct PdfTableAudit {
+    table_count: usize,
+    short_starts: Vec<usize>,
+}
+
+/// Inspects a tagged PDF's `/StructTreeRoot` and returns the total `/S/Table` count alongside
+/// 1-based indices of multi-page tables whose first page holds at most `header + 1 row`.
+fn audit_pdf_tables(pdf: &[u8]) -> Result<PdfTableAudit, String> {
     let objects = parse_pdf_objects(pdf);
+    if objects.values().any(|d| has_pdf_name(d, "/Type", "/ObjStm")) {
+        return Err("PDF uses compressed /ObjStm object streams, which are unsupported by table pagination audit".into());
+    }
     let pages_root = objects
         .iter()
         .find(|(_, d)| has_pdf_name(d, "/Type", "/Pages") && !d.contains("/Parent"))
-        .map(|(&id, _)| id);
+        .map(|(&id, _)| id)
+        .ok_or_else(|| "PDF is missing an uncompressed root /Pages object".to_owned())?;
     let struct_root = objects
         .iter()
         .find(|(_, d)| has_pdf_name(d, "/Type", "/StructTreeRoot"))
-        .map(|(&id, _)| id);
-    let (Some(pages_root), Some(struct_root)) = (pages_root, struct_root) else {
-        return Vec::new();
-    };
+        .map(|(&id, _)| id)
+        .ok_or_else(|| "PDF is missing /StructTreeRoot (untagged PDF)".to_owned())?;
     let mut page_ids = Vec::new();
     collect_page_ids(pages_root, &objects, &mut HashSet::new(), &mut page_ids);
+    if page_ids.is_empty() {
+        return Err("PDF /Pages tree yielded zero page objects".into());
+    }
     let page_num_by_id: HashMap<u32, usize> = page_ids.into_iter().enumerate().map(|(idx, id)| (id, idx + 1)).collect();
     let mut tables = Vec::new();
     walk_struct_tables(struct_root, &objects, &page_num_by_id, &mut HashSet::new(), &mut tables);
-    tables
-        .into_iter()
-        .enumerate()
-        .filter_map(|(idx, row_pages)| {
-            let first = *row_pages.first()?;
-            let spans_pages = row_pages.iter().any(|&p| p != first);
-            let rows_on_first = row_pages.iter().filter(|&&p| p == first).count();
-            (spans_pages && rows_on_first <= 2).then_some(idx + 1)
-        })
-        .collect()
+    let mut short_starts = Vec::new();
+    for (idx, row_pages) in tables.iter().enumerate() {
+        let Some(&first) = row_pages.first() else {
+            return Err(format!("PDF /Table {} had zero /TR rows with a resolved /Pg page", idx + 1));
+        };
+        let spans_pages = row_pages.iter().any(|&p| p != first);
+        let rows_on_first = row_pages.iter().filter(|&&p| p == first).count();
+        if spans_pages && rows_on_first <= 2 {
+            short_starts.push(idx + 1);
+        }
+    }
+    Ok(PdfTableAudit {
+        table_count: tables.len(),
+        short_starts,
+    })
+}
+
+/// Validates PDF-to-Markdown table alignment and advances `deferred_tables`; returns `Ok(true)` once converged.
+fn next_deferral_step(
+    edition_name: &str,
+    expected_tables: usize,
+    audit: &PdfTableAudit,
+    deferred_tables: &mut BTreeSet<usize>,
+) -> Result<bool, String> {
+    if audit.table_count != expected_tables {
+        return Err(format!(
+            "{edition_name}: expected {expected_tables} PDF tables in /StructTreeRoot, found {}",
+            audit.table_count
+        ));
+    }
+    if audit.short_starts.is_empty() {
+        return Ok(true);
+    }
+    let added = audit.short_starts.iter().filter(|t| deferred_tables.insert(**t)).count();
+    if added == 0 {
+        return Err(format!(
+            "{edition_name}: table deferral stalled on already-deferred short-start tables {:?}",
+            audit.short_starts
+        ));
+    }
+    Ok(false)
 }
 
 /// Fails if the built docx contains any missing-illustration notice ("Illustration to come" or its translation).
@@ -1884,7 +1983,78 @@ endobj
 <</Type/StructElem/S/P/Pg 13 0 R/K[0]>>
 endobj
 "#;
-        assert_eq!(short_start_tables(pdf), vec![3, 5]);
+        assert_eq!(audit_pdf_tables(pdf).unwrap().short_starts, vec![3, 5]);
+    }
+
+    #[test]
+    fn audit_pdf_tables_errors_on_missing_roots_and_objstm() {
+        let no_struct = br#"%PDF-1.7
+1 0 obj
+<</Type/Pages/Count 1/Kids[10 0 R]>>
+endobj
+10 0 obj
+<</Type/Page>>
+endobj
+"#;
+        assert!(audit_pdf_tables(no_struct).unwrap_err().contains("/StructTreeRoot"));
+
+        let with_objstm = br#"%PDF-1.7
+99 0 obj
+<</Type/ObjStm/Length 4>>
+stream
+abcd
+endstream
+endobj
+"#;
+        assert!(audit_pdf_tables(with_objstm).unwrap_err().contains("/ObjStm"));
+    }
+
+    #[test]
+    fn parse_pdf_objects_handles_streams_containing_endobj() {
+        let payload = b"binary\nendobj\npayload";
+        let mut pdf = format!("%PDF-1.7\n1 0 obj\n<</Length {}>>\nstream\n", payload.len()).into_bytes();
+        pdf.extend_from_slice(payload);
+        pdf.extend_from_slice(b"\nendstream\nendobj\n2 0 obj\n<</Type/StructTreeRoot/K[]>>\nendobj\n");
+        let objs = parse_pdf_objects(&pdf);
+        assert!(objs.contains_key(&1));
+        assert!(objs.get(&2).is_some_and(|d| d.contains("/StructTreeRoot")));
+    }
+
+    #[test]
+    fn next_deferral_step_errors_on_count_mismatch_and_stalled_tables() {
+        let mut deferred = BTreeSet::new();
+        let mismatch = PdfTableAudit {
+            table_count: 3,
+            short_starts: vec![],
+        };
+        assert!(next_deferral_step("book", 2, &mismatch, &mut deferred)
+            .unwrap_err()
+            .contains("expected 2"));
+
+        let first_hit = PdfTableAudit {
+            table_count: 2,
+            short_starts: vec![2],
+        };
+        assert!(!next_deferral_step("book", 2, &first_hit, &mut deferred).unwrap());
+        assert_eq!(deferred, BTreeSet::from([2]));
+        assert!(next_deferral_step("book", 2, &first_hit, &mut deferred).unwrap_err().contains("stalled"));
+    }
+
+    #[test]
+    fn chapter_table_break_targets_clears_heading_after_references_entries() {
+        let md = "\
+## References
+
+[1] Example source.
+
+| H | V |
+| --- | --- |
+| 1 | 2 |
+";
+        let deferred = BTreeSet::from([1]);
+        let (break_lines, break_row0) = chapter_table_break_targets(md, "References", 0, &deferred);
+        assert!(break_lines.is_empty());
+        assert_eq!(break_row0, HashSet::from([1]));
     }
 
     #[test]
@@ -1935,7 +2105,8 @@ Lead-in C:
             .text
             .push_str("\n### Table heading\n\nLead-in line:\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n");
         let deferred = BTreeSet::from([2]);
-        let (markdown, commands) = script_with_deferred(&edition, &deferred);
+        let (markdown, commands, table_count) = script_with_deferred(&edition, &deferred);
+        assert_eq!(table_count, 3);
         assert!(markdown.contains("### MARKER-PB-1-"));
         assert!(commands
             .iter()
@@ -1953,6 +2124,15 @@ Lead-in C:
         fs::write(&job, json!({"file": source, "commands": steps, "save": [docx]}).to_string()).unwrap();
         wordcraft.run(&["run", "--script", &job.to_string_lossy()]).unwrap();
         nothing_lost(&edition, &wordcraft.run(&["text", &docx.to_string_lossy()]).unwrap()).unwrap();
+        let inspected: Value = serde_json::from_str(&wordcraft.run(&["inspect", &docx.to_string_lossy()]).unwrap()).unwrap();
+        let blocks = inspected["blocks"].as_array().unwrap();
+        let heading = blocks.iter().find(|b| b["text"] == "Table heading").unwrap();
+        assert_eq!(
+            heading["props"]["pageBreakBefore"], true,
+            "expected pageBreakBefore on heading: {heading}"
+        );
+        let lead_in = blocks.iter().find(|b| b["text"] == "Lead-in line:").unwrap();
+        assert_ne!(lead_in["props"]["pageBreakBefore"], true, "lead-in should not also break: {lead_in}");
         let _ = fs::remove_dir_all(&dist);
     }
 }
