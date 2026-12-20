@@ -37,5 +37,17 @@ One row per figure and per text adapted from someone else.
 | `chapters/03-file/figures/pt-br/file-print.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 | `chapters/03-file/figures/pt-br/file-export.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 | `chapters/03-file/figures/pt-br/file-options.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/08-references/figures/references-tab.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/08-references/figures/table-of-contents.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/08-references/figures/footnotes.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/08-references/figures/citations-bibliography.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/08-references/figures/captions.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/08-references/figures/index-toa.png` | Screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/08-references/figures/pt-br/references-tab.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/08-references/figures/pt-br/table-of-contents.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/08-references/figures/pt-br/footnotes.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/08-references/figures/pt-br/citations-bibliography.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/08-references/figures/pt-br/captions.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/08-references/figures/pt-br/index-toa.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 
 ArtCraft, WordCraft and the names, logos and icons of the Craft Apps are trademarks of ArtCraft and are not covered by this book's licence.
