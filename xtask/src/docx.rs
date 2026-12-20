@@ -193,8 +193,8 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 "style": "Heading1",
                 "chr": {"font": "Inter", "size": 24.0, "bold": true, "color": "#3B5BDB", "spacing": -0.25},
                 "para": {
-                    "pageBreakBefore": true,
-                    "spaceBefore": 18.0,
+                    "pageBreakBefore": false,
+                    "spaceBefore": 28.0,
                     "spaceAfter": 14.0,
                     "borders": {"bottom": {"style": "single", "width": 1.5, "color": "#3B5BDB", "space": 6.0}}
                 }
@@ -289,11 +289,11 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         ),
         command(
             "styles.modify",
-            json!({"style": "TOC1", "chr": {"font": "Inter", "bold": true, "size": 10.5, "color": "#3B5BDB"}, "para": {"spaceBefore": 6.0, "spaceAfter": 3.0}}),
+            json!({"style": "TOC1", "chr": {"font": "Inter", "bold": true, "size": 10.0, "color": "#3B5BDB"}, "para": {"spaceBefore": 4.5, "spaceAfter": 1.5}}),
         ),
         command(
             "styles.modify",
-            json!({"style": "TOC2", "chr": {"font": "Inter", "size": 9.5, "color": "#4D4D4D"}, "para": {"spaceAfter": 2.5, "indentLeft": 16.0}}),
+            json!({"style": "TOC2", "chr": {"font": "Inter", "size": 9.0, "color": "#4D4D4D"}, "para": {"spaceAfter": 1.0, "indentLeft": 16.0}}),
         ),
         command(
             "styles.modify",
@@ -323,7 +323,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 "chr": {"font": "Inter", "size": 18.0, "bold": true, "color": "#3B5BDB"},
                 "para": {
                     "align": "left",
-                    "pageBreakBefore": true,
+                    "pageBreakBefore": false,
                     "spaceBefore": 12.0,
                     "spaceAfter": 12.0,
                     "borders": {"bottom": {"style": "single", "width": 1.5, "color": "#3B5BDB", "space": 5.0}}
@@ -520,11 +520,25 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         .join("\n");
     let legal_block = format!("{}\n{}", edition.labels.license_notice, edition.labels.trademark_notice);
 
-    let mut verso_blocks: Vec<(&str, &str, &str)> = vec![
-        ("MARKER-CREDIT", &edition.credit, "CoverCredit"),
-        ("MARKER-FM-ABOUT", &edition.labels.authorship_heading, "FrontHeading"),
-        ("MARKER-FM-BOOK", &book_title_line, "FrontSubheading"),
-    ];
+    let (mut figures, mut tables, mut callouts, mut refs, mut code_spans) = (0, 0, 0, 0, 0);
+    let mut figure_bookmarks: Vec<(usize, String)> = Vec::new();
+    let mut code_commands: Vec<Value> = Vec::new();
+
+    let mut verso_blocks: Vec<(&str, &str, &str)> = vec![("MARKER-CREDIT", &edition.credit, "CoverCredit")];
+    push_styled_blocks(&mut markdown, &mut commands, &verso_blocks);
+    verso_blocks.clear();
+
+    // Start Section 1 (Front Matter) on a clean new page after the Cover.
+    markdown.push_str("MARKER-FM-BREAK\n\n");
+    commands.extend([
+        select("MARKER-FM-BREAK"),
+        command("text.delete", json!({})),
+        command("layout.break", json!({"kind": "nextPage"})),
+        command("text.delete", json!({})),
+    ]);
+
+    verso_blocks.push(("MARKER-FM-ABOUT", &edition.labels.authorship_heading, "FrontHeading"));
+    verso_blocks.push(("MARKER-FM-BOOK", &book_title_line, "FrontSubheading"));
     if !authorship_block.is_empty() {
         verso_blocks.push(("MARKER-FM-EDITION", &authorship_block, "FrontCompact"));
     }
@@ -547,24 +561,60 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         ("MARKER-FM-READ-BODY", edition.labels.how_to_read_overview.as_str(), "FrontBody"),
         ("MARKER-FM-CONV-HEAD", edition.labels.conventions.as_str(), "FrontSubheading"),
         ("MARKER-FM-CONV-KEYS", edition.labels.conventions_shortcuts.as_str(), "FrontBody"),
-        ("MARKER-FM-CONV-BOXES", edition.labels.conventions_callouts.as_str(), "FrontBody"),
     ]);
     push_styled_blocks(&mut markdown, &mut commands, &verso_blocks);
-    markdown.push_str("MARKER-CONTENTS\n\n");
-    if has_figures {
-        markdown.push_str("MARKER-FIGURES-HEAD\n\n");
-        markdown.push_str("MARKER-TOF\n\n");
+    commands.extend([
+        select(&edition.labels.how_to_read),
+        command("para.set", json!({"props": {"pageBreakBefore": true}})),
+    ]);
+
+    let marked_examples = mark_inline_code(&edition.labels.conventions_examples, &mut code_spans, &mut code_commands);
+    markdown.push_str(&format!("MARKER-FM-CONV-EX-END {marked_examples}\n\n"));
+    commands.extend([
+        select("MARKER-FM-CONV-EX-END "),
+        command("styles.apply", json!({"style": "FrontBody"})),
+        command("text.delete", json!({})),
+    ]);
+    push_styled_blocks(
+        &mut markdown,
+        &mut commands,
+        &[("MARKER-FM-CONV-BOXES", edition.labels.conventions_callouts.as_str(), "FrontBody")],
+    );
+    for (marker, body, style) in [
+        ("MARKER-FM-NOTE-END ", &edition.labels.callout_note_example, "Quote"),
+        ("MARKER-FM-TIP-END ", &edition.labels.callout_tip_example, "QuoteTip"),
+        ("MARKER-FM-WARN-END ", &edition.labels.callout_warning_example, "QuoteWarning"),
+    ] {
+        let marked = mark_inline_code(body, &mut code_spans, &mut code_commands);
+        markdown.push_str(&format!("> {marker}{marked}\n\n"));
+        commands.extend([
+            select(marker),
+            command("styles.apply", json!({"style": style})),
+            command("text.delete", json!({})),
+        ]);
     }
 
-    let (mut figures, mut tables, mut callouts, mut refs, mut code_spans) = (0, 0, 0, 0, 0);
-    let mut figure_bookmarks: Vec<(usize, String)> = Vec::new();
-    let mut code_commands: Vec<Value> = Vec::new();
+    if has_figures {
+        markdown.push_str("MARKER-CONTENTSMARKER-FIGURES-HEAD\n\n");
+        markdown.push_str("MARKER-TOF\n\n");
+    } else {
+        markdown.push_str("MARKER-CONTENTS\n\n");
+    }
+
     for (chapter_idx, chapter) in edition.chapters.iter().enumerate() {
         let chapter_num = chapter_idx + 1;
         let mut topic_num = 0;
         let mut in_table = false;
         let mut in_fence = false;
         let mut in_references = false;
+        let break_marker = format!("MARKER-CH-{chapter_num}-BREAK");
+        markdown.push_str(&format!("{break_marker}\n\n"));
+        commands.extend([
+            select(&break_marker),
+            command("text.delete", json!({})),
+            command("layout.break", json!({"kind": "nextPage"})),
+            command("text.delete", json!({})),
+        ]);
         for line in chapter.text.lines() {
             if line.trim_start().starts_with("```") {
                 in_fence = !in_fence;
@@ -575,11 +625,14 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 in_references = false;
                 let marker = format!("MARKER-CH-{chapter_num}-END");
                 markdown.push_str(&format!("# {marker}{chapter_num}. {rest}"));
+                let start = if chapter_num == 1 { json!(1) } else { Value::Null };
                 commands.extend([
                     select(&format!("{marker}{chapter_num}.")),
                     command("format.color", json!({"color": "2B47B5"})),
                     select(&marker),
                     command("text.delete", json!({})),
+                    command("layout.pageNumberFormat", json!({"format": "decimal", "start": start})),
+                    command("layout.differentFirstPage", json!({"value": true})),
                 ]);
             } else if let Some(rest) = line.strip_prefix("## ") {
                 in_references = rest == edition.labels.references;
@@ -670,6 +723,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         select("MARKER-BACK-BREAK"),
         command("text.delete", json!({})),
         command("layout.break", json!({"kind": "nextPage"})),
+        command("text.delete", json!({})),
     ]);
     push_styled_blocks(
         &mut markdown,
@@ -688,6 +742,22 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
         ],
     );
 
+    // Configure Front Matter (Section 1: roman i, ii, iii...) and Cover (Section 0) before generating TOC/TOF.
+    // Set `differentFirstPage` on Cover only after inserting Section 1's header and footer so `insert.pageNumber`
+    // targets Section 1's `default` footer rather than `first`.
+    commands.extend([
+        select(&edition.labels.authorship_heading),
+        command("layout.pageNumberFormat", json!({"format": "lowerRoman", "start": 1})),
+        command("insert.header", json!({"text": edition.title})),
+        command("insert.closeHeader", json!({})),
+        select(&edition.labels.authorship_heading),
+        command("insert.pageNumber", json!({"position": "bottom", "align": "center"})),
+        command("insert.closeHeader", json!({})),
+        select(&edition.credit),
+        command("layout.differentFirstPage", json!({"value": true})),
+        select("MARKER-CONTENTS"),
+        command("references.toc", json!({"levels": 2, "title": edition.labels.contents})),
+    ]);
     if has_figures {
         commands.extend([
             select("MARKER-FIGURES-HEAD"),
@@ -709,24 +779,18 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 "styles.modify",
                 json!({
                     "style": "ListEntry",
-                    "style": "ListEntry",
-                    "chr": {"font": "Inter", "size": 10.0, "color": "#2B47B5"},
-                    "para": {"spaceBefore": 4.5, "spaceAfter": 3.0}
+                    "chr": {"font": "Inter", "size": 9.5, "color": "#2B47B5"},
+                    "para": {"spaceBefore": 1.0, "spaceAfter": 0.5}
                 }),
             ),
         ]);
     }
     commands.extend([
-        select("MARKER-CONTENTS"),
-        command("references.toc", json!({"levels": 2, "title": edition.labels.contents})),
-        command("insert.header", json!({"text": edition.title})),
-        command("insert.pageNumber", json!({"position": "bottom", "align": "center"})),
-        command("layout.differentFirstPage", json!({"value": true})),
-        command("insert.closeHeader", json!({})),
         select("MARKER-BC-TAIL"),
         command("layout.differentFirstPage", json!({"value": true})),
         command("text.delete", json!({})),
         command("review.language", json!({"lang": edition.language, "scope": "document"})),
+        command("references.updateToc", json!({})),
         command("references.updateFields", json!({"all": true})),
     ]);
     for (fig_num, visible_caption) in figure_bookmarks {
@@ -942,11 +1006,17 @@ mod tests {
         assert_eq!(alts, ["A blue square", "The same blue square"]);
         assert!(blocks
             .iter()
-            .any(|b| b["style"] == "TOC1" && b["text"].as_str().is_some_and(|t| t.starts_with("2. Second chapter"))));
+            .any(|b| b["style"] == "TOC1" && b["text"].as_str().is_some_and(|t| t == "1. First chapter\t1")));
+        assert!(blocks
+            .iter()
+            .any(|b| b["style"] == "TOC1" && b["text"].as_str().is_some_and(|t| t.starts_with("2. Second chapter\t"))));
         assert!(blocks.iter().any(|b| b["style"] == "TOCHeading" && b["text"] == "List of Figures"));
         assert!(blocks
             .iter()
-            .any(|b| b["style"] == "ListEntry" && b["text"].as_str().is_some_and(|t| t.starts_with("Figure 1: "))));
+            .any(|b| b["style"] == "ListEntry" && b["text"].as_str().is_some_and(|t| t.starts_with("Figure 1: ") && t.ends_with("\t1"))));
+        assert!(blocks.iter().any(|b| b["style"] == "Quote"));
+        assert!(blocks.iter().any(|b| b["style"] == "QuoteTip"));
+        assert!(blocks.iter().any(|b| b["style"] == "QuoteWarning"));
         assert!(
             !blocks
                 .iter()
@@ -1008,11 +1078,24 @@ mod tests {
         assert_eq!(xml.matches("<w:tblHeader").count(), table_count);
         assert_eq!(xml.matches("<w:cantSplit").count(), total_rows);
         let sections = inspected["sections"].as_array().unwrap();
-        assert_eq!(sections.len(), 2, "expected main section + back cover section");
+        let expected_sections = 3 + book.chapters.len();
+        assert_eq!(sections.len(), expected_sections, "expected cover + front matter + chapters + back cover");
         assert_eq!(sections[0]["props"]["titlePage"], true);
-        assert_eq!(sections[1]["props"]["titlePage"], true);
+        assert_eq!(sections[1]["props"]["titlePage"], false);
+        assert!(!sections[1]["props"]["headers"]["default"].is_null());
+        assert!(!sections[1]["props"]["footers"]["default"].is_null());
         assert!(sections[1]["props"]["headers"]["first"].is_null());
         assert!(sections[1]["props"]["footers"]["first"].is_null());
+        assert_eq!(sections[1]["props"]["pageNumFormat"], "lowerRoman");
+        assert_eq!(sections[1]["props"]["pageNumStart"], 1);
+        assert_eq!(sections[2]["props"]["titlePage"], true);
+        assert_eq!(sections[2]["props"]["pageNumFormat"], "decimal");
+        assert_eq!(sections[2]["props"]["pageNumStart"], 1);
+        for sec in &sections[3..] {
+            assert_eq!(sec["props"]["titlePage"], true);
+            assert!(sec["props"]["headers"]["first"].is_null());
+            assert!(sec["props"]["footers"]["first"].is_null());
+        }
 
         // Partly translated: `build` itself checks that the translated and the English text are all there.
         let docx = build(&Edition::translated(&book, "pt-br").unwrap(), &wordcraft, &dist).unwrap();

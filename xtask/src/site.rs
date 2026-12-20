@@ -287,11 +287,7 @@ fn contents(edition: &Edition, editions: &[Edition]) -> String {
              <p>{}</p>\n\
              </section>\n\
              <section class=\"book-card\">\n\
-             <h3>{}</h3>\n\
-             <p>{}</p>\n\
-             <h4>{}</h4>\n\
-             <p>{}</p>\n\
-             <p>{}</p>\n\
+             {}\n\
              <h4>{}</h4>\n\
              {}\n\
              </section>\n\
@@ -313,11 +309,7 @@ fn contents(edition: &Edition, editions: &[Edition]) -> String {
             escape(&edition.labels.colophon_body),
             escape(&edition.labels.license_notice),
             escape(&edition.labels.trademark_notice),
-            escape(&edition.labels.how_to_read),
-            escape(&edition.labels.how_to_read_overview),
-            escape(&edition.labels.conventions),
-            escape(&edition.labels.conventions_shortcuts),
-            escape(&edition.labels.conventions_callouts),
+            how_to_read_html(edition, "h3", "h4"),
             escape(&edition.labels.project_links_heading),
             links,
             escape(&edition.title),
@@ -331,6 +323,26 @@ fn contents(edition: &Edition, editions: &[Edition]) -> String {
     }
     let up = if edition.locale.is_some() { "../" } else { "" };
     page(edition, &edition.title, &languages(edition, editions, up, ""), &body)
+}
+
+fn how_to_read_html(edition: &Edition, heading_tag: &str, sub_tag: &str) -> String {
+    let mut examples = String::new();
+    let md = format!(
+        "{}\n\n{}\n\n> {}\n\n> {}\n\n> {}\n",
+        edition.labels.conventions_examples,
+        edition.labels.conventions_callouts,
+        edition.labels.callout_note_example,
+        edition.labels.callout_tip_example,
+        edition.labels.callout_warning_example,
+    );
+    push_markdown(&mut examples, &md);
+    format!(
+        "<{heading_tag}>{}</{heading_tag}>\n<p>{}</p>\n<{sub_tag}>{}</{sub_tag}>\n<p>{}</p>\n{examples}",
+        escape(&edition.labels.how_to_read),
+        escape(&edition.labels.how_to_read_overview),
+        escape(&edition.labels.conventions),
+        escape(&edition.labels.conventions_shortcuts),
+    )
 }
 
 fn list_of_figures_html(edition: &Edition) -> String {
@@ -594,14 +606,7 @@ fn reading_mode(edition: &Edition, editions: &[Edition]) -> String {
         escape(&edition.labels.license_notice),
         escape(&edition.labels.trademark_notice),
     );
-    let guide_page = format!(
-        "<h2>{}</h2>\n<p>{}</p>\n<h3>{}</h3>\n<p>{}</p>\n<p>{}</p>\n",
-        escape(&edition.labels.how_to_read),
-        escape(&edition.labels.how_to_read_overview),
-        escape(&edition.labels.conventions),
-        escape(&edition.labels.conventions_shortcuts),
-        escape(&edition.labels.conventions_callouts),
-    );
+    let guide_page = how_to_read_html(edition, "h2", "h3");
     let highlights = back_highlights_html(edition);
     let back_links: String = edition
         .link_entries()
