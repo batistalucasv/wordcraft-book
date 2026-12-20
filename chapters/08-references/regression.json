@@ -27,7 +27,14 @@
     "2 8.7 Summary"
   ],
   "tables": [],
-  "figures": [],
+  "figures": [
+    "The WordCraft window in the light theme with the References tab open, showing Table of Contents, Footnotes, Research, Citations & Bibliography, Captions, Index and Table of Authorities",
+    "A document page showing a generated Contents table with dot leaders and page numbers while the Table of Contents menu is open under References",
+    "A document page showing a superscript 1 in the body paragraph, a separator rule and the matching footnote at the bottom of the page with References > Footnotes visible",
+    "A document page showing an in-text citation (Doe, 2025) in a paragraph and a formatted Bibliography entry below it with References > Citations & Bibliography visible",
+    "A document page showing a picture with a Figure 1 caption below it and a Table of Figures with dot leaders and page numbers with References > Captions visible",
+    "A two-column Index section showing letter headings I and T, main entries, indented subentries and page numbers with References > Index visible"
+  ],
   "list_items": 67,
   "commands": {
     "references.addText": {

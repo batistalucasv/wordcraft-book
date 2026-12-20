@@ -6,13 +6,13 @@ The tab has seven groups, from left to right: **Table of Contents**, **Footnotes
 
 > **Note:** In the shortcuts of this chapter, `Ctrl` is the Command key on macOS.
 
-![The References tab of the ribbon with its groups from left to right](missing/references-tab.png "The WordCraft 0.21.0 window in the light theme with the References tab open: Table of Contents, Footnotes, Research, Citations & Bibliography, Captions, Index and Table of Authorities")
+![The References tab of the ribbon with its groups from left to right](figures/references-tab.png "The WordCraft window in the light theme with the References tab open, showing Table of Contents, Footnotes, Research, Citations & Bibliography, Captions, Index and Table of Authorities")
 
 ## Table of contents
 
 A table of contents lists the headings of your document with their page numbers. Instead of typing page numbers by hand and fixing them every time you edit, you let WordCraft read the heading styles and build the list for you.
 
-![A table of contents at the top of a document with the Table of Contents menu open](missing/table-of-contents.png "A document page showing a generated table of contents with dot leaders and page numbers, and the Table of Contents menu open under References > Table of Contents")
+![A table of contents at the top of a document with the Table of Contents menu open](figures/table-of-contents.png "A document page showing a generated Contents table with dot leaders and page numbers while the Table of Contents menu is open under References")
 
 ### Insert a table of contents
 
@@ -57,7 +57,7 @@ A table of contents does not update by itself on every keystroke. When you add h
 
 Notes let you add comments, side remarks or source details without breaking the flow of the main paragraph. **Footnotes** sit at the bottom of the page where they are cited. **Endnotes** sit together at the end of the section or at the end of the document.
 
-![A page with a footnote at the bottom and the Footnotes group on the ribbon](missing/footnotes.png "A document page showing a superscript 1 in the body text, a separator rule and the matching footnote at the bottom of the page, with References > Footnotes visible")
+![A page with a footnote at the bottom and the Footnotes group on the ribbon](figures/footnotes.png "A document page showing a superscript 1 in the body paragraph, a separator rule and the matching footnote at the bottom of the page with References > Footnotes visible")
 
 ### Insert a footnote or an endnote
 
@@ -105,7 +105,7 @@ WordCraft moves every note of that kind and renumbers the whole list.
 
 When you write a paper or a report, **Citations & Bibliography** keeps your sources in one list, formats in-text citations in a chosen style, and generates the bibliography at the end of the document.
 
-![A document with an in-text citation and a bibliography list](missing/citations-bibliography.png "A document page showing an in-text citation such as (Doe 2025) in a paragraph and a formatted Bibliography section below it, with References > Citations & Bibliography open")
+![A document with an in-text citation and a bibliography list](figures/citations-bibliography.png "A document page showing an in-text citation (Doe, 2025) in a paragraph and a formatted Bibliography entry below it with References > Citations & Bibliography visible")
 
 ### Manage your sources
 
@@ -147,7 +147,7 @@ The **Research** group has a button called **Researcher**. In WordCraft 0.21.0 t
 
 A **caption** is a numbered label above or below a picture, table or equation, such as `Figure 1: The start screen` or `Table 2: Paper sizes`. Once items have captions, WordCraft can build a list of them automatically.
 
-![A picture with a numbered caption below it and a Table of Figures](missing/captions.png "A document page showing an image with a 'Figure 1: ...' caption beneath it and a Table of Figures listing page numbers, with References > Captions visible")
+![A picture with a numbered caption below it and a Table of Figures](figures/captions.png "A document page showing a picture with a Figure 1 caption below it and a Table of Figures with dot leaders and page numbers with References > Captions visible")
 
 ### Add a caption to a figure, table or equation
 
@@ -179,7 +179,7 @@ When you add, remove or move captioned items, click **References** > **Captions*
 
 An **index** sits at the very end of a book or manual. It lists important terms in alphabetical order, with every page where each term appears. Building an index takes two steps: marking terms in the text, then inserting the index itself.
 
-![An index at the end of a document with letter headings and page numbers](missing/index-toa.png "A two-column Index page showing letter headings (I, T), main entries, indented subentries and page numbers, with References > Index open")
+![An index at the end of a document with letter headings and page numbers](figures/index-toa.png "A two-column Index section showing letter headings I and T, main entries, indented subentries and page numbers with References > Index visible")
 
 ### Mark index entries
 
