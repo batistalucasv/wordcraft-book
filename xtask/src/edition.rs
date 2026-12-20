@@ -144,13 +144,49 @@ impl Edition {
         format!("{} {}.", self.labels.edition_for_wordcraft, self.wordcraft_version)
     }
 
-    /// Key-value bibliographic rows for authorship and publishing blocks.
-    pub fn authorship_rows(&self) -> Vec<(String, String)> {
-        let edition_value = if self.publication.year.is_empty() {
+    /// Formatted edition tagline including the publication year when present.
+    pub fn edition_with_year(&self) -> String {
+        if self.publication.year.is_empty() {
             self.edition_line()
         } else {
             format!("{} ({})", self.edition_line().trim_end_matches('.'), self.publication.year)
-        };
+        }
+    }
+
+    /// Cover footer combining edition, year, organizer/authors, and license credit.
+    pub fn cover_footer(&self) -> String {
+        let mut meta = vec![self.edition_with_year()];
+        if !self.publication.organizer.is_empty() {
+            meta.push(format!("{}: {}", self.labels.organizer_label, self.publication.organizer));
+        }
+        let mut lines = vec![meta.join(" · ")];
+        if !self.publication.authors.is_empty() {
+            lines.push(format!("{}: {}", self.labels.authors_label, self.publication.authors));
+        }
+        lines.push(self.credit.clone());
+        lines.join("\n")
+    }
+
+    /// Metadata lines for the back cover, matching the cover's author/edition/year decision.
+    pub fn back_meta_lines(&self) -> Vec<String> {
+        let mut lines = Vec::new();
+        if !self.publication.organizer.is_empty() {
+            lines.push(format!("{}: {}", self.labels.organizer_label, self.publication.organizer));
+        }
+        if !self.publication.authors.is_empty() {
+            lines.push(format!("{}: {}", self.labels.authors_label, self.publication.authors));
+        }
+        lines.push(self.edition_with_year());
+        for (label, url) in self.link_entries() {
+            lines.push(format!("{label}: {url}"));
+        }
+        lines.push(self.credit.clone());
+        lines
+    }
+
+    /// Key-value bibliographic rows for authorship and publishing blocks.
+    pub fn authorship_rows(&self) -> Vec<(String, String)> {
+        let edition_value = self.edition_with_year();
         [
             (&self.labels.organizer_label, self.publication.organizer.as_str()),
             (&self.labels.authors_label, self.publication.authors.as_str()),
