@@ -43,7 +43,17 @@
   "tables": [
     "9x2"
   ],
-  "figures": [],
+  "figures": [
+    "The WordCraft 0.21.0 window in the light theme with the Insert tab open, showing all eight groups: Pages, Tables, Illustrations, Links, Comments, Header & Footer, Text and Symbols",
+    "The Insert tab with the Cover Page menu open and the Studio cover item highlighted, over a document with headings and body text",
+    "The Insert tab with the Table menu open: the size grid with a 4 by 3 block of squares highlighted, Insert Table, Draw Table, Convert Text to Table and Quick Tables below it, and the preview table on the page",
+    "The Insert tab with the Shapes menu open, showing the grid of nine shapes, a divider, New Drawing Canvas and the six connectors",
+    "The Insert Hyperlink dialog opened on a selected word, with Place in This Document chosen, Text to display filled in, and the list showing Top of the Document, Headings and Bookmarks",
+    "The WordCraft window with a word selected on the page, the Comments pane open at the right, and a new comment card whose text box shows the placeholder Add a comment",
+    "A page in Print Layout view with the header open at the top showing Quarterly report, the main text dimmed, and the Insert tab with the Header menu open listing Blank, Blank (Three Columns), Document Title, Edit Header and Remove Header",
+    "The Insert tab with the Decorative Text menu open, showing a four-by-two grid of eight style samples",
+    "The Symbol dialog open on the Symbols tab: the Font box, Subset box, character grid with one symbol selected, Recently used symbols row, Character code box, and Insert and Close buttons"
+  ],
   "list_items": 126,
   "commands": {
     "insert.blankPage": {
