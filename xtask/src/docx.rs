@@ -803,7 +803,7 @@ fn script_with_deferred(
             } else if line.starts_with('|') && !in_table {
                 tables += 1;
                 let marker = format!("MARKER-TABLE-{tables}-END ");
-                let marked = mark_inline_code(line[1..].trim_start(), &mut code_spans, &mut code_commands);
+                let marked = mark_inline_code_styled(line[1..].trim_start(), true, &mut code_spans, &mut code_commands);
                 markdown.push_str(&format!("| {marker}{marked}"));
                 commands.extend([
                     select(&marker),
@@ -824,7 +824,7 @@ fn script_with_deferred(
                     command("format.color", json!({"color": "FFFFFF"})),
                     command("table.selectTable", json!({})),
                     command("table.cellMargins", json!({"top": 4.5, "left": 6.5, "bottom": 4.5, "right": 6.5})),
-                    command("table.properties", json!({"allowBreak": false})),
+                    command("table.properties", json!({"allowBreak": false, "widthPct": 100.0})),
                     command("para.set", json!({"props": {"align": "left"}})),
                 ]);
             } else if text::is_table_rule(line) || line.starts_with('#') {
@@ -923,6 +923,10 @@ fn script_with_deferred(
                 }),
             ),
         ]);
+    }
+    let bullet_levels: Vec<Value> = (0..9).map(|_| json!({"font": "Inter"})).collect();
+    for num_id in bullet_list_ids(&markdown) {
+        commands.push(command("list.define", json!({"num": num_id, "apply": false, "levels": bullet_levels})));
     }
     commands.extend([
         select("MARKER-BC-TAIL"),
@@ -1144,6 +1148,10 @@ fn image_size(bytes: &[u8]) -> Option<(u32, u32)> {
 }
 
 fn mark_inline_code(line: &str, counter: &mut usize, commands: &mut Vec<Value>) -> String {
+    mark_inline_code_styled(line, false, counter, commands)
+}
+
+fn mark_inline_code_styled(line: &str, on_header: bool, counter: &mut usize, commands: &mut Vec<Value>) -> String {
     if !line.contains('`') {
         return line.to_owned();
     }
@@ -1164,8 +1172,10 @@ fn mark_inline_code(line: &str, counter: &mut usize, commands: &mut Vec<Value>) 
         } else {
             *counter += 1;
             let marker = format!("MCODE{}Z", *counter);
+            // Keep short chips unbreakable on spaces and internal hyphens using U+2060 word joiners rather than
+            // U+2011 so `JetBrains Mono` renders the hyphen directly without triggering fallback fonts.
             let rendered_code = if code.chars().count() <= 32 {
-                code.replace(' ', "\u{00A0}").replace('-', "\u{2011}")
+                nonbreaking_code(code)
             } else {
                 code.to_owned()
             };
@@ -1180,6 +1190,11 @@ fn mark_inline_code(line: &str, counter: &mut usize, commands: &mut Vec<Value>) 
             } else {
                 "JetBrains Mono"
             };
+            let (color, shading, border_color) = if on_header {
+                ("#FFFFFF", "#2B47B5", "#2B47B5")
+            } else {
+                ("#2B47B5", "#DDE3F8", "#E1E1E1")
+            };
             commands.extend([
                 json!({"command": "select.text", "params": {"text": format!("{marker}{rendered_code}")}}),
                 json!({
@@ -1188,9 +1203,9 @@ fn mark_inline_code(line: &str, counter: &mut usize, commands: &mut Vec<Value>) 
                         "props": {
                             "font": font,
                             "size": 9.5,
-                            "color": "#2B47B5",
-                            "shading": "#DDE3F8",
-                            "border": {"style": "single", "width": 0.5, "color": "#E1E1E1"},
+                            "color": color,
+                            "shading": shading,
+                            "border": {"style": "single", "width": 0.5, "color": border_color},
                             "noProof": true
                         }
                     }
@@ -1203,6 +1218,78 @@ fn mark_inline_code(line: &str, counter: &mut usize, commands: &mut Vec<Value>) 
     }
     out.push_str(rest);
     out
+}
+
+/// Replaces spaces with NBSP and attaches U+2060 word joiners to adjacent non-dash/non-space
+/// characters around ASCII hyphens and en dashes, keeping standalone `-`/`--` free of fallback-font triggers.
+fn nonbreaking_code(code: &str) -> String {
+    let chars: Vec<char> = code.chars().collect();
+    let mut out = String::with_capacity(code.len() + 8);
+    let is_dash = |c: char| matches!(c, '-' | '\u{2013}');
+    for (idx, &ch) in chars.iter().enumerate() {
+        if ch == ' ' {
+            out.push('\u{00A0}');
+        } else if is_dash(ch) {
+            let join_before = idx > 0 && !is_dash(chars[idx - 1]) && !chars[idx - 1].is_whitespace();
+            let join_after = idx + 1 < chars.len() && !is_dash(chars[idx + 1]) && !chars[idx + 1].is_whitespace();
+            if join_before {
+                out.push('\u{2060}');
+            }
+            out.push(ch);
+            if join_after {
+                out.push('\u{2060}');
+            }
+        } else {
+            out.push(ch);
+        }
+    }
+    out
+}
+
+/// Returns 1-based numbering IDs assigned by WordCraft's Markdown importer to bullet lists so we
+/// can override their default `Arial` bullet glyph font to `Inter` in place via `list.define`.
+fn bullet_list_ids(markdown: &str) -> Vec<usize> {
+    #[derive(Clone, Copy, PartialEq, Eq)]
+    enum Kind {
+        Bullet,
+        Decimal,
+    }
+    let mut ids = Vec::new();
+    let mut count = 0usize;
+    let mut in_fence = false;
+    let mut prev: Option<Kind> = None;
+    for line in markdown.lines() {
+        let trimmed = line.trim();
+        if trimmed.starts_with("```") {
+            in_fence = !in_fence;
+            prev = None;
+            continue;
+        }
+        if in_fence || trimmed.is_empty() {
+            if !in_fence {
+                prev = None;
+            }
+            continue;
+        }
+        let s = line.trim_start();
+        let kind = if s.starts_with("- ") || s.starts_with("* ") {
+            Some(Kind::Bullet)
+        } else if is_ordered_list_item(s) {
+            Some(Kind::Decimal)
+        } else {
+            None
+        };
+        if let Some(k) = kind {
+            if prev != Some(k) {
+                count += 1;
+                if k == Kind::Bullet {
+                    ids.push(count);
+                }
+            }
+        }
+        prev = kind;
+    }
+    ids
 }
 
 fn push_styled_blocks(markdown: &mut String, commands: &mut Vec<Value>, blocks: &[(&str, &str, &str)]) {
@@ -2143,7 +2230,7 @@ pub fn forbid_missing_notices(edition: &Edition, wordcraft: &WordCraft, docx: &P
 
 /// Fails unless every piece of the sources is in the built book, in order, and no marker is left.
 fn nothing_lost(edition: &Edition, built: &str) -> Result<(), String> {
-    let built = text::one_spaced(&built.replace('\u{2011}', "-"));
+    let built = text::one_spaced(&built.replace('\u{2060}', "").replace('\u{2011}', "-"));
     if let Some(at) = built.find("MARKER-") {
         return Err(format!(
             "{}: a marker was left in the book: {}",
@@ -2288,11 +2375,24 @@ mod tests {
             right_dxa >= 600,
             "ListEntry must keep >= 30pt right indent for dot leaders on wrapped lines (got {right_dxa} dxa): {list_entry_style}"
         );
+        let numbering_xml = xml
+            .split("pkg:name=\"/word/numbering.xml\"")
+            .nth(1)
+            .and_then(|rest| rest.split("</pkg:part>").next())
+            .unwrap();
+        assert!(
+            !numbering_xml.contains("\"Arial\""),
+            "bullet lists must use Inter instead of Arial: {numbering_xml}"
+        );
         let doc_xml = xml
             .split("pkg:name=\"/word/document.xml\"")
             .nth(1)
             .and_then(|rest| rest.split("</pkg:part>").next())
             .unwrap();
+        assert!(
+            doc_xml.contains("<w:tblW w:w=\"5000\" w:type=\"pct\"/>"),
+            "tables must fill 100% text width"
+        );
         assert!(doc_xml.contains("w:color w:val=\"FFFFFF\""), "table header rows must carry white text");
         assert!(doc_xml.contains("<w:tblCellMar>"), "tables must carry explicit cell padding");
         let table_count = with("type", "table");
@@ -2463,11 +2563,27 @@ mod tests {
         assert_eq!(mac_cmds[1]["params"]["props"]["font"], "Inter");
 
         let mut flow_cmds = Vec::new();
-        let chip_line = "Use `Ctrl+Shift-P` or `Save As Dialog` instead of `very-long-command-or-menu-path-that-wraps`.";
+        let chip_line =
+            "Use `-`, `--flag`, `Ctrl+Shift-P`, `Ctrl+Alt+1–3` or `Save As Dialog` instead of `very-long-command-or-menu-path-that-wraps`.";
         let chip_marked = mark_inline_code(chip_line, &mut counter, &mut flow_cmds);
-        assert!(chip_marked.contains("`Ctrl+Shift\u{2011}P`"), "{chip_marked}");
+        assert!(chip_marked.contains("`-`"), "{chip_marked}");
+        assert!(chip_marked.contains("`--\u{2060}flag`"), "{chip_marked}");
+        assert!(chip_marked.contains("`Ctrl+Shift\u{2060}-\u{2060}P`"), "{chip_marked}");
+        assert!(chip_marked.contains("`Ctrl+Alt+1\u{2060}–\u{2060}3`"), "{chip_marked}");
         assert!(chip_marked.contains("`Save\u{00A0}As\u{00A0}Dialog`"), "{chip_marked}");
         assert!(chip_marked.contains("`very-long-command-or-menu-path-that-wraps`"), "{chip_marked}");
+        assert!(!chip_marked.contains('\u{2011}'), "{chip_marked}");
+
+        let mut hdr_cmds = Vec::new();
+        mark_inline_code_styled("Header `Normal.dotx` | B", true, &mut counter, &mut hdr_cmds);
+        assert_eq!(hdr_cmds[1]["params"]["props"]["color"], "#FFFFFF");
+        assert_eq!(hdr_cmds[1]["params"]["props"]["shading"], "#2B47B5");
+    }
+
+    #[test]
+    fn bullet_list_ids_tracks_markdown_lists_across_fences_and_blanks() {
+        let md = "1. Ord\n2. Ord\n\n- B1\n  - B1 sub\n\n```\n- inside fence\n```\n\n- B2\n1. Ord2\n";
+        assert_eq!(bullet_list_ids(md), vec![2, 3]);
     }
 
     #[test]

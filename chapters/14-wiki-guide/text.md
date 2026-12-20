@@ -1,6 +1,6 @@
 # The Craft Wiki guide
 
-This chapter adapts the WordCraft guides published on Craft Wiki (`storytold/craft-wiki`, under `src/content/docs/apps/wordcraft` at commit `6079ca29046249a9ef6fba90c0df5ff151e5b6cb`) [@wiki-wordcraft]. Craft Wiki's text is licensed under CC BY-SA 4.0 [@cc-by-sa-4] [@wiki-terms]; any figures marked for this chapter are original placeholders rather than copies of wiki screenshots.
+This chapter adapts the WordCraft guides published on Craft Wiki (`storytold/craft-wiki`, under `src/content/docs/apps/wordcraft` at commit `6079ca2`) [@wiki-wordcraft]. Craft Wiki's text is licensed under CC BY-SA 4.0 [@cc-by-sa-4] [@wiki-terms]; any figures marked for this chapter are original placeholders rather than copies of wiki screenshots.
 
 Unlike the tab-by-tab chapters earlier in this book, the Craft Wiki guides are organized around practical tasks—getting started, setting up defaults, configuring Zotero citations, recovering unsaved drafts, looking up shortcuts, connecting assistants and fixing common platform issues.
 
@@ -90,7 +90,7 @@ In automation, this setting corresponds to the `defaultFileLocation` parameter o
 
 English proofing works out of the box. For other languages, WordCraft provides **Language packs** covering 75 languages, each bundling a spelling dictionary and hyphenation rules verified by checksum before use [@wiki-wordcraft].
 
-- **Install a pack:** click **Install** on the ribbon notice when a document uses an uninstalled language, or open **File** > **Options** > **Language** and click **Install** or **Add a language…**.
+- **Install a pack:** click **Install** on the ribbon notice when a document uses an uninstalled language, or open **File** > **Options** > **Language** and click **Install** or **Add a language…**
 - **Remove or set default:** under **Your languages**, click **Remove** to uninstall a pack or **Set as default** (`review.language.preferred`) to make it the language for new blank documents.
 - **Mark text:** select a passage and choose **Review** > **Language**; the status bar shows the language at the caret, or `(no dictionary)` / `(dictionary unreadable)` if there is a problem.
 - **Custom Hunspell dictionaries:** drop any `.aff` and `.dic` pair (for example from LibreOffice) into the **Dictionaries folder** listed under **File** > **Options** > **Language** and restart WordCraft—custom dictionaries take priority over installed packs.
@@ -133,10 +133,10 @@ WordCraft follows familiar word-processor bindings, using `⌘` on macOS where W
 | Undo / Redo / Repeat | `Ctrl+Z` / `Ctrl+Y` / `F4` | `⌘Z` / `⌘Y` / `F4` |
 | Find / Replace / Go To | `Ctrl+F` / `Ctrl+H` / `Ctrl+Alt+G` | `⌘F` / `⌃H` / `⌥⌘G` |
 | Bold / Italic / Underline | `Ctrl+B` / `Ctrl+I` / `Ctrl+U` | `⌘B` / `⌘I` / `⌘U` |
-| Normal / Heading 1–3 | `Ctrl+Shift+N` / `Ctrl+Alt+1`–`3` | `⇧⌘N` / `⌥⌘1`–`3` |
+| Normal / Heading 1–3 | `Ctrl+Shift+N` / `Ctrl+Alt+1–3` | `⇧⌘N` / `⌥⌘1–3` |
 | Spelling / Thesaurus / Word count | `F7` / `Shift+F7` / `Ctrl+Shift+G` | `F7` / `⇧F7` / — |
 | Comment / Track changes / Read Aloud | `Ctrl+Alt+M` / `Ctrl+Shift+E` / `Ctrl+Alt+Space` | `⌥⌘A` / `⇧⌘E` / `⌥⌘Space` |
-| Update field / Toggle field codes | `F9` / `Alt+F9` (one: `Shift+F9`) | `F9` / `⌥F9` (one: `⇧F9`) |
+| Update field / Toggle field codes | `F9` / `Alt+F9` (one field: `Shift+F9`) | `F9` / `⌥F9` (one field: `⇧F9`) |
 
 If a shortcut stops working, check **Customize Keyboard** to see if it was reassigned, check whether your operating system reserves those keys, or use the ribbon in the web version where browsers intercept tab/window shortcuts [@wiki-wordcraft].
 

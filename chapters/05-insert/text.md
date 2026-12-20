@@ -82,9 +82,9 @@ WordCraft always keeps a paragraph after a table, so you can type below it. If t
 
 ### Insert a table of an exact size
 
-The grid is small. If you need more columns or rows, use the dialog. Open the same menu and click *Insert Table…*.
+The grid is small. If you need more columns or rows, use the dialog. Open the same menu and click *Insert Table…*
 
-1. Click **Insert** > **Tables** > **Table** > **Insert Table…**.
+1. Click **Insert** > **Tables** > **Table** > **Insert Table…**
 2. In *Number of columns*, type the number of columns. The dialog starts with 5, and the limit is 63.
 3. In *Number of rows*, type the number of rows. It starts with 2, and the limit is 1000.
 4. Click **OK**.
@@ -112,11 +112,11 @@ The eraser works the other way. It is on the **Table Layout** tab and removes th
 
 If your data is already text, do not type it again. *Convert Text to Table* makes the rows and columns for you.
 
-You find it at **Insert** > **Tables** > **Table** > **Convert Text to Table…**.
+You find it at **Insert** > **Tables** > **Table** > **Convert Text to Table…**
 
 1. Type or paste the text so that each row is on its own line, and the parts of each row are separated by one character. Tabs and commas are the usual choices.
 2. Select all the lines.
-3. Choose **Convert Text to Table…**. The dialog has the title *Convert Text to Table*.
+3. Choose **Convert Text to Table…**; the dialog has the title *Convert Text to Table*.
 4. Under *Separate text at*, choose *Paragraphs*, *Commas*, *Tabs* or *Other:*. For *Other:*, type the character.
 5. Check *Number of columns:*. Under *AutoFit behavior*, choose *Initial column width:*, *AutoFit to contents* or *AutoFit to window*.
 6. Click **OK**.
@@ -224,7 +224,7 @@ The **Links** group connects a document to other places. A *link* takes the read
 
 The *Link* button turns text into a clickable link. Use it for a web address, an email address, or a jump to a heading or bookmark in the same document.
 
-You find it at **Insert** > **Links** > **Link**. The shortcut is **Ctrl+K**. You can also right-click and choose *Link…*.
+You find it at **Insert** > **Links** > **Link**. The shortcut is **Ctrl+K**. You can also right-click and choose *Link…*
 
 1. Select the text that must become the link. If you select nothing, WordCraft adds new link text at the caret.
 2. Click **Link**. The dialog *Insert Hyperlink* opens.
@@ -352,7 +352,7 @@ You find it at **Insert** > **Header & Footer** > **Page Number**. The menu has 
 
 The number is a *field*. WordCraft updates it for each page, so every page shows its own number. If the header or footer already has a number that WordCraft made, a new choice changes its place instead of adding a second number.
 
-To change the style of the numbers, choose *Format Page Numbers…*. The dialog is titled *Page Number Format*.
+To change the style of the numbers, choose *Format Page Numbers…*; the dialog is titled *Page Number Format*.
 
 1. In *Number format*, choose the kind of numerals: 1, 2, 3; i, ii, iii; I, II, III; a, b, c; or A, B, C.
 2. Under *Page numbering*, choose *Continue from previous section*, or choose *Start at:* and type the first number.
@@ -399,10 +399,10 @@ A *Drop Cap* makes the first letter of a paragraph large. Use it at the start of
 You find it at **Insert** > **Text** > **Drop Cap**.
 
 1. Put the caret in the paragraph.
-2. Click **Drop Cap**. The menu has *None*, *Dropped* and *In margin*, and *Drop Cap Options…*. The current choice is marked.
+2. Click **Drop Cap**. The menu has *None*, *Dropped* and *In margin*, and *Drop Cap Options…*; the current choice is marked.
 3. Choose *Dropped* to put the big letter inside the text, with the lines wrapped around it. Choose *In margin* to put it in the margin, outside the text.
 
-For more control, choose *Drop Cap Options…*. The dialog *Drop Cap* has a *Position* choice and an *Options* group:
+For more control, choose *Drop Cap Options…*; the dialog *Drop Cap* has a *Position* choice and an *Options* group:
 
 - *Font:* the font of the letter. Leave it empty to use the font of the text.
 - *Lines to drop:* from 1 to 10. The start value is 3.
@@ -448,7 +448,7 @@ If you want a date field quickly, press **Alt+Shift+D**. For the time, press **A
 
 You find it at **Insert** > **Text** > **Quick Parts**.
 
-The menu lists the *building blocks* that the document holds. A building block is a saved piece of content, such as a standard closing paragraph. Click one to insert it at the caret. If you select text first, the selection is replaced. The last item of the menu is *Field…*.
+The menu lists the *building blocks* that the document holds. A building block is a saved piece of content, such as a standard closing paragraph. Click one to insert it at the caret. If you select text first, the selection is replaced. The last item of the menu is *Field…*
 
 In this version the menu only lists and inserts building blocks. A building block is in the list when the file already has it, for example from a document made elsewhere. There is no button yet to save your own selection as a new one.
 
@@ -505,7 +505,7 @@ You find it at **Insert** > **Symbols** > **Symbol**.
 2. Click **Symbol**. A small grid opens. It shows up to 30 characters: the ones you used lately first, then common ones such as ©, ®, ™, §, ¶, €, £, °, ±, ≠, ∞, π, Ω, → and ✓. Rest the pointer on a character to see its name.
 3. Click the character.
 
-If the one you need is not there, choose *More Symbols…*. The dialog *Symbol* has two tabs.
+If the one you need is not there, choose *More Symbols…*; the dialog *Symbol* has two tabs.
 
 On the *Symbols* tab:
 

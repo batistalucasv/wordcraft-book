@@ -524,7 +524,7 @@ Tip: You can also start a list by typing an asterisk or `1.` followed by a space
 
 1. Select the paragraphs, or click on the first item.
 2. Go to **Home** > **Paragraph** and open the arrow beside **Multilevel List**.
-3. Pick one of the two plain list patterns (`1. 1.1. 1.1.1.` or `I. A. 1. a.`), or one of the four heading-linked presets (`1 Heading 1 / 1.1 Heading 2 / 1.1.1 Heading 3`, `Article I. Heading 1 / Section 1.01 Heading 2 / (a) Heading 3`, `I. Heading 1 / A. Heading 2 / 1. Heading 3`, or `Chapter 1 Heading 1`).
+3. Pick one of the two plain list patterns (`1. 1.1. 1.1.1.` or `I. A. 1. a.`), or one of the four heading-linked presets (*1 Heading 1 / 1.1 Heading 2 / 1.1.1 Heading 3*, *Article I. Heading 1 / Section 1.01 Heading 2 / (a) Heading 3*, *I. Heading 1 / A. Heading 2 / 1. Heading 3*, or *Chapter 1 Heading 1*).
 
 The heading-linked presets attach each level to a heading style, so every **Heading 1**, **Heading 2** and **Heading 3** in the document gets its number automatically.
 
@@ -569,7 +569,7 @@ At the top, the pane shows **Current style:** and three buttons: **New Style…*
 *New Style* and *Modify Style* let you build your own styles or change an existing one.
 
 1. Open the **Styles** pane.
-2. Press **New Style…** to create a style from a name and a base style, or right-click a style and choose **Modify…**.
+2. Press **New Style…** to create a style from a name and a base style, or right-click a style and choose **Modify…**
 3. In **Modify Style**, edit **Name:**, **Font:**, **Size:**, **Color:**, **Space before/after:**, **Bold** or **Italic**.
 4. Check **New documents based on this template** if you want the change saved for future documents too, then press **OK**.
 
@@ -579,7 +579,7 @@ When you modify a style, every paragraph in the document that uses it updates at
 
 *Manage Styles* shows every style in the document, including hidden ones and table styles.
 
-1. Open the **Styles** pane and press **Manage Styles…**.
+1. Open the **Styles** pane and press **Manage Styles…**
 2. Choose **As Recommended** or **Alphabetical** under **Sort order:**.
 3. Click a style to see its preview and description.
 
@@ -614,7 +614,7 @@ The pane switches to the **Results** tab, shows the number of matches and highli
 
 *Advanced Find* opens the **Find and Replace** window on the **Find** tab for step-by-step searching and pattern matching.
 
-1. Go to **Home** > **Editing**, open the **Find** menu and choose **Advanced Find…**.
+1. Go to **Home** > **Editing**, open the **Find** menu and choose **Advanced Find…**
 2. Type what you want in **Find what:** and press **Find Next** (or press Enter).
 3. Press **Highlight All** to mark every match in the document, or **Clear Highlighting** to remove the marks.
 

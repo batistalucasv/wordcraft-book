@@ -186,7 +186,7 @@ The menu has five presets:
 - **Left** makes two columns, with a narrow one on the left and a wide one on the right.
 - **Right** makes two columns, with a wide one on the left and a narrow one on the right.
 
-The preset in use is marked. For more control, choose **More Columns…**. The Columns dialog has these settings:
+The preset in use is marked. For more control, choose **More Columns…**; the Columns dialog has these settings:
 
 - **Presets**, the same five choices as the menu.
 - **Number:** the number of columns, from 1 to 12.
@@ -242,7 +242,7 @@ The options are:
 
 Line numbers belong to the section, like the margins. To number only part of a document, put that part in its own section.
 
-For more control, choose **Line Numbering Options…**. It opens the Line Numbers dialog, which has these settings:
+For more control, choose **Line Numbering Options…**; it opens the Line Numbers dialog, which has these settings:
 
 - **Add line numbering** turns the feature on or off.
 - **Start at:** the first number. It can be from 1 to 32767.
@@ -335,7 +335,7 @@ An object can sit **in line** with the text, as if it were a big letter. Or it c
 
 *Position* is the first button of **Layout** > **Arrange**. It sets the selected object free from the text and puts it in the middle of the text area, horizontally and vertically. The wrapping becomes **Square**. If the object was in line with the text, it now floats.
 
-Use it as a first step. Then drag the object where you want it, or use **Align** below. Without **Alt**, a dragged object snaps to the edges and the center of the page, to the margins and to other objects. Hold `Alt` while you drag to move it freely.
+Use it as a first step. Then drag the object where you want it, or use **Align** below. Without `Alt`, a dragged object snaps to the edges and the center of the page, to the margins and to other objects. Hold `Alt` while you drag to move it freely.
 
 ### Wrap text around an object
 
