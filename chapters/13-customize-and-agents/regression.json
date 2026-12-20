@@ -15,7 +15,10 @@
     "2 13.5 Summary"
   ],
   "tables": [],
-  "figures": [],
+  "figures": [
+    "The Customize Ribbon dialog in the light theme on the Quick Access Toolbar tab, showing command lists on the left and Save, Undo and Redo on the right",
+    "The File > Options > Agents pane in the light theme showing the Control Port field, the read and write agent folder paths and the When WordCraft is closed setting"
+  ],
   "list_items": 24,
   "commands": {
     "defaults.reset": {

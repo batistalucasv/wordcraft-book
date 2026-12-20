@@ -5,6 +5,7 @@
 	Quick Access Toolbar	Barra de acesso rápido
 	The **Quick Access Toolbar** sits in the title bar beside **AutoSave**, keeping your most used commands one click away regardless of which ribbon tab is open.	A **Barra de acesso rápido** fica na barra de título ao lado de **Salvamento automático**, mantendo seus comandos mais usados a um clique de distância, independentemente da guia da faixa de opções que estiver aberta.
 	By default, it holds three buttons: **Save**, **Undo** and **Redo**.	Por padrão, ela traz três botões: **Salvar**, **Desfazer** e **Refazer**.
+	The Customize Ribbon dialog in the light theme on the Quick Access Toolbar tab, showing command lists on the left and Save, Undo and Redo on the right	A caixa de diálogo Personalizar Faixa de Opções no tema claro na guia Barra de acesso rápido, exibindo listas de comandos à esquerda e Salvar, Desfazer e Refazer à direita
 	The Customize Quick Access Toolbar and Ribbon dialog	A caixa de diálogo Personalizar Barra de acesso rápido e Faixa de opções
 	Add, remove and reorder buttons	Adicionar, remover e reordenar botões
 	You can change the Quick Access Toolbar in three ways:	Você pode alterar a Barra de acesso rápido de três maneiras:
@@ -29,6 +30,7 @@
 	**Tip:** If you do not remember where a command lives on a customized ribbon, press `Alt+Q` (**Search**) in the title bar and type part of its name.	**Dica:** se não lembrar onde um comando ficou em uma faixa de opções personalizada, pressione `Alt+Q` (**Pesquisar**) na barra de título e digite parte do nome dele.
 	AI agents	Agentes de IA
 	Every action in WordCraft's panels goes through registered engine commands. Because of that, an AI assistant or script can edit the same document as a person—inserting headings, running mail merge, updating tables of contents or checking accessibility—either inside the open desktop window or headlessly.	Toda ação nos painéis do WordCraft passa por comandos registrados do motor. Por isso, um assistente de IA ou script consegue editar o mesmo documento que uma pessoa — inserindo títulos, executando mala direta, atualizando sumários ou verificando acessibilidade — tanto dentro da janela aberta quanto em modo sem interface.
+	The File > Options > Agents pane in the light theme showing the Control Port field, the read and write agent folder paths and the When WordCraft is closed setting	O painel Arquivo > Opções > Agentes no tema claro exibindo o campo de porta de controle, os caminhos de pasta de leitura e gravação dos agentes e a configuração para quando o WordCraft está fechado
 	The Agents pane in File > Options showing agent folder and closed-app settings	O painel Agentes em Arquivo > Opções mostrando a pasta de agentes e as configurações para quando o app está fechado
 	Connect an AI agent to WordCraft	Conectar um agente de IA ao WordCraft
 	WordCraft exposes its commands as an **MCP** (Model Context Protocol) server over standard input and output (`stdio`) through `wordcraft-cli mcp`.	O WordCraft expõe seus comandos como um servidor **MCP** (Model Context Protocol) por entrada e saída padrão (`stdio`) por meio de `wordcraft-cli mcp`.
