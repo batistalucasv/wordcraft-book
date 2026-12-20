@@ -833,6 +833,20 @@ fn callout_style_for(line: &str) -> Option<&'static str> {
     }
 }
 
+/// Fails if the built docx contains any missing-illustration notice ("Illustration to come" or its translation).
+pub fn forbid_missing_notices(edition: &Edition, wordcraft: &WordCraft, docx: &Path) -> Result<(), String> {
+    let built = text::one_spaced(&wordcraft.run(&["text", &docx.to_string_lossy()])?);
+    for needle in [edition.labels.missing.as_str(), "Illustration to come"] {
+        if built.contains(needle) {
+            return Err(format!(
+                "{}: release build contains missing-illustration notice `{needle}`",
+                edition.file_name
+            ));
+        }
+    }
+    Ok(())
+}
+
 /// Fails unless every piece of the sources is in the built book, in order, and no marker is left.
 fn nothing_lost(edition: &Edition, built: &str) -> Result<(), String> {
     let built = text::one_spaced(built);

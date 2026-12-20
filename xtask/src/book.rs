@@ -46,7 +46,7 @@ pub struct Publication {
 }
 
 /// A chapter's `chapter.toml`.
-#[derive(Deserialize)]
+#[derive(Clone, Deserialize)]
 pub struct ChapterConfig {
     pub title: String,
     /// Ids of the WordCraft commands the chapter explains.
@@ -55,7 +55,7 @@ pub struct ChapterConfig {
 }
 
 /// An entry of a chapter's `references.toml`.
-#[derive(Deserialize)]
+#[derive(Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Reference {
     pub tag: String,
@@ -74,6 +74,7 @@ struct References {
     reference: Vec<Reference>,
 }
 
+#[derive(Clone)]
 pub struct Chapter {
     /// The folder's name in `chapters/`.
     pub name: String,
