@@ -87,11 +87,31 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "Normal",
-                "chr": {"font": "Inter", "size": 10.5},
+                "chr": {"font": "Inter", "size": 10.5, "color": "#242424"},
                 "para": {"align": "justify", "spaceAfter": 6.0, "lineSpacing": {"rule": "multiple", "value": 1.3}}
             }),
         ),
-        command("styles.modify", json!({"style": "GridTable4AccentBlue", "para": {"align": "left"}})),
+        command(
+            "table.newStyle",
+            json!({
+                "name": "WordCraftBookTable",
+                "para": {"align": "left"},
+                "wholeTable": {"borders": {"edges": "all", "style": "single", "width": 0.5, "color": "E1E1E1"}},
+                "headerRow": {
+                    "fill": "3B5BDB",
+                    "color": "FFFFFF",
+                    "bold": true,
+                    "borders": {"edges": "all", "style": "single", "width": 0.5, "color": "3B5BDB"}
+                },
+                "band1Horz": {"fill": "EEF2FC"},
+                "band2Horz": {"fill": "FFFFFF"},
+                "firstColumn": {"bold": true}
+            }),
+        ),
+        command(
+            "styles.modify",
+            json!({"style": "Hyperlink", "chr": {"color": "#2B47B5", "underline": "single"}}),
+        ),
         command(
             "styles.modify",
             json!({
@@ -104,7 +124,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "Title",
-                "chr": {"font": "Inter", "size": 34.0, "bold": true, "color": "#0F4761", "spacing": -0.5},
+                "chr": {"font": "Inter", "size": 34.0, "bold": true, "color": "#3B5BDB", "spacing": -0.5},
                 "para": {"align": "left", "spaceBefore": 8.0, "spaceAfter": 10.0, "lineSpacing": {"rule": "multiple", "value": 1.08}}
             }),
         ),
@@ -112,12 +132,12 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "Subtitle",
-                "chr": {"font": "Inter", "size": 14.0, "color": "#595959", "spacing": 0.25},
+                "chr": {"font": "Inter", "size": 14.0, "color": "#4D4D4D", "spacing": 0.25},
                 "para": {
                     "align": "left",
                     "spaceBefore": 0.0,
                     "spaceAfter": 24.0,
-                    "borders": {"bottom": {"style": "single", "width": 2.25, "color": "#E97132", "space": 14.0}}
+                    "borders": {"bottom": {"style": "single", "width": 2.25, "color": "#2B47B5", "space": 14.0}}
                 }
             }),
         ),
@@ -126,12 +146,12 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "CoverEyebrow",
-                "chr": {"font": "Inter", "size": 10.0, "bold": true, "caps": true, "spacing": 2.5, "color": "#E97132"},
+                "chr": {"font": "Inter", "size": 10.0, "bold": true, "caps": true, "spacing": 2.5, "color": "#2B47B5"},
                 "para": {
                     "align": "left",
                     "spaceBefore": if edition.cover.is_some() { 28.0 } else { 56.0 },
                     "spaceAfter": 10.0,
-                    "borders": {"top": {"style": "single", "width": 4.5, "color": "#156082", "space": 16.0}}
+                    "borders": {"top": {"style": "single", "width": 4.5, "color": "#3B5BDB", "space": 16.0}}
                 }
             }),
         ),
@@ -145,10 +165,10 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                     "spaceBefore": 12.0,
                     "spaceAfter": 12.0,
                     "borders": {
-                        "top": {"style": "single", "width": 0.75, "color": "#D5E1E7", "space": 4.0},
-                        "bottom": {"style": "single", "width": 0.75, "color": "#D5E1E7", "space": 4.0},
-                        "left": {"style": "single", "width": 0.75, "color": "#D5E1E7", "space": 4.0},
-                        "right": {"style": "single", "width": 0.75, "color": "#D5E1E7", "space": 4.0}
+                        "top": {"style": "single", "width": 0.75, "color": "#E1E1E1", "space": 4.0},
+                        "bottom": {"style": "single", "width": 0.75, "color": "#E1E1E1", "space": 4.0},
+                        "left": {"style": "single", "width": 0.75, "color": "#E1E1E1", "space": 4.0},
+                        "right": {"style": "single", "width": 0.75, "color": "#E1E1E1", "space": 4.0}
                     }
                 }
             }),
@@ -158,12 +178,12 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "CoverCredit",
-                "chr": {"font": "Inter", "size": 9.5, "color": "#595959"},
+                "chr": {"font": "Inter", "size": 9.5, "color": "#4D4D4D"},
                 "para": {
                     "align": "left",
                     "spaceBefore": if edition.cover.is_some() { 96.0 } else { 300.0 },
                     "spaceAfter": 0.0,
-                    "borders": {"top": {"style": "single", "width": 0.75, "color": "#D5E1E7", "space": 10.0}}
+                    "borders": {"top": {"style": "single", "width": 0.75, "color": "#E1E1E1", "space": 10.0}}
                 }
             }),
         ),
@@ -171,12 +191,12 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "Heading1",
-                "chr": {"font": "Inter", "size": 24.0, "bold": true, "color": "#0F4761", "spacing": -0.25},
+                "chr": {"font": "Inter", "size": 24.0, "bold": true, "color": "#3B5BDB", "spacing": -0.25},
                 "para": {
                     "pageBreakBefore": true,
                     "spaceBefore": 18.0,
                     "spaceAfter": 14.0,
-                    "borders": {"bottom": {"style": "single", "width": 1.5, "color": "#156082", "space": 6.0}}
+                    "borders": {"bottom": {"style": "single", "width": 1.5, "color": "#3B5BDB", "space": 6.0}}
                 }
             }),
         ),
@@ -184,11 +204,11 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "Heading2",
-                "chr": {"font": "Inter", "size": 14.5, "bold": true, "color": "#156082"},
+                "chr": {"font": "Inter", "size": 14.5, "bold": true, "color": "#2B47B5"},
                 "para": {
                     "spaceBefore": 22.0,
                     "spaceAfter": 6.0,
-                    "borders": {"bottom": {"style": "single", "width": 0.5, "color": "#D5E1E7", "space": 3.0}}
+                    "borders": {"bottom": {"style": "single", "width": 0.5, "color": "#E1E1E1", "space": 3.0}}
                 }
             }),
         ),
@@ -196,7 +216,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "Heading3",
-                "chr": {"font": "Inter", "size": 11.5, "bold": true, "color": "#0F4761"},
+                "chr": {"font": "Inter", "size": 11.5, "bold": true, "color": "#3B5BDB"},
                 "para": {"spaceBefore": 14.0, "spaceAfter": 4.0}
             }),
         ),
@@ -204,7 +224,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "Quote",
-                "chr": {"font": "Inter", "italic": false, "size": 10.0, "color": "#1E242B"},
+                "chr": {"font": "Inter", "italic": false, "size": 10.0, "color": "#242424"},
                 "para": {
                     "align": "left",
                     "indentLeft": 14.0,
@@ -212,12 +232,12 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                     "spaceBefore": 10.0,
                     "spaceAfter": 10.0,
                     "lineSpacing": {"rule": "multiple", "value": 1.25},
-                    "shading": "#F2F6F8",
+                    "shading": "#EEF2FC",
                     "borders": {
-                        "left": {"style": "single", "width": 3.0, "color": "#156082", "space": 8.0},
-                        "top": {"style": "single", "width": 0.5, "color": "#E1EBF0", "space": 6.0},
-                        "bottom": {"style": "single", "width": 0.5, "color": "#E1EBF0", "space": 6.0},
-                        "right": {"style": "single", "width": 0.5, "color": "#E1EBF0", "space": 8.0}
+                        "left": {"style": "single", "width": 3.0, "color": "#3B5BDB", "space": 8.0},
+                        "top": {"style": "single", "width": 0.5, "color": "#E1E1E1", "space": 6.0},
+                        "bottom": {"style": "single", "width": 0.5, "color": "#E1E1E1", "space": 6.0},
+                        "right": {"style": "single", "width": 0.5, "color": "#E1E1E1", "space": 8.0}
                     }
                 }
             }),
@@ -228,12 +248,12 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             json!({
                 "style": "QuoteTip",
                 "para": {
-                    "shading": "#F1F8F2",
+                    "shading": "#EDF7F1",
                     "borders": {
-                        "left": {"style": "single", "width": 3.0, "color": "#196B24", "space": 8.0},
-                        "top": {"style": "single", "width": 0.5, "color": "#D4EBD7", "space": 6.0},
-                        "bottom": {"style": "single", "width": 0.5, "color": "#D4EBD7", "space": 6.0},
-                        "right": {"style": "single", "width": 0.5, "color": "#D4EBD7", "space": 8.0}
+                        "left": {"style": "single", "width": 3.0, "color": "#1E7E48", "space": 8.0},
+                        "top": {"style": "single", "width": 0.5, "color": "#E1E1E1", "space": 6.0},
+                        "bottom": {"style": "single", "width": 0.5, "color": "#E1E1E1", "space": 6.0},
+                        "right": {"style": "single", "width": 0.5, "color": "#E1E1E1", "space": 8.0}
                     }
                 }
             }),
@@ -244,12 +264,12 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             json!({
                 "style": "QuoteWarning",
                 "para": {
-                    "shading": "#FDF4EE",
+                    "shading": "#FDF3EC",
                     "borders": {
-                        "left": {"style": "single", "width": 3.0, "color": "#E97132", "space": 8.0},
-                        "top": {"style": "single", "width": 0.5, "color": "#F5D9C6", "space": 6.0},
-                        "bottom": {"style": "single", "width": 0.5, "color": "#F5D9C6", "space": 6.0},
-                        "right": {"style": "single", "width": 0.5, "color": "#F5D9C6", "space": 8.0}
+                        "left": {"style": "single", "width": 3.0, "color": "#C2591B", "space": 8.0},
+                        "top": {"style": "single", "width": 0.5, "color": "#E1E1E1", "space": 6.0},
+                        "bottom": {"style": "single", "width": 0.5, "color": "#E1E1E1", "space": 6.0},
+                        "right": {"style": "single", "width": 0.5, "color": "#E1E1E1", "space": 8.0}
                     }
                 }
             }),
@@ -258,55 +278,55 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "TOCHeading",
-                "chr": {"font": "Inter", "size": 20.0, "bold": true, "color": "#0F4761"},
+                "chr": {"font": "Inter", "size": 20.0, "bold": true, "color": "#3B5BDB"},
                 "para": {
                     "pageBreakBefore": true,
                     "spaceBefore": 12.0,
                     "spaceAfter": 14.0,
-                    "borders": {"bottom": {"style": "single", "width": 1.5, "color": "#156082", "space": 6.0}}
+                    "borders": {"bottom": {"style": "single", "width": 1.5, "color": "#3B5BDB", "space": 6.0}}
                 }
             }),
         ),
         command(
             "styles.modify",
-            json!({"style": "TOC1", "chr": {"font": "Inter", "bold": true, "size": 10.5, "color": "#0F4761"}, "para": {"spaceBefore": 6.0, "spaceAfter": 3.0}}),
+            json!({"style": "TOC1", "chr": {"font": "Inter", "bold": true, "size": 10.5, "color": "#3B5BDB"}, "para": {"spaceBefore": 6.0, "spaceAfter": 3.0}}),
         ),
         command(
             "styles.modify",
-            json!({"style": "TOC2", "chr": {"font": "Inter", "size": 9.5, "color": "#3B4652"}, "para": {"spaceAfter": 2.5, "indentLeft": 16.0}}),
+            json!({"style": "TOC2", "chr": {"font": "Inter", "size": 9.5, "color": "#4D4D4D"}, "para": {"spaceAfter": 2.5, "indentLeft": 16.0}}),
         ),
         command(
             "styles.modify",
-            json!({"style": "Caption", "chr": {"font": "Inter", "italic": true, "size": 9.0, "color": "#467886"}, "para": {"align": "center", "spaceBefore": 4.0, "spaceAfter": 12.0}}),
+            json!({"style": "Caption", "chr": {"font": "Inter", "italic": true, "size": 9.0, "color": "#4D4D4D"}, "para": {"align": "center", "spaceBefore": 4.0, "spaceAfter": 12.0}}),
         ),
         command(
             "styles.modify",
             json!({
                 "style": "Header",
-                "chr": {"font": "Inter", "size": 8.5, "color": "#595959"},
+                "chr": {"font": "Inter", "size": 8.5, "color": "#5C5C5C"},
                 "para": {
                     "align": "right",
                     "spaceAfter": 4.0,
-                    "borders": {"bottom": {"style": "single", "width": 0.5, "color": "#D5E1E7", "space": 4.0}}
+                    "borders": {"bottom": {"style": "single", "width": 0.5, "color": "#E1E1E1", "space": 4.0}}
                 }
             }),
         ),
         command(
             "styles.modify",
-            json!({"style": "Footer", "chr": {"font": "Inter", "size": 9.0, "color": "#595959"}}),
+            json!({"style": "Footer", "chr": {"font": "Inter", "size": 9.0, "color": "#4D4D4D"}}),
         ),
         command("styles.create", json!({"name": "FrontHeading", "basedOn": "Normal"})),
         command(
             "styles.modify",
             json!({
                 "style": "FrontHeading",
-                "chr": {"font": "Inter", "size": 18.0, "bold": true, "color": "#0F4761"},
+                "chr": {"font": "Inter", "size": 18.0, "bold": true, "color": "#3B5BDB"},
                 "para": {
                     "align": "left",
                     "pageBreakBefore": true,
                     "spaceBefore": 12.0,
                     "spaceAfter": 12.0,
-                    "borders": {"bottom": {"style": "single", "width": 1.5, "color": "#156082", "space": 5.0}}
+                    "borders": {"bottom": {"style": "single", "width": 1.5, "color": "#3B5BDB", "space": 5.0}}
                 }
             }),
         ),
@@ -315,7 +335,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "FrontSubheading",
-                "chr": {"font": "Inter", "size": 12.5, "bold": true, "color": "#156082"},
+                "chr": {"font": "Inter", "size": 12.5, "bold": true, "color": "#2B47B5"},
                 "para": {"align": "left", "spaceBefore": 16.0, "spaceAfter": 5.0}
             }),
         ),
@@ -324,7 +344,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "FrontBody",
-                "chr": {"font": "Inter", "size": 10.5, "color": "#1E242B"},
+                "chr": {"font": "Inter", "size": 10.5, "color": "#242424"},
                 "para": {"align": "left", "spaceBefore": 0.0, "spaceAfter": 7.0, "lineSpacing": {"rule": "multiple", "value": 1.3}}
             }),
         ),
@@ -333,7 +353,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "FrontBox",
-                "chr": {"font": "Inter", "size": 9.0, "color": "#3B4652"},
+                "chr": {"font": "Inter", "size": 9.0, "color": "#4D4D4D"},
                 "para": {"align": "left", "spaceBefore": 6.0, "spaceAfter": 8.0, "lineSpacing": {"rule": "multiple", "value": 1.2}}
             }),
         ),
@@ -342,7 +362,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "FrontCompact",
-                "chr": {"font": "Inter", "size": 9.5, "color": "#1E242B"},
+                "chr": {"font": "Inter", "size": 9.5, "color": "#242424"},
                 "para": {"align": "left", "spaceBefore": 0.0, "spaceAfter": 2.5, "lineSpacing": {"rule": "multiple", "value": 1.2}}
             }),
         ),
@@ -351,7 +371,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "CatalogBox",
-                "chr": {"font": "Inter", "size": 8.8, "color": "#1E242B"},
+                "chr": {"font": "Inter", "size": 8.8, "color": "#242424"},
                 "para": {
                     "align": "left",
                     "indentLeft": 10.0,
@@ -359,12 +379,12 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                     "spaceBefore": 4.0,
                     "spaceAfter": 8.0,
                     "lineSpacing": {"rule": "multiple", "value": 1.25},
-                    "shading": "#F5F8FA",
+                    "shading": "#F9F9F9",
                     "borders": {
-                        "left": {"style": "single", "width": 1.0, "color": "#156082", "space": 8.0},
-                        "top": {"style": "single", "width": 1.0, "color": "#156082", "space": 6.0},
-                        "bottom": {"style": "single", "width": 1.0, "color": "#156082", "space": 6.0},
-                        "right": {"style": "single", "width": 1.0, "color": "#156082", "space": 8.0}
+                        "left": {"style": "single", "width": 1.0, "color": "#3B5BDB", "space": 8.0},
+                        "top": {"style": "single", "width": 1.0, "color": "#3B5BDB", "space": 6.0},
+                        "bottom": {"style": "single", "width": 1.0, "color": "#3B5BDB", "space": 6.0},
+                        "right": {"style": "single", "width": 1.0, "color": "#3B5BDB", "space": 8.0}
                     }
                 }
             }),
@@ -378,7 +398,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                     "align": "left",
                     "spaceBefore": 28.0,
                     "spaceAfter": 8.0,
-                    "borders": {"top": {"style": "single", "width": 4.5, "color": "#156082", "space": 14.0}}
+                    "borders": {"top": {"style": "single", "width": 4.5, "color": "#3B5BDB", "space": 14.0}}
                 }
             }),
         ),
@@ -387,7 +407,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "BackTitle",
-                "chr": {"font": "Inter", "size": 26.0, "bold": true, "color": "#0F4761", "spacing": -0.3},
+                "chr": {"font": "Inter", "size": 26.0, "bold": true, "color": "#3B5BDB", "spacing": -0.3},
                 "para": {"align": "left", "spaceBefore": 4.0, "spaceAfter": 6.0, "lineSpacing": {"rule": "multiple", "value": 1.1}}
             }),
         ),
@@ -396,12 +416,12 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "BackSubtitle",
-                "chr": {"font": "Inter", "size": 12.5, "color": "#595959"},
+                "chr": {"font": "Inter", "size": 12.5, "color": "#4D4D4D"},
                 "para": {
                     "align": "left",
                     "spaceBefore": 0.0,
                     "spaceAfter": 16.0,
-                    "borders": {"bottom": {"style": "single", "width": 2.0, "color": "#E97132", "space": 10.0}}
+                    "borders": {"bottom": {"style": "single", "width": 2.0, "color": "#2B47B5", "space": 10.0}}
                 }
             }),
         ),
@@ -410,7 +430,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "BackBlurb",
-                "chr": {"font": "Inter", "size": 10.5, "color": "#1E242B"},
+                "chr": {"font": "Inter", "size": 10.5, "color": "#242424"},
                 "para": {"align": "left", "spaceBefore": 8.0, "spaceAfter": 14.0, "lineSpacing": {"rule": "multiple", "value": 1.35}}
             }),
         ),
@@ -419,7 +439,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "BackSection",
-                "chr": {"font": "Inter", "size": 11.5, "bold": true, "color": "#156082"},
+                "chr": {"font": "Inter", "size": 11.5, "bold": true, "color": "#2B47B5"},
                 "para": {"align": "left", "spaceBefore": 10.0, "spaceAfter": 6.0}
             }),
         ),
@@ -428,7 +448,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "BackHighlight",
-                "chr": {"font": "Inter", "size": 10.0, "color": "#1E242B"},
+                "chr": {"font": "Inter", "size": 10.0, "color": "#242424"},
                 "para": {"align": "left", "indentLeft": 10.0, "spaceBefore": 0.0, "spaceAfter": 5.0, "lineSpacing": {"rule": "multiple", "value": 1.25}}
             }),
         ),
@@ -437,7 +457,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "BackMeta",
-                "chr": {"font": "Inter", "size": 9.0, "color": "#3B4652"},
+                "chr": {"font": "Inter", "size": 9.0, "color": "#4D4D4D"},
                 "para": {"align": "left", "spaceBefore": 24.0, "spaceAfter": 0.0}
             }),
         ),
@@ -446,7 +466,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             "styles.modify",
             json!({
                 "style": "ReferenceItem",
-                "chr": {"font": "Inter", "size": 9.0, "color": "#3B4652"},
+                "chr": {"font": "Inter", "size": 9.0, "color": "#4D4D4D"},
                 "para": {
                     "align": "left",
                     "indentLeft": 14.0,
@@ -557,7 +577,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 markdown.push_str(&format!("# {marker}{chapter_num}. {rest}"));
                 commands.extend([
                     select(&format!("{marker}{chapter_num}.")),
-                    command("format.color", json!({"color": "E97132"})),
+                    command("format.color", json!({"color": "2B47B5"})),
                     select(&marker),
                     command("text.delete", json!({})),
                 ]);
@@ -609,11 +629,16 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 markdown.push_str(&format!("| {marker}{marked}"));
                 commands.extend([
                     select(&marker),
-                    command("table.style", json!({"style": "GridTable4AccentBlue"})),
+                    command("table.style", json!({"style": "WordCraftBookTable"})),
+                    command("table.look", json!({"headerRow": true, "bandedRows": true, "firstColumn": true})),
                     // Markdown import already marks row 0 as a header row; `table.repeatHeader`
                     // toggles it off, so set `headerRow: true` explicitly instead.
                     command("table.properties", json!({"headerRow": true})),
                     command("text.delete", json!({})),
+                    // `Normal`'s explicit `#242424` run color overrides table `firstRow` color in 0.21.0,
+                    // so apply white directly to row 0 for contrast on `#3B5BDB`.
+                    command("table.selectRow", json!({})),
+                    command("format.color", json!({"color": "FFFFFF"})),
                     command("table.selectTable", json!({})),
                     command("table.properties", json!({"allowBreak": false})),
                     command("para.set", json!({"props": {"align": "left"}})),
@@ -684,7 +709,8 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
                 "styles.modify",
                 json!({
                     "style": "ListEntry",
-                    "chr": {"font": "Inter", "size": 10.0, "color": "#0F4761"},
+                    "style": "ListEntry",
+                    "chr": {"font": "Inter", "size": 10.0, "color": "#2B47B5"},
                     "para": {"spaceBefore": 4.5, "spaceAfter": 3.0}
                 }),
             ),
@@ -709,7 +735,7 @@ fn script(edition: &Edition) -> (String, Vec<Value>) {
             select(&entry),
             command("insert.link", json!({"bookmark": format!("_Fig{fig_num}")})),
             command("format.underline", json!({"value": false})),
-            command("format.color", json!({"color": "0F4761"})),
+            command("format.color", json!({"color": "2B47B5"})),
         ]);
     }
     (markdown, commands)
@@ -811,9 +837,9 @@ fn mark_inline_code(line: &str, counter: &mut usize, commands: &mut Vec<Value>) 
                         "props": {
                             "font": font,
                             "size": 9.5,
-                            "color": "#0F4761",
-                            "shading": "#EEF3F7",
-                            "border": {"style": "single", "width": 0.5, "color": "#D5E1E7"},
+                            "color": "#2B47B5",
+                            "shading": "#DDE3F8",
+                            "border": {"style": "single", "width": 0.5, "color": "#E1E1E1"},
                             "noProof": true
                         }
                     }
@@ -958,9 +984,21 @@ mod tests {
             .unwrap();
         assert!(settings_xml.contains("<w:autoHyphenation/>"), "hyphenation must be enabled");
 
-        let flat_xml = dist.join("fixture.xml");
-        wordcraft.run(&["convert", &docx.to_string_lossy(), &flat_xml.to_string_lossy()]).unwrap();
-        let xml = fs::read_to_string(&flat_xml).unwrap();
+        assert!(xml.contains("w:styleId=\"WordCraftBookTable\""), "custom table style must be defined");
+        assert!(
+            xml.contains("w:fill=\"3B5BDB\"") && xml.contains("w:fill=\"EEF2FC\""),
+            "table style must use official palette"
+        );
+        assert!(
+            xml.contains("w:styleId=\"Hyperlink\"") && xml.contains("w:color w:val=\"2B47B5\""),
+            "Hyperlink must use #2B47B5"
+        );
+        let doc_xml = xml
+            .split("pkg:name=\"/word/document.xml\"")
+            .nth(1)
+            .and_then(|rest| rest.split("</pkg:part>").next())
+            .unwrap();
+        assert!(doc_xml.contains("w:color w:val=\"FFFFFF\""), "table header rows must carry white text");
         let table_count = with("type", "table");
         let total_rows: usize = blocks
             .iter()
@@ -1021,10 +1059,11 @@ mod tests {
         assert!(markdown.contains("> MARKER-CALLOUT-1-END **Warning:** Keep a copy."));
         assert!(markdown.contains("> MARKER-CALLOUT-2-END **Tip:** Press Ctrl+S."));
         let has_cmd = |id: &str, needle: &str| commands.iter().any(|c| c["command"] == id && c.to_string().contains(needle));
-        assert!(has_cmd("format.color", "E97132"));
+        assert!(has_cmd("format.color", "2B47B5"));
         assert!(has_cmd("styles.apply", "QuoteWarning"));
         assert!(has_cmd("styles.apply", "QuoteTip"));
-        assert!(has_cmd("table.style", "GridTable4AccentBlue"));
+        assert!(has_cmd("table.style", "WordCraftBookTable"));
+        assert!(has_cmd("table.newStyle", "3B5BDB"));
         assert!(has_cmd("table.properties", "\"headerRow\":true"));
         assert!(has_cmd("table.properties", "\"allowBreak\":false"));
         assert!(!commands.iter().any(|c| c["command"] == "table.repeatHeader"));
@@ -1061,7 +1100,7 @@ mod tests {
         assert_eq!(commands[0]["params"]["text"], "MCODE1Z*logs/wordcraft.log*");
         assert_eq!(commands[1]["command"], "format.set");
         assert_eq!(commands[1]["params"]["props"]["font"], "JetBrains Mono");
-        assert_eq!(commands[1]["params"]["props"]["shading"], "#EEF3F7");
+        assert_eq!(commands[1]["params"]["props"]["shading"], "#DDE3F8");
         assert_eq!(commands[2]["params"]["text"], "MCODE1Z");
         assert_eq!(commands[3]["command"], "text.delete");
 
