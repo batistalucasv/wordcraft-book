@@ -74,8 +74,6 @@ Five switches sit in **View** > **Show**:
 
 When you work across two parts of a long book or compare two open documents, the **Window** group lets you split the view or arrange several windows together.
 
-![A split window showing two independent scroll positions in the same document](missing/split-window.png "A WordCraft window split horizontally into two panes via View > Window > Split, showing two parts of the same document simultaneously")
-
 ### Split, arrange and compare windows
 
 1. Click **View** > **Window** > **Split** (`Ctrl+Alt+S`) to divide the current document window into two independent scrolling panes (for example, keeping the outline or references at the top while writing below).
@@ -84,6 +82,8 @@ When you work across two parts of a long book or compare two open documents, the
 1. Click **Arrange All** to tile all open document windows on screen.
 1. Click **View Side by Side** when two documents are open to place them next to each other, and toggle **Synchronous Scrolling** so both windows scroll together as you read.
 1. Press `F11` (**Full Screen**) to expand the WordCraft window across the whole screen.
+
+> **Note:** In WordCraft 0.21.0, **Split** (`Ctrl+Alt+S`) appears on the ribbon, but the split-pane view is not yet implemented in the desktop interface. Use **New Window** together with **Arrange All** or **View Side by Side** to inspect two parts of the same document at once.
 
 ### Record macros and manage templates
 
