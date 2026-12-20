@@ -85,5 +85,15 @@ One row per figure and per text adapted from someone else.
 | `chapters/08-references/figures/pt-br/citations-bibliography.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 | `chapters/08-references/figures/pt-br/captions.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 | `chapters/08-references/figures/pt-br/index-toa.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/09-mailings/figures/mailings-tab.png` | English screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/09-mailings/figures/recipient-list.png` | English screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/09-mailings/figures/merge-fields.png` | English screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/09-mailings/figures/preview-results.png` | English screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/09-mailings/figures/envelopes-labels.png` | English screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/09-mailings/figures/pt-br/mailings-tab.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/09-mailings/figures/pt-br/recipient-list.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/09-mailings/figures/pt-br/merge-fields.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/09-mailings/figures/pt-br/preview-results.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
+| `chapters/09-mailings/figures/pt-br/envelopes-labels.png` | Portuguese (`pt-BR`) screenshot captured from WordCraft `0.21.0` desktop UI in an isolated profile | CC BY-SA 4.0 |
 
 ArtCraft, WordCraft and the names, logos and icons of the Craft Apps are trademarks of ArtCraft and are not covered by this book's licence.
